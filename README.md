@@ -6,6 +6,8 @@ compress** until the work passes review or the share is spent, then leaves you a
 `MORNING.md`. Every run is logged, and a tuner learns from the logs so the next run picks
 better models, estimates cost better and avoids past mistakes.
 
+Architecture lecture: [docs/architecture.html](docs/architecture.html) (open in a browser).
+
 Python 3.11+ (macOS ships 3.9: `brew install python`), standard library only. Needs the `claude` CLI, signed in to your Pro plan.
 
 ## Quick start

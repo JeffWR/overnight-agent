@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overnight agent architecture</title>
+<meta name="claude:search" content="An interactive architecture lecture for a budgeted overnight AI agent that runs Claude Code headless in a build, check, report, compress loop. A live simulator shows how the agent spends a share of a 5-hour usage window and when it stops. Diagrams explain the usage meter, plug-in skills, the self-tuning step and how to extend the system. Dark navy explainer with coloured diagrams, like a technical course page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111c45;--bg3:#18245a;--ink:#eef1ff;--dim:#a9b3dc;--line:#2c3a78;
+--build:#4fc1c6;--check:#f7e463;--comp:#8f9cff;--rep:#dfe4ff;--stop:#e8452c;--fin:#f5a35b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:800;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--build)}
+code{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.92em;background:var(--bg3);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:14px;line-height:1.5;background:#070d24;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0;overflow-x:auto}
+pre code{background:none;padding:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.lede{font-size:18px;color:var(--dim);max-width:62ch}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:#070d24;border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--dim);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:20px}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--ink);background:var(--bg3)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figcaption{color:var(--dim);font-size:14px;margin-top:8px;max-width:68ch}
+svg.d{width:100%;height:auto;display:block}
+.card{background:var(--bg3);border-radius:12px;padding:18px 20px}
+.card p:last-child{margin:0}
+.k{font-family:"Red Hat Display";font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1}
+.muted{color:var(--dim)}
+.small{font-size:14px}
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:22px}
+@media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}
+.ctl label{display:flex;flex-direction:column;font-size:14px;color:var(--dim)}
+.ctl output{color:var(--ink);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--build)}
+button{font:600 16px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);cursor:pointer}
+button.go{background:var(--build);color:#07122e;border-color:var(--build)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--check);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.meter{height:30px;background:#070d24;border:1px solid var(--line);border-radius:8px;display:flex;overflow:hidden;position:relative}
+.meter span{height:100%}
+.mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.mark.r{background:var(--stop)}
+.mlab{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:4px;flex-wrap:wrap;gap:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--dim);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.log{list-style:none;margin:12px 0 0;padding:0;font-family:"Red Hat Mono",monospace;font-size:13px;max-height:220px;overflow:auto;border-top:1px solid var(--line)}
+.log li{padding:6px 0;border-bottom:1px solid var(--line)}
+.stopmsg{font-family:"Red Hat Display";font-weight:800;font-size:20px;color:var(--check);min-height:28px}
+.node rect{fill:var(--bg3);stroke:var(--line);stroke-width:2;transition:fill .25s,stroke .25s}
+.node.on rect{stroke-width:3}
+.node text{fill:var(--ink);font:700 15px "Red Hat Display",sans-serif}
+.node .sub{fill:var(--dim);font:400 12px "Red Hat Text",sans-serif}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* steps */
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tag{font:800 15px "Red Hat Display";padding:4px 10px;border-radius:6px;color:#07122e;justify-self:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500}
+.copyrow{display:flex;justify-content:flex-end;margin-bottom:6px}
+.copyrow button{min-height:36px;font-size:14px;padding:0 14px}
+.ok{color:var(--build);font-weight:700}.warn{color:var(--fin);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>An agent that works while you sleep, and stops at the budget you give it</h1>
+<p class="lede">This is how <code>overnight-agent</code> works: one Python loop that hands Claude Code a fresh, small job each pass, checks the result, writes everything down in files, and watches your 5-hour usage window so “use 50%” means about 50%. Press <b>Run night</b> to watch it decide.</p>
+
+<div class="sim" id="sim">
+  <figure>
+    <svg class="d" id="loop" viewBox="0 0 560 420" role="img" aria-label="The loop: build, check, report, compress, repeated until done or out of budget, then a final report.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9b3dc"/></marker></defs>
+      <g fill="none" stroke="#a9b3dc" stroke-width="2" marker-end="url(#ar)">
+        <path d="M250 70 H330"/>
+        <path d="M455 100 V175"/>
+        <path d="M380 215 H300"/>
+        <path d="M150 240 V120"/>
+        <path d="M455 255 V320"/>
+      </g>
+      <g font-family="Red Hat Text" font-size="12" fill="#a9b3dc">
+        <text x="290" y="60" text-anchor="middle">files changed</text>
+        <text x="465" y="142">verdict JSON</text>
+        <text x="340" y="205" text-anchor="middle">1 line</text>
+        <text x="20" y="185">next pass,</text><text x="20" y="200">fresh context</text>
+        <text x="465" y="292">done or</text><text x="465" y="307">budget hit</text>
+      </g>
+      <g class="node" id="n-build"><rect x="50" y="35" width="200" height="70" rx="12"/><text x="70" y="65">Build</text><text class="sub" x="70" y="88">does the next step</text></g>
+      <g class="node" id="n-check"><rect x="330" y="35" width="210" height="70" rx="12"/><text x="350" y="65">Check</text><text class="sub" x="350" y="88">free checks + reviewer</text></g>
+      <g class="node" id="n-report"><rect x="330" y="180" width="210" height="70" rx="12"/><text x="350" y="210">Report</text><text class="sub" x="350" y="233">code writes PROGRESS.md</text></g>
+      <g class="node" id="n-comp"><rect x="50" y="180" width="250" height="70" rx="12"/><text x="70" y="210">Compress</text><text class="sub" x="70" y="233">shrinks NOTES.md when big</text></g>
+      <g class="node" id="n-gate"><rect x="50" y="300" width="250" height="70" rx="12"/><text x="70" y="330">Budget gate</text><text class="sub" x="70" y="353">left − reserve ≥ next pass?</text></g>
+      <g class="node" id="n-final"><rect x="330" y="325" width="210" height="70" rx="12"/><text x="350" y="355">Final</text><text class="sub" x="350" y="378">MORNING.md + lessons</text></g>
+      <path d="M150 300 V255" fill="none" stroke="#a9b3dc" stroke-width="2" stroke-dasharray="4 4"/>
+    </svg>
+    <figcaption>One pass lights up each box in turn. The gate runs before every pass; the final step always gets its reserved budget.</figcaption>
+  </figure>
+
+  <div>
+    <div class="ctl">
+      <label for="share">Share of the 5-hour window <output id="o-share">50%</output><input id="share" type="range" min="10" max="100" step="5" value="50"></label>
+      <label for="start">Window used at start <output id="o-start">12%</output><input id="start" type="range" min="0" max="80" step="1" value="12"></label>
+      <label for="cost">Cost of one pass <output id="o-cost">6 pts</output><input id="cost" type="range" min="2" max="15" step="1" value="6"></label>
+      <label for="gain">Quality gained per pass <output id="o-gain">1.2</output><input id="gain" type="range" min="0.3" max="3" step="0.1" value="1.2"></label>
+    </div>
+    <div class="btns">
+      <button class="go" id="run" type="button">Run night</button>
+      <button id="step" type="button">One pass</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <div class="meter" id="meter" aria-label="Budget used"></div>
+    <div class="mlab"><span id="m-left">spent 0 of 50 pts</span><span id="m-win">window 12%</span></div>
+    <div class="legend"><span><i style="background:var(--build)"></i>build</span><span><i style="background:var(--check)"></i>check</span><span><i style="background:var(--comp)"></i>compress</span><span><i style="background:var(--fin)"></i>final</span><span><i style="background:var(--stop)"></i>reserve line</span></div>
+    <p class="stopmsg" id="stop" aria-live="polite"></p>
+    <ul class="log" id="log"></ul>
+    <p class="small muted">Simulation with made-up costs. Real costs come from your runs and the tuner learns them.</p>
+  </div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#map">The map</a><a href="#loop-detail">The loop</a><a href="#memory">Memory is files</a><a href="#budget">The budget meter</a><a href="#skills">Skills</a><a href="#tuning">Self-tuning</a><a href="#safety">Safety</a><a href="#run">Run it</a><a href="#extend">Build it yourself</a><a href="#verified">What's verified</a>
+</nav>
+
+<section class="band alt" id="map"><div class="wrap">
+<h2>Five small parts, each with one job</h2>
+<p>The whole system is under 900 lines of standard-library Python. Every box below is one file, and only one of them knows how to talk to Claude. That's what keeps it changeable: swap a box without touching the others.</p>
+<figure>
+<div style="overflow-x:auto">
+<svg class="d" viewBox="0 0 1100 430" style="min-width:680px" role="img" aria-label="Architecture: agent.py starts the loop; the loop calls Claude Code through claude.py in a workspace folder, asks the budget meter before each pass, loads prompts from skills, and the tuner turns run logs into settings.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9b3dc"/></marker></defs>
+<g font-family="Red Hat Text" font-size="13" fill="#eef1ff">
+<g fill="#18245a" stroke="#2c3a78" stroke-width="2">
+<rect x="20" y="170" width="160" height="80" rx="12"/>
+<rect x="250" y="150" width="220" height="120" rx="12" stroke="#4fc1c6"/>
+<rect x="560" y="40" width="210" height="80" rx="12"/>
+<rect x="560" y="170" width="210" height="80" rx="12"/>
+<rect x="560" y="300" width="210" height="80" rx="12"/>
+<rect x="860" y="40" width="220" height="80" rx="12" stroke="#f7e463"/>
+<rect x="860" y="170" width="220" height="80" rx="12"/>
+<rect x="860" y="300" width="220" height="80" rx="12"/>
+<rect x="250" y="330" width="220" height="70" rx="12"/>
+</g>
+<g font-family="Red Hat Display" font-weight="800" font-size="16">
+<text x="40" y="200">agent.py</text>
+<text x="270" y="182">core/loop.py</text>
+<text x="580" y="72">core/claude.py</text>
+<text x="580" y="202">core/budget.py</text>
+<text x="580" y="332">core/skills.py</text>
+<text x="880" y="72">claude -p (headless)</text>
+<text x="880" y="202">workspace/&lt;run&gt;/</text>
+<text x="880" y="332">skills/&lt;name&gt;/</text>
+<text x="270" y="360">core/tuner.py</text>
+</g>
+<g fill="#a9b3dc" font-size="12.5">
+<text x="40" y="222">run · queue · usage</text><text x="40" y="238">tune · schedule</text>
+<text x="270" y="206">build → check → report</text><text x="270" y="224">→ compress, repeat;</text><text x="270" y="242">final report at the end</text>
+<text x="580" y="94">runs one call, parses</text><text x="580" y="110">stream-json</text>
+<text x="580" y="224">how much budget is spent?</text><text x="580" y="240">probes + token fallback</text>
+<text x="580" y="354">loads skill.toml, prompts,</text><text x="580" y="370">runs free checks</text>
+<text x="880" y="94">permissions skipped,</text><text x="880" y="110">fresh context each call</text>
+<text x="880" y="224">TASK · NOTES · PROGRESS</text><text x="880" y="240">review.json · report.md</text>
+<text x="880" y="354">skill.toml · build.md</text><text x="880" y="370">check.md · checks.py</text>
+<text x="270" y="382">runs/*/log.jsonl → state/</text>
+</g>
+</g>
+<g fill="none" stroke="#a9b3dc" stroke-width="2" marker-end="url(#a2)">
+<path d="M180 210 H245"/>
+<path d="M470 175 C510 150 520 90 555 85"/>
+<path d="M470 210 H555"/>
+<path d="M470 245 C510 270 520 330 555 335"/>
+<path d="M770 80 H855"/>
+<path d="M970 120 V165"/>
+<path d="M770 340 H855" />
+<path d="M360 330 V275"/>
+</g>
+<g font-family="Red Hat Text" font-size="12" fill="#a9b3dc">
+<text x="195" y="202">starts</text>
+<text x="490" y="122">prompt</text>
+<text x="490" y="202">ask</text>
+<text x="490" y="300">load</text>
+<text x="785" y="72">spawns</text>
+<text x="980" y="148">reads + writes</text>
+<text x="785" y="332">reads</text>
+<text x="370" y="306">learned settings</text>
+</g>
+</svg>
+</div>
+<figcaption>Arrows are calls. Claude only ever touches its run's workspace folder; everything else is plain code that costs no tokens.</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="loop-detail"><div class="wrap">
+<h2>The loop: small jobs, each checked, each written down</h2>
+<p>An agent is ordinary code with a <code>while</code> loop. The craft is in what each pass is allowed to do, how it's judged, and when the loop stops. Here is one pass of <code>core/loop.py</code>, in order:</p>
+<div class="steps">
+<div class="step"><span class="tag" style="background:var(--rep)">Gate</span><div><p>Before anything is spent, the loop asks the meter: <code>remaining − reserve ≥ estimated next pass</code>? If not, it stops now rather than overshoot. It also stops on the deadline, a stalled score, two failed builds in a row, or the pass limit.</p></div></div>
+<div class="step"><span class="tag" style="background:var(--build)">Build</span><div><p>A Claude Code call with the task, the reviewer's last verdict, the free check results, past lessons, and <code>NOTES.md</code>. It does <em>the single most valuable next step</em>, edits the deliverable and appends to its notes. The model is chosen by the tuner.</p></div></div>
+<div class="step"><span class="tag" style="background:var(--check)">Check</span><div><p>First free code checks (file exists, word count, number of sources, any <code>checks.py</code> function). Then a separate reviewer call that can only read, and must end with <code>{"score", "done", "issues", "next_step"}</code>. A fresh reviewer catches what the builder talked itself into.</p></div></div>
+<div class="step"><span class="tag" style="background:var(--rep)">Report</span><div><p>Plain code appends one line to <code>PROGRESS.md</code> and one JSON record to <code>runs/&lt;id&gt;/log.jsonl</code>. Zero tokens. The log is what the tuner learns from.</p></div></div>
+<div class="step"><span class="tag" style="background:var(--comp)">Compress</span><div><p>Every few passes, or when notes pass a size limit, a cheap model rewrites <code>NOTES.md</code> to about 40% of its length. Every later call re-reads the notes, so small notes make every pass cheaper.</p></div></div>
+<div class="step"><span class="tag" style="background:var(--fin)">Final</span><div><p>After the loop, always: a cheap call writes <code>MORNING.md</code> for you and 1–3 <code>LESSON:</code> lines for the next run. The reserve exists so this step always fits.</p></div></div>
+</div>
+<pre style="margin-top:20px"><code>while passes left:
+    if meter.remaining() - reserve &lt; next_pass_cost: stop("budget")
+    build  = claude(skill.prompt("build", task, notes, review, lessons), model=tuner.pick())
+    checks = skill.run_checks(workspace)                   # free
+    review = parse(claude(skill.prompt("check", checks)))  # read-only reviewer
+    progress.append(score, next_step); log.write(pass_record)   # free
+    if time_to_compress: claude(skill.prompt("compress"))
+    if review.done and checks pass: stop("done")
+final_report(); tuner.update()</code></pre>
+</div></section>
+
+<section class="band alt" id="memory"><div class="wrap grid2">
+<div>
+<h2>Memory is files, so every call starts clean</h2>
+<p>Each call runs with <code>--no-session-persistence</code>: no chat history carries over. Long chats get slower, pricier and confused; a fresh call that reads five short files doesn't. The files are also what you read in the morning, and what lets a crashed run be understood.</p>
+<p>Rule of thumb: if something must survive to the next pass, it goes in a file. If it's big, it gets compressed.</p>
+</div>
+<table class="stack">
+<thead><tr><th>File</th><th>Written by</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>TASK.md</code></td><td>code, once</td><td>The goal. Never changes.</td></tr>
+<tr><td><code>NOTES.md</code></td><td>build, compress</td><td>Working memory: findings, links, next step.</td></tr>
+<tr><td><code>PROGRESS.md</code></td><td>code</td><td>One line per pass: score, next step.</td></tr>
+<tr><td><code>review.json</code></td><td>code from reviewer</td><td>Last verdict, fed to the next build.</td></tr>
+<tr><td><code>report.md</code></td><td>build</td><td>The deliverable (name set by the skill).</td></tr>
+<tr><td><code>MORNING.md</code></td><td>final</td><td>Your summary over breakfast.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="budget"><div class="wrap">
+<h2>The budget meter reads your real 5-hour % when it can</h2>
+<p>Anthropic doesn't publish a token count for the Pro 5-hour window, but Claude Code itself knows the percentage used. The meter asks for it in four ways, best first, and counts <b>percentage points spent since the run started</b>. So <code>--share 50</code> starting at 12% stops near 62%.</p>
+<div class="grid2">
+<figure>
+<svg class="d" viewBox="0 0 520 300" role="img" aria-label="Probe ladder: stream events, then the usage endpoint, then the status line cache, then a token estimate.">
+<g font-family="Red Hat Text" font-size="13">
+<g><rect x="10" y="10" width="500" height="58" rx="10" fill="#18245a" stroke="#4fc1c6" stroke-width="2"/><text x="28" y="35" fill="#eef1ff" font-family="Red Hat Display" font-weight="800" font-size="15">1 · stream</text><text x="28" y="56" fill="#a9b3dc">rate_limit_event inside each call's output (0–1)</text></g>
+<g><rect x="10" y="82" width="500" height="58" rx="10" fill="#18245a" stroke="#4fc1c6" stroke-width="2"/><text x="28" y="107" fill="#eef1ff" font-family="Red Hat Display" font-weight="800" font-size="15">2 · oauth</text><text x="28" y="128" fill="#a9b3dc">the number /usage shows · unofficial endpoint</text></g>
+<g><rect x="10" y="154" width="500" height="58" rx="10" fill="#18245a" stroke="#4fc1c6" stroke-width="2"/><text x="28" y="179" fill="#eef1ff" font-family="Red Hat Display" font-weight="800" font-size="15">3 · statusline cache</text><text x="28" y="200" fill="#a9b3dc">rate_limits.five_hour.used_percentage (documented)</text></g>
+<g><rect x="10" y="226" width="500" height="58" rx="10" fill="#18245a" stroke="#f5a35b" stroke-width="2" stroke-dasharray="6 4"/><text x="28" y="251" fill="#eef1ff" font-family="Red Hat Display" font-weight="800" font-size="15">4 · tokens (fallback)</text><text x="28" y="272" fill="#a9b3dc">weighted tokens ÷ ~44k Pro estimate, then calibrated</text></g>
+</g>
+</svg>
+<figcaption>Solid: a real measurement. Dashed: an estimate. Between real readings, tokens fill the gap.</figcaption>
+</figure>
+<div>
+<h3>Three details that make “50%” hold</h3>
+<p><b>Window resets mid-run.</b> Overnight runs can cross a reset. The meter sees the % drop and the reset time change, closes the old window's tally and starts a new one from zero, so <code>spent = (80 − 60) + (15 − 0)</code>.</p>
+<p><b>Window full, budget left.</b> If the window hits the ceiling (95%) before your share is used, it sleeps until the reset, then carries on, as long as that's before the deadline.</p>
+<p><b>Stop early, not late.</b> The gate uses the <em>estimated</em> next pass plus a reserve for the final report, both learned from past runs. Expect to land a few points under your share, never far over.</p>
+<p class="small muted">On an API key instead of Pro, use <code>--unit usd</code> and the same logic runs on dollars.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap grid2">
+<div>
+<h2>A skill is a folder, so new abilities are files, not code</h2>
+<p>Nothing in <code>core/</code> knows what “research” is. A skill declares its roles, which models each may use, turn and tool limits, the deliverable, and its free checks. Prompts are Markdown with <code>{{placeholders}}</code>. Two ship today: <code>research</code> (sourced report) and <code>produce</code> (plans, drafts, scripts).</p>
+<h3>Add a skill in three steps</h3>
+<p>1. <code>cp -r skills/research skills/strava-review</code><br>2. Edit <code>skill.toml</code>: deliverable, checks, models.<br>3. Rewrite <code>build.md</code> and <code>check.md</code> for the job. Run it with <code>--skill strava-review</code>.</p>
+</div>
+<div>
+<div class="copyrow"><button type="button" data-copy="toml">Copy</button></div>
+<pre id="toml"><code>name = "research"
+deliverable = "report.md"
+done_score = 8
+
+[roles.build]
+prompt = "build.md"
+models = ["sonnet", "haiku"]  # tuner picks
+max_turns = 30
+disallowed_tools = ["Bash(rm -rf:*)"]
+
+[roles.check]
+prompt = "check.md"
+models = ["sonnet"]
+allowed_tools = ["Read", "Glob", "Grep"]
+
+[roles.compress]
+models = ["haiku"]
+every = 3
+
+[[checks]]
+type = "regex_count"
+path = "report.md"
+pattern = "https?://"
+min = 5</code></pre>
+</div>
+</div></section>
+
+<section class="band" id="tuning"><div class="wrap">
+<h2>The tuner learns from logs, never from guesses</h2>
+<p>Before and after every run, <code>core/tuner.py</code> re-reads every <code>log.jsonl</code> and writes <code>state/tuning.json</code> and <code>state/lessons/&lt;skill&gt;.md</code>. It never edits your config or prompts, so you can always see what it learned and delete <code>state/</code> to reset.</p>
+<table class="stack">
+<thead><tr><th>It watches</th><th>It changes</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Score gained per budget point, per build model</td><td>Which model builds (picks the best, tries others 15% of the time)</td><td>Haiku may be good enough for some tasks at a fraction of the cost.</td></tr>
+<tr><td>Cost of recent passes and compressions</td><td>The gate's next-pass estimate</td><td>Land close to your share without going over.</td></tr>
+<tr><td>Cost of final reports</td><td>The reserve (1.5× the largest recent)</td><td>The morning summary always fits.</td></tr>
+<tr><td>How big notes get</td><td>How often to compress</td><td>Compress only when it saves more than it costs.</td></tr>
+<tr><td>Real % change vs tokens per pass</td><td>Tokens per window for the fallback</td><td>Replaces the 44k guess with your real number.</td></tr>
+<tr><td>Reviewer issues and <code>LESSON:</code> lines</td><td>Lessons injected into the next build prompt (deduplicated, capped at 12)</td><td>The prompt improves without you editing it.</td></tr>
+</tbody></table>
+<div class="grid3" style="margin-top:24px">
+<div class="card"><div class="k" style="color:var(--build)">0 tokens</div><p class="muted">Tuning is plain statistics on logs. It costs nothing to run.</p></div>
+<div class="card"><div class="k" style="color:var(--check)">1 file</div><p class="muted"><code>state/tuning.json</code> holds every learned number. Readable, deletable.</p></div>
+<div class="card"><div class="k" style="color:var(--fin)">17.8 / 20</div><p class="muted">In the offline test, the second run used 89% of its share after learning the reserve, up from 79% on the first.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="safety"><div class="wrap grid2">
+<div>
+<h2>Permissions are skipped, so limits live elsewhere</h2>
+<p>Unattended means nobody clicks “allow”. Claude Code runs with <code>--dangerously-skip-permissions</code>, which you approved for research work. That makes these the guard rails:</p>
+<p>Each run works in its own <code>workspace/&lt;run&gt;/</code> folder. Skills deny <code>rm -rf</code>, <code>sudo</code> and <code>git push</code>. The reviewer can only read. Budget, time, pass and error limits all stop the run. <code>ANTHROPIC_API_KEY</code> is stripped so calls bill your plan, not a card.</p>
+</div>
+<div class="card">
+<h3 style="color:var(--stop)">This is not a sandbox</h3>
+<p>A working directory is a convention, not a wall: a skipped-permission call can still read or write outside it. Fine for web research on your own Mac. Before giving it skills that touch real accounts, money, or files you care about, run it in a container or a separate macOS user with nothing sensitive in reach.</p>
+</div>
+</div></section>
+
+<section class="band" id="run"><div class="wrap">
+<h2>Running it tonight</h2>
+<div class="grid2">
+<div>
+<div class="copyrow"><button type="button" data-copy="c1">Copy</button></div>
+<pre id="c1"><code>git clone https://github.com/JeffWR/overnight-agent
+cd overnight-agent
+python3 agent.py usage          # which probe works on your Mac?
+python3 agent.py run "Compare 3 Ironman 70.3 taper protocols" --share 10</code></pre>
+<p class="small muted" style="margin-top:8px">Needs Python 3.11+ (<code>brew install python</code>) and the <code>claude</code> CLI signed in to Pro. Start with a small share to see a real run's costs.</p>
+</div>
+<div>
+<div class="copyrow"><button type="button" data-copy="c2">Copy</button></div>
+<pre id="c2"><code>python3 agent.py queue add "Research: open-source Strava analytics tools"
+python3 agent.py queue add "Draft a 12-week base plan, 8h/week" --skill produce
+python3 agent.py schedule --at 23:30 --share 50
+# morning:
+cat workspace/*/MORNING.md
+python3 agent.py tune</code></pre>
+<p class="small muted" style="margin-top:8px">The queue shares one budget across the night's tasks. The Mac has to be awake at 23:30.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="extend"><div class="wrap">
+<h2>Build it yourself: four exercises, in order</h2>
+<p>Each one touches exactly one part, which is the point of the design. Do them with Claude Code open in the repo, and run <code>python3 -m unittest discover -s tests</code> after each.</p>
+<div class="grid2">
+<div class="card"><h3>1 · A Strava skill</h3><p>Copy <code>skills/produce</code> to <code>skills/weekly-review</code>. Make <code>build.md</code> read a <code>strava.json</code> you export into the workspace, and add a <code>checks.py</code> function that fails if the review has no weekly totals.</p><p class="small muted">Touches: skills only.</p></div>
+<div class="card"><h3>2 · A cheaper check</h3><p>Add a check type to <code>core/skills.py</code>, such as <code>links_resolve</code> that HEAD-requests every URL in the report. Free checks that catch problems early save reviewer calls.</p><p class="small muted">Touches: one dict in skills.py.</p></div>
+<div class="card"><h3>3 · A smarter bandit</h3><p>Replace epsilon-greedy in <code>Tuner.pick_model</code> with UCB1 (mean value + √(2 ln N / n)). Compare the two on five runs with <code>tests/fake_claude.py</code>.</p><p class="small muted">Touches: tuner.py only.</p></div>
+<div class="card"><h3>4 · A morning ping</h3><p>After <code>queue run</code>, send <code>MORNING.md</code> somewhere you'll see it: a Notion page, an email draft, a phone notification. Add it in <code>agent.py</code>, not the loop.</p><p class="small muted">Touches: the CLI only.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="verified"><div class="wrap">
+<h2>What's been tested, and what hasn't yet</h2>
+<table class="stack">
+<thead><tr><th>Part</th><th>Status</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Loop, stop rules, files, queue</td><td class="ok">Tested</td><td>8 offline tests with a simulated <code>claude</code> that also simulates the 5-hour window.</td></tr>
+<tr><td>Budget math, window reset, USD mode</td><td class="ok">Tested</td><td>Stops under share with real-% readings and with the token fallback.</td></tr>
+<tr><td>Tuner: costs, reserve, calibration, lessons</td><td class="ok">Tested</td><td>Learns across runs; lessons are deduplicated.</td></tr>
+<tr><td>Real Claude Code calls</td><td class="warn">Not yet</td><td>The build machine couldn't make real calls. First real run on your Mac is the true test.</td></tr>
+<tr><td>Stream % on a Pro account</td><td class="warn">Unverified</td><td>Reported to fill <code>utilization</code> only near limits on some versions. The other probes cover it.</td></tr>
+<tr><td>oauth usage probe</td><td class="warn">Unofficial</td><td>Same endpoint community status lines use. Remove it from <code>probes</code> if you'd rather not.</td></tr>
+<tr><td>launchd schedule</td><td class="warn">Not run</td><td>Template generated and checked; installing it is one command on your Mac.</td></tr>
+</tbody></table>
+<p class="small muted" style="margin-top:14px">Sources: <a href="https://code.claude.com/docs/en/statusline">Claude Code status line docs</a> (rate_limits fields), <a href="https://support.claude.com/en/articles/8324991-about-claude-s-pro-plan-usage">Pro plan usage</a>. The 44k tokens per window is a third-party estimate, about, not an official number.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={build:'var(--build)',check:'var(--check)',comp:'var(--comp)',fin:'var(--fin)'};
+const ids=['share','start','cost','gain'];
+let S,timer=null,busy=false;
+function fresh(){
+  const v=Object.fromEntries(ids.map(i=>[i,+$(i).value]));
+  S={...v,spent:0,segs:[],n:0,score:0,best:0,stall:0,reserve:4,est:v.cost,done:false,win:v.start};
+  $('o-share').textContent=v.share+'%';$('o-start').textContent=v.start+'%';
+  $('o-cost').textContent=v.cost+' pts';$('o-gain').textContent=v.gain.toFixed(1);
+  $('log').innerHTML='';$('stop').textContent='';
+  light(null);draw();
+}
+function light(id){for(const n of document.querySelectorAll('.node')){const on=n.id===id;n.classList.toggle('on',on);n.querySelector('rect').style.stroke=on?(n.dataset.c||'#4fc1c6'):'';}}
+['build','check','report','comp','gate','final'].forEach(k=>{const m={build:'#4fc1c6',check:'#f7e463',report:'#dfe4ff',comp:'#8f9cff',gate:'#dfe4ff',final:'#f5a35b'};$('n-'+k).dataset.c=m[k];});
+function draw(){
+  const m=$('meter');const tot=S.share;
+  m.innerHTML=S.segs.map(s=>`<span style="width:${Math.min(100,s.v/tot*100)}%;background:${C[s.k]}" title="${s.k}"></span>`).join('')+
+   `<div class="mark r" style="left:${Math.max(0,(tot-S.reserve)/tot*100)}%"></div>`;
+  $('m-left').textContent=`spent ${S.spent.toFixed(1)} of ${tot} pts`;
+  $('m-win').textContent=`window ${Math.min(100,S.win).toFixed(0)}%`;
+}
+function add(k,v){S.segs.push({k,v});S.spent+=v;S.win+=v;}
+function logline(t){const li=document.createElement('li');li.textContent=t;$('log').prepend(li);}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+function finish(why){
+  S.done=true;
+  add('fin',2.5);light('n-final');draw();
+  const msg={done:'Stopped: reviewer says done.',budget:'Stopped: next pass would cross the reserve line.',stalled:'Stopped: score stopped improving.',window:'Window full: would sleep until reset.'}[why];
+  $('stop').textContent=msg+` Used ${S.spent.toFixed(1)} of ${S.share} pts.`;
+  logline(`final  MORNING.md written (${why})`);
+}
+async function pass(){
+  if(S.done||busy)return false;busy=true;
+  light('n-gate');await wait(250);
+  const n=S.n+1,comp=n%3===0;
+  const next=S.est+(comp?S.cost*0.25:0);
+  if(S.share-S.spent-S.reserve<next){finish('budget');busy=false;return false;}
+  if(S.win+next>95){finish('window');busy=false;return false;}
+  S.n=n;
+  const jitter=0.75+((n*7919)%50)/100;
+  const c=S.cost*jitter;
+  light('n-build');add('build',c*0.65);draw();await wait(380);
+  light('n-check');add('check',c*0.35);draw();await wait(380);
+  const g=S.gain*(1-S.score/12)*(0.8+((n*104729)%40)/100);
+  S.score=Math.min(10,S.score+g);
+  light('n-report');await wait(220);
+  let cc=0;if(comp){light('n-comp');cc=S.cost*0.25;add('comp',cc);draw();await wait(300);}
+  S.est=S.est*0.5+c*0.5;
+  logline(`pass ${n}  score ${S.score.toFixed(1)}  cost ${(c+cc).toFixed(1)}  spent ${S.spent.toFixed(1)}`);
+  busy=false;
+  if(S.score>=8){finish('done');return false;}
+  if(S.score-S.best<0.3){if(++S.stall>=3){finish('stalled');return false;}}else{S.best=S.score;S.stall=0;}
+  return true;
+}
+async function runAll(){
+  if(timer)return;timer=1;$('run').disabled=true;
+  while(await pass()){await wait(200);}
+  timer=null;$('run').disabled=false;
+}
+ids.forEach(i=>$(i).addEventListener('input',()=>{if(!busy&&!timer)fresh();}));
+$('run').addEventListener('click',runAll);
+$('step').addEventListener('click',()=>{if(!timer)pass();});
+$('reset').addEventListener('click',()=>{if(!busy&&!timer)fresh();});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='Copied';}catch(e){b.textContent='Select and copy';}
+  setTimeout(()=>b.textContent='Copy',1500);
+}));
+fresh();
+}
+</script>
+</body>
+</html>
