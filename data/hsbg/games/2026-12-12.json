@@ -1,0 +1,3877 @@
+[
+ {
+  "start": "16:10:34.447",
+  "hero": "Forest Lord Cenarius",
+  "placement": 3,
+  "me_id": "8",
+  "player": "Tourist#11578",
+  "hero_card": "BG32_HERO_001",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "16:11:24.264",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": 45,
+    "damage_taken": 0,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "16:12:12.143",
+    "buys": [],
+    "buy_spells": [
+     "Recruit a Trainee"
+    ],
+    "sells": [],
+    "plays": [
+     "Recruit a Trainee",
+     "Dune Dweller"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 1
+   },
+   {
+    "round": 3,
+    "t": "16:12:56.126",
+    "buys": [],
+    "buy_spells": [
+     "Tavern Dish Banana"
+    ],
+    "sells": [],
+    "plays": [
+     "Tavern Dish Banana"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 1,
+    "tier": 2
+   },
+   {
+    "round": 4,
+    "t": "16:13:55.026",
+    "buys": [],
+    "buy_spells": [
+     "Strike Oil"
+    ],
+    "sells": [],
+    "plays": [
+     "Strike Oil"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 3,
+    "health_end": 37,
+    "damage_taken": 8
+   },
+   {
+    "round": 5,
+    "t": "16:15:13.959",
+    "buys": [
+     "Accord-o-Tron",
+     "Abyssal Envoy",
+     "Free Travel Winner",
+     "Bilgewater Breakout"
+    ],
+    "buy_spells": [
+     "Hasty Excavation"
+    ],
+    "sells": [],
+    "plays": [
+     "Accord-o-Tron",
+     "Abyssal Envoy",
+     "Free Travel Winner",
+     "Hasty Excavation",
+     "Bilgewater Breakout"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 34,
+    "damage_taken": 3,
+    "tier": 3
+   },
+   {
+    "round": 6,
+    "t": "16:16:43.142",
+    "buys": [
+     "Timecap'n Hooktail"
+    ],
+    "buy_spells": [
+     "Wealthy Bounty"
+    ],
+    "sells": [],
+    "plays": [
+     "Timewarped Sellemental",
+     "Timecap'n Hooktail",
+     "Wealthy Bounty"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 1,
+    "tier": 4
+   },
+   {
+    "round": 7,
+    "t": "16:18:55.676",
+    "buys": [
+     "En-Djinn Blazer",
+     "Effusive Dancer"
+    ],
+    "buy_spells": [
+     "Chef's Choice",
+     "Tavern Coin"
+    ],
+    "sells": [
+     "Bilgewater Breakout",
+     "Dune Dweller",
+     "Sellemental",
+     "En-Djinn Blazer",
+     "Water Droplet"
+    ],
+    "plays": [
+     "Chef's Choice",
+     "En-Djinn Blazer",
+     "Sellemental",
+     "Effusive Dancer",
+     "Invocation of Air",
+     "Water Droplet",
+     "Flaming Enforcer",
+     "Defender's Rites"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 5
+   },
+   {
+    "round": 8,
+    "t": "16:20:53.726",
+    "buys": [
+     "Drakkari Enchanter",
+     "Wave Watcher"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Accord-o-Tron",
+     "Abyssal Envoy"
+    ],
+    "plays": [
+     "Drakkari Enchanter",
+     "Wave Watcher",
+     "Winner's Bread"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 6,
+    "health_end": 19,
+    "damage_taken": 15
+   },
+   {
+    "round": 9,
+    "t": "16:23:06.875",
+    "buys": [
+     "Sellemental",
+     "Thunder Knight"
+    ],
+    "buy_spells": [
+     "Easterly Winds",
+     "Friendly Bounty",
+     "Chef's Choice",
+     "Eyes of the Earth Mother"
+    ],
+    "sells": [
+     "Free Travel Winner",
+     "Timecap'n Hooktail",
+     "Risen Rider",
+     "Sellemental",
+     "Sellemental",
+     "Flaming Enforcer",
+     "Water Droplet",
+     "Fire Baller",
+     "Thunder Knight"
+    ],
+    "plays": [
+     "Timewarped Nomi",
+     "Risen Rider",
+     "Triple Reward",
+     "Sellemental",
+     "Sellemental",
+     "Triple Reward",
+     "Desert Duelist",
+     "Water Droplet",
+     "Invocation of Air",
+     "Triple Reward",
+     "Easterly Winds",
+     "Friendly Bounty",
+     "Fire Baller",
+     "Thunder Knight",
+     "Chef's Choice",
+     "Effusive Dancer",
+     "Eyes of the Earth Mother",
+     "Invocation of Fire",
+     "Command the Elements",
+     "Invocation of Air",
+     "Invocation of Earth",
+     "Invocation of Water",
+     "Invocation of Fire"
+    ],
+    "rerolls": 8,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 6
+   },
+   {
+    "round": 10,
+    "t": "16:25:58.825",
+    "buys": [
+     "Drakkari Enchanter",
+     "Effusive Dancer",
+     "Desert Duelist"
+    ],
+    "buy_spells": [
+     "Leaf Through the Pages",
+     "Armor Stash"
+    ],
+    "sells": [
+     "Sky Admiral Rogers",
+     "Sellemental",
+     "Sellemental",
+     "Sky Admiral Rogers"
+    ],
+    "plays": [
+     "Invocation of Fire",
+     "Invocation of Fire",
+     "Invocation of Fire",
+     "Invocation of Fire",
+     "Leaf Through the Pages",
+     "Sky Admiral Rogers",
+     "Sky Admiral Rogers",
+     "Sellemental",
+     "Armor Stash",
+     "Triple Reward",
+     "Desert Duelist",
+     "Triple Reward",
+     "Sellemental",
+     "Effusive Dancer",
+     "Invocation of Fire",
+     "Invocation of Water",
+     "Hostile Bounty"
+    ],
+    "rerolls": 7,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 24,
+    "damage_taken": 0,
+    "tier": 6
+   },
+   {
+    "round": 11,
+    "t": "16:28:27.581",
+    "buys": [
+     "Wave Watcher",
+     "Drakkari Enchanter"
+    ],
+    "buy_spells": [
+     "Temperature Shift",
+     "Invocation of Water",
+     "Invocation of Air"
+    ],
+    "sells": [
+     "Water Droplet",
+     "Sellemental",
+     "Sellemental",
+     "Mantid Queen",
+     "Water Droplet",
+     "Catacomb Crasher",
+     "Merciless Warden",
+     "Snow Baller",
+     "Fire Baller",
+     "Gatekeeper Amalgam"
+    ],
+    "plays": [
+     "Water Droplet",
+     "Sellemental",
+     "Invocation of Air",
+     "Invocation of Air",
+     "Sellemental",
+     "Triple Reward",
+     "Triple Reward",
+     "Mantid Queen",
+     "Triple Reward",
+     "Water Droplet",
+     "Triple Reward",
+     "Catacomb Crasher",
+     "Temperature Shift",
+     "Merciless Warden",
+     "Snow Baller",
+     "Fire Baller",
+     "Gatekeeper Amalgam",
+     "Invocation of Water",
+     "Drakkari Enchanter",
+     "Drakkari Enchanter",
+     "Triple Reward",
+     "Invocation of Air",
+     "Wave Watcher"
+    ],
+    "rerolls": 10,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": 9,
+    "damage_taken": 15,
+    "tier": 6
+   },
+   {
+    "round": 12,
+    "t": "16:31:01.490",
+    "buys": [
+     "Thunder Knight",
+     "Tortollan Blue Shell",
+     "Wave Watcher",
+     "Unbound Tempest",
+     "Gatekeeper Amalgam"
+    ],
+    "buy_spells": [
+     "Planar Telescope",
+     "Leaf Through the Pages",
+     "Corrupted Coin",
+     "Invocation of Air"
+    ],
+    "sells": [
+     "Wave Watcher",
+     "Fire Baller",
+     "Tortollan Blue Shell",
+     "Thunder Knight",
+     "Sellemental",
+     "Sky Admiral Rogers",
+     "Wave Watcher",
+     "Wave Watcher",
+     "Water Droplet",
+     "Sellemental",
+     "Desert Duelist",
+     "Water Droplet",
+     "Gatekeeper Amalgam"
+    ],
+    "plays": [
+     "Planar Telescope",
+     "Leaf Through the Pages",
+     "Corrupted Coin",
+     "Invocation of Water",
+     "Invocation of Water",
+     "Fire Baller",
+     "Tortollan Blue Shell",
+     "Thunder Knight",
+     "Sellemental",
+     "Triple Reward",
+     "Sky Admiral Rogers",
+     "Invocation of Air",
+     "Unbound Tempest",
+     "Wave Watcher",
+     "Water Droplet",
+     "Sellemental",
+     "Triple Reward",
+     "Unbound Tempest",
+     "Water Droplet",
+     "Gatekeeper Amalgam",
+     "Land Upheaver"
+    ],
+    "rerolls": 6,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 6
+   },
+   {
+    "round": 13,
+    "t": "16:33:30.674",
+    "buys": [
+     "Defense Mechanism",
+     "Sin'dorei Straight Shot",
+     "Dune Dweller",
+     "Crackling Cyclone",
+     "Thunder Knight"
+    ],
+    "buy_spells": [
+     "Wealthy Bounty",
+     "Invocation of Earth"
+    ],
+    "sells": [
+     "Land Upheaver",
+     "Desert Duelist",
+     "Sellemental",
+     "Light Generator",
+     "Sellemental",
+     "Water Droplet",
+     "Sky Admiral Rogers",
+     "Water Droplet",
+     "Land Upheaver",
+     "Sky Admiral Rogers",
+     "Dune Dweller",
+     "Crackling Cyclone",
+     "Thunder Knight"
+    ],
+    "plays": [
+     "Desert Duelist",
+     "Invocation of Water",
+     "Sellemental",
+     "Triple Reward",
+     "Light Generator",
+     "Sellemental",
+     "Triple Reward",
+     "Unbound Tempest",
+     "Water Droplet",
+     "Triple Reward",
+     "Triple Reward",
+     "Sky Admiral Rogers",
+     "Land Upheaver",
+     "Water Droplet",
+     "Triple Reward",
+     "Sky Admiral Rogers",
+     "Dune Dweller",
+     "Crackling Cyclone",
+     "Wealthy Bounty",
+     "Defense Mechanism",
+     "Invocation of Earth",
+     "Thunder Knight",
+     "Sin'dorei Straight Shot",
+     "Command the Elements",
+     "Invocation of Air",
+     "Invocation of Water",
+     "Invocation of Fire",
+     "Command the Elements"
+    ],
+    "rerolls": 11,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": -2,
+    "damage_taken": 11,
+    "tier": 6
+   }
+  ]
+ },
+ {
+  "start": "16:37:26.739",
+  "hero": "Silas Darkmoon",
+  "placement": 1,
+  "me_id": "6",
+  "player": "Tourist#11578",
+  "hero_card": "TB_BaconShop_HERO_90",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "16:38:20.556",
+    "buys": [
+     "Aureate Laureate"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Aureate Laureate"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "16:39:08.406",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 3,
+    "t": "16:39:48.222",
+    "buys": [
+     "Obsessive Artisan"
+    ],
+    "buy_spells": [
+     "Pointy Arrow"
+    ],
+    "sells": [],
+    "plays": [
+     "Obsessive Artisan",
+     "Pointy Arrow"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 4,
+    "t": "16:40:45.588",
+    "buys": [],
+    "buy_spells": [
+     "Tavern Coin"
+    ],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 3
+   },
+   {
+    "round": 5,
+    "t": "16:42:01.289",
+    "buys": [
+     "Flying Monkey",
+     "Intrepid Botanist"
+    ],
+    "buy_spells": [
+     "Overconfidence"
+    ],
+    "sells": [],
+    "plays": [
+     "Flying Monkey",
+     "Prize",
+     "Accord-o-Tron",
+     "Intrepid Botanist",
+     "Tavern Coin",
+     "Lovesick Balladist",
+     "Overconfidence"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 3
+   },
+   {
+    "round": 6,
+    "t": "16:43:30.221",
+    "buys": [
+     "Iron Groundskeeper"
+    ],
+    "buy_spells": [
+     "Winner's Bread",
+     "Overconfidence"
+    ],
+    "sells": [
+     "Lovesick Balladist",
+     "Intrepid Botanist",
+     "Obsessive Artisan"
+    ],
+    "plays": [
+     "Iron Groundskeeper",
+     "Prize",
+     "Squirky",
+     "Winner's Bread",
+     "Fortify",
+     "Fortify",
+     "Timewarped Morchie",
+     "Timewarped Skipper",
+     "Overconfidence",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 7,
+    "t": "16:45:40.171",
+    "buys": [
+     "Ambitious Cannoneer",
+     "Young Mukla"
+    ],
+    "buy_spells": [
+     "Tricky Trousers",
+     "Winner's Bread"
+    ],
+    "sells": [
+     "Accord-o-Tron",
+     "Iron Groundskeeper",
+     "Squirky"
+    ],
+    "plays": [
+     "Timewarped Cutlassier",
+     "Tricky Trousers",
+     "Prize",
+     "Ambitious Cannoneer",
+     "Winner's Bread",
+     "Tavern Dish Banana",
+     "U'cha the Mighty",
+     "Tavern Dish Banana"
+    ],
+    "rerolls": 4,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 8,
+    "t": "16:47:32.740",
+    "buys": [
+     "Tad",
+     "Decoy Conjurer",
+     "Obsessive Artisan",
+     "Clunker Junker",
+     "Bilgewater Breakout",
+     "Flying Monkey"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Ambitious Cannoneer",
+     "Patron Gatherer",
+     "Young Mukla",
+     "Patron Gatherer",
+     "Tad",
+     "Shoalfin Mystic",
+     "Decoy Conjurer",
+     "Scarlet Survivor",
+     "Timewarped Cutlassier",
+     "Clunker Junker",
+     "Bilgewater Breakout",
+     "Lovesick Balladist"
+    ],
+    "plays": [
+     "Patron Gatherer",
+     "Young Mukla",
+     "Patron Gatherer",
+     "Tad",
+     "Shoalfin Mystic",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Decoy Conjurer",
+     "Scarlet Survivor",
+     "Obsessive Artisan",
+     "Clunker Junker",
+     "Bilgewater Breakout",
+     "Prize",
+     "Lovesick Balladist",
+     "Timewarped Mycologist"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 9,
+    "t": "16:49:42.213",
+    "buys": [
+     "Alleycat",
+     "Future Fighter",
+     "Shoalfin Mystic",
+     "Intrepid Botanist",
+     "Prosthetic Hand"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Aureate Laureate",
+     "U'cha the Mighty",
+     "Flying Monkey",
+     "Lullabot",
+     "Alleycat",
+     "Tabbycat",
+     "Cut-rate Crewman",
+     "Alleycat",
+     "Tabbycat",
+     "Reef Explorer",
+     "Magicfin Apprentice",
+     "Magicfin Apprentice",
+     "Obsessive Artisan",
+     "Future Fighter",
+     "Flighty Scout",
+     "Aureate Laureate",
+     "Shoalfin Mystic",
+     "Scarlet Survivor",
+     "Monstrous Macaw",
+     "Magicfin Apprentice"
+    ],
+    "plays": [
+     "Lullabot",
+     "Alleycat",
+     "Cut-rate Crewman",
+     "Alleycat",
+     "Reef Explorer",
+     "Magicfin Apprentice",
+     "Staff of Enrichment",
+     "Magicfin Apprentice",
+     "Weapons Forge",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Timewarped Tour Group",
+     "Future Fighter",
+     "Flying Monkey",
+     "Monstrous Macaw",
+     "Flighty Scout",
+     "Aureate Laureate",
+     "Shoalfin Mystic",
+     "Pointy Arrow",
+     "Scarlet Survivor",
+     "Timewarped Mycologist",
+     "Strike Oil",
+     "Magicfin Apprentice",
+     "Intrepid Botanist",
+     "Prosthetic Hand"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "health_end": 56,
+    "tier": 5,
+    "damage_taken": 0
+   },
+   {
+    "round": 10,
+    "t": "16:52:28.148",
+    "buys": [
+     "Future Fighter"
+    ],
+    "buy_spells": [
+     "Seafood Stew"
+    ],
+    "sells": [
+     "Intrepid Botanist",
+     "Timewarped Sr. Scout",
+     "Bilgewater Breakout",
+     "Magicfin Apprentice",
+     "Magicfin Apprentice",
+     "Future Fighter",
+     "Bubble Gunner",
+     "Aureate Laureate"
+    ],
+    "plays": [
+     "Timewarped Sr. Scout",
+     "Bilgewater Breakout",
+     "Magicfin Apprentice",
+     "Leaf Through the Pages",
+     "Magicfin Apprentice",
+     "Overconfidence",
+     "Future Fighter",
+     "Bubble Gunner",
+     "Prize",
+     "Aureate Laureate",
+     "Shamanic Tidecaller",
+     "Seafood Stew",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana"
+    ],
+    "rerolls": 3,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 6
+   },
+   {
+    "round": 11,
+    "t": "16:54:45.552",
+    "buys": [
+     "Tad",
+     "Reef Explorer",
+     "Emerald Proto-Whelp"
+    ],
+    "buy_spells": [
+     "Cloning Conch",
+     "Channel the Devourer"
+    ],
+    "sells": [
+     "Shamanic Tidecaller",
+     "Timewarped Amalgam of the Deep",
+     "Humming Bird",
+     "Timewarped Morchie",
+     "Tad",
+     "Patron Gatherer",
+     "Alleycat",
+     "Reef Explorer",
+     "Flying Monkey",
+     "Greymist Infiltrator",
+     "Emerald Proto-Whelp",
+     "Lovesick Balladist"
+    ],
+    "plays": [
+     "Timewarped Amalgam of the Deep",
+     "Humming Bird",
+     "Patron Gatherer",
+     "Tad",
+     "Gorloc Gardener",
+     "Alleycat",
+     "Reef Explorer",
+     "Prize",
+     "Primitive Painter",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Repair Job",
+     "Cloning Conch",
+     "Greymist Infiltrator",
+     "Golden Touch",
+     "Emerald Proto-Whelp",
+     "Triple Reward",
+     "Lovesick Balladist",
+     "Azerite Empowerment",
+     "Repair Job",
+     "Primitive Painter"
+    ],
+    "rerolls": 3,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 6
+   },
+   {
+    "round": 12,
+    "t": "16:57:04.530",
+    "buys": [
+     "Very Hungry Winterfinner",
+     "Hackerfin",
+     "Bilgewater Breakout",
+     "Tad",
+     "Shoalfin Mystic"
+    ],
+    "buy_spells": [
+     "Wealthy Bounty",
+     "Deepwater Clan"
+    ],
+    "sells": [
+     "Timewarped Mycologist",
+     "Cut-rate Crewman",
+     "Deepwater Chieftain",
+     "Magicfin Apprentice",
+     "Sewer Rat",
+     "Cut-rate Crewman",
+     "Very Hungry Winterfinner",
+     "Magicfin Apprentice",
+     "Patron Gatherer",
+     "Fire-forged Evoker",
+     "Patron Gatherer",
+     "Bilgewater Breakout",
+     "Lullabot",
+     "Shoalfin Mystic",
+     "Scarlet Survivor",
+     "Tad"
+    ],
+    "plays": [
+     "Channel the Devourer",
+     "A New Sprout",
+     "Cut-rate Crewman",
+     "Hired Headhunter",
+     "Deepwater Chieftain",
+     "Deepwater Clan",
+     "Staff of Enrichment",
+     "Magicfin Apprentice",
+     "Sewer Rat",
+     "Firescale Hoarder",
+     "Tricky Trousers",
+     "Wealthy Bounty",
+     "Cut-rate Crewman",
+     "Very Hungry Winterfinner",
+     "Shiny Ring",
+     "Magicfin Apprentice",
+     "Patron Gatherer",
+     "Triple Reward",
+     "Fire-forged Evoker",
+     "Patron Gatherer",
+     "Echoing Roar",
+     "Bilgewater Breakout",
+     "Deepwater Clan",
+     "Lullabot",
+     "Shoalfin Mystic",
+     "Staff of Enrichment",
+     "Overconfidence",
+     "Scarlet Survivor",
+     "Tad",
+     "Greymist Infiltrator"
+    ],
+    "rerolls": 5,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 47,
+    "damage_taken": 9,
+    "tier": 6
+   },
+   {
+    "round": 13,
+    "t": "16:59:25.596",
+    "buys": [
+     "Enchanted Sentinel",
+     "Heroic Underdog",
+     "Shoalfin Mystic",
+     "Shoalfin Mystic",
+     "Shoalfin Mystic",
+     "Patron Gatherer"
+    ],
+    "buy_spells": [
+     "Deepwater Clan",
+     "Weapons Forge"
+    ],
+    "sells": [
+     "Greymist Infiltrator",
+     "Scarlet Survivor",
+     "Magicfin Apprentice",
+     "Heroic Underdog",
+     "Wizened Captain",
+     "Firescale Hoarder",
+     "Hackerfin",
+     "Hackerfin",
+     "Magicfin Apprentice",
+     "Shoalfin Mystic",
+     "Flighty Scout",
+     "Shoalfin Mystic",
+     "Shoalfin Mystic",
+     "Bubble Gunner",
+     "Lullabot"
+    ],
+    "plays": [
+     "Enchanted Sentinel",
+     "Shiny Ring",
+     "Overconfidence",
+     "Scarlet Survivor",
+     "Magicfin Apprentice",
+     "Heroic Underdog",
+     "Triple Reward",
+     "Wizened Captain",
+     "Deepwater Clan",
+     "Prize",
+     "Gatekeeper Amalgam",
+     "Repair Job",
+     "Overconfidence",
+     "Hackerfin",
+     "Hackerfin",
+     "Magicfin Apprentice",
+     "Staff of Enrichment",
+     "Shoalfin Mystic",
+     "Flighty Scout",
+     "Shoalfin Mystic",
+     "Shoalfin Mystic",
+     "Bubble Gunner",
+     "Overconfidence",
+     "Lullabot",
+     "Time Management",
+     "Weapons Forge",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Patron Gatherer",
+     "Prize",
+     "Primitive Painter"
+    ],
+    "rerolls": 6,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 23,
+    "damage_taken": 24,
+    "tier": 6
+   },
+   {
+    "round": 14,
+    "t": "17:01:45.172",
+    "buys": [
+     "Enchanted Sentinel",
+     "Gormling Gourmet",
+     "Mechagnome Interpreter",
+     "Accord-o-Tron"
+    ],
+    "buy_spells": [
+     "Weapons Forge"
+    ],
+    "sells": [
+     "Patron Gatherer",
+     "Gormling Gourmet",
+     "Mechagnome Interpreter",
+     "Flighty Scout"
+    ],
+    "plays": [
+     "Enchanted Sentinel",
+     "Gormling Gourmet",
+     "Triple Reward",
+     "Seafood Stew",
+     "Repair Job",
+     "Young Murk-Eye",
+     "Mechagnome Interpreter",
+     "Overconfidence",
+     "Flighty Scout",
+     "Weapons Forge",
+     "Accord-o-Tron",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Pointy Arrow"
+    ],
+    "rerolls": 3,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 6
+   },
+   {
+    "round": 15,
+    "t": "17:03:55.084",
+    "buys": [
+     "Shoalfin Mystic",
+     "Iron Groundskeeper",
+     "Ambitious Cannoneer",
+     "Future Fighter",
+     "Hostile Haggler",
+     "Shoalfin Mystic",
+     "Surging Sanctifier"
+    ],
+    "buy_spells": [
+     "Hasty Excavation",
+     "Cloning Conch"
+    ],
+    "sells": [
+     "Shoalfin Mystic",
+     "Iron Groundskeeper",
+     "Emerald Proto-Whelp",
+     "Young Murk-Eye",
+     "Ambitious Cannoneer",
+     "Manasaber",
+     "Future Fighter",
+     "Manasaber",
+     "Hostile Haggler",
+     "Aureate Laureate",
+     "Bubble Gunner",
+     "Bubble Gunner",
+     "Shoalfin Mystic",
+     "Patron Gatherer"
+    ],
+    "plays": [
+     "Shoalfin Mystic",
+     "Iron Groundskeeper",
+     "Careful Investment",
+     "Emerald Proto-Whelp",
+     "Prize",
+     "Primitive Painter",
+     "Staff of Enrichment",
+     "Ambitious Cannoneer",
+     "Manasaber",
+     "Future Fighter",
+     "Staff of Enrichment",
+     "Manasaber",
+     "Hasty Excavation",
+     "Hostile Haggler",
+     "Aureate Laureate",
+     "Cloning Conch",
+     "Bubble Gunner",
+     "Bubble Gunner",
+     "Shoalfin Mystic",
+     "Patron Gatherer",
+     "Surging Sanctifier",
+     "Fortify",
+     "Staff of Enrichment",
+     "Time Management",
+     "Fortify"
+    ],
+    "rerolls": 6,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 20,
+    "damage_taken": 3,
+    "tier": 6
+   }
+  ]
+ },
+ {
+  "start": "17:07:19.102",
+  "hero": "Pyramad",
+  "placement": 3,
+  "me_id": "8",
+  "player": "Tourist#11578",
+  "hero_card": "TB_BaconShop_HERO_39",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "17:08:07.151",
+    "buys": [],
+    "buy_spells": [
+     "Them Apples"
+    ],
+    "sells": [],
+    "plays": [
+     "Them Apples",
+     "Alleycat"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "17:08:55.068",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 3,
+    "t": "17:09:38.651",
+    "buys": [
+     "Decoy Conjurer"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Wrath Weaver",
+     "Decoy Conjurer"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 4,
+    "t": "17:10:41.218",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [
+     "Tabbycat"
+    ],
+    "plays": [
+     "Annoy-o-Module"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 3
+   },
+   {
+    "round": 5,
+    "t": "17:11:59.235",
+    "buys": [],
+    "buy_spells": [
+     "Search Through Time"
+    ],
+    "sells": [],
+    "plays": [
+     "Mummifier",
+     "Laboratory Assistant",
+     "Search Through Time"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 47,
+    "damage_taken": 0,
+    "tier": 3
+   },
+   {
+    "round": 6,
+    "t": "17:13:32.469",
+    "buys": [
+     "Risen Rider"
+    ],
+    "buy_spells": [
+     "Leaf Through the Pages",
+     "Them Apples"
+    ],
+    "sells": [
+     "Alleycat",
+     "Laboratory Assistant",
+     "Great Wolf Cub"
+    ],
+    "plays": [
+     "Diremuck Forager",
+     "Auto Assembler",
+     "Great Wolf Cub",
+     "Goldrinn's Blessing",
+     "Risen Rider",
+     "Leaf Through the Pages",
+     "Timewarped Recycler"
+    ],
+    "rerolls": 4,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 3
+   },
+   {
+    "round": 7,
+    "t": "17:15:48.568",
+    "buys": [
+     "Intrepid Botanist",
+     "Plaguerunner"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Diremuck Forager",
+     "Wrath Weaver"
+    ],
+    "plays": [
+     "Them Apples",
+     "Intrepid Botanist",
+     "Plaguerunner"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 4,
+    "health_end": 37,
+    "damage_taken": 10
+   },
+   {
+    "round": 8,
+    "t": "17:17:51.186",
+    "buys": [],
+    "buy_spells": [
+     "Search Through Time"
+    ],
+    "sells": [
+     "Decoy Conjurer"
+    ],
+    "plays": [
+     "Shackled Shade",
+     "Search Through Time"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 5,
+    "health_end": 27,
+    "damage_taken": 10
+   },
+   {
+    "round": 9,
+    "t": "17:20:00.745",
+    "buys": [
+     "Graveyard Skulker",
+     "Rodeo Performer"
+    ],
+    "buy_spells": [
+     "Eyes of the Earth Mother"
+    ],
+    "sells": [
+     "Intrepid Botanist",
+     "Annoy-o-Module",
+     "Risen Rider",
+     "Hackerfin",
+     "Rodeo Performer"
+    ],
+    "plays": [
+     "Timewarped Ghoul-acabra",
+     "Hackerfin",
+     "Graveyard Skulker",
+     "Rodeo Performer",
+     "Planar Telescope",
+     "Prosthetic Hand",
+     "Eyes of the Earth Mother"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 6
+   },
+   {
+    "round": 10,
+    "t": "17:22:53.993",
+    "buys": [
+     "Prosthetic Hand",
+     "Risen Rider",
+     "Handless Forsaken",
+     "Scaretaker"
+    ],
+    "buy_spells": [
+     "Unholy Ritual"
+    ],
+    "sells": [
+     "Graveyard Skulker"
+    ],
+    "plays": [
+     "Handless Forsaken",
+     "Scaretaker",
+     "Risen Rider",
+     "Prosthetic Hand",
+     "Unholy Ritual"
+    ],
+    "rerolls": 7,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 16,
+    "damage_taken": 11,
+    "tier": 6
+   },
+   {
+    "round": 11,
+    "t": "17:25:28.657",
+    "buys": [
+     "Thundering Abomination",
+     "Patrolling Gargoyle",
+     "Handless Forsaken",
+     "Catacomb Crasher"
+    ],
+    "buy_spells": [
+     "Careful Investment",
+     "Tricky Trousers",
+     "Careful Investment",
+     "Careful Investment"
+    ],
+    "sells": [
+     "Shackled Shade",
+     "Patrolling Gargoyle"
+    ],
+    "plays": [
+     "Patrolling Gargoyle",
+     "Unholy Ritual",
+     "Careful Investment",
+     "Careful Investment",
+     "Catacomb Crasher",
+     "Tricky Trousers",
+     "Careful Investment"
+    ],
+    "rerolls": 9,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 5,
+    "damage_taken": 11,
+    "tier": 6
+   },
+   {
+    "round": 12,
+    "t": "17:27:57.274",
+    "buys": [
+     "Rodeo Performer",
+     "Plaguerunner",
+     "Prosthetic Hand",
+     "Patrolling Gargoyle",
+     "Prosthetic Hand",
+     "Prosthetic Hand"
+    ],
+    "buy_spells": [
+     "Eyes of the Earth Mother",
+     "Leaf Through the Pages",
+     "Tavern Coin",
+     "Careful Investment"
+    ],
+    "sells": [
+     "Risen Rider",
+     "Handless Forsaken",
+     "Rodeo Performer",
+     "Patrolling Gargoyle"
+    ],
+    "plays": [
+     "Handless Forsaken",
+     "Eyes of the Earth Mother",
+     "Rodeo Performer",
+     "Unholy Ritual",
+     "Leaf Through the Pages",
+     "Prosthetic Hand",
+     "Tavern Coin",
+     "Careful Investment",
+     "Patrolling Gargoyle",
+     "Unholy Ritual",
+     "Thundering Abomination",
+     "Prosthetic Hand",
+     "Prosthetic Hand"
+    ],
+    "rerolls": 11,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 6
+   },
+   {
+    "round": 13,
+    "t": "17:30:24.491",
+    "buys": [
+     "Prosthetic Hand"
+    ],
+    "buy_spells": [
+     "Unmasked Identity",
+     "Saloon's Finest",
+     "Search Through Time",
+     "Chef's Choice",
+     "Contracted Corpse"
+    ],
+    "sells": [],
+    "plays": [
+     "Unmasked Identity",
+     "Prosthetic Hand",
+     "Saloon's Finest"
+    ],
+    "rerolls": 16,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": -12,
+    "damage_taken": 17,
+    "tier": 6
+   }
+  ]
+ },
+ {
+  "start": "17:34:35.094",
+  "hero": "Zephrys, the Great",
+  "placement": 2,
+  "me_id": "3",
+  "player": "Tourist#11578",
+  "hero_card": "TB_BaconShop_HERO_91",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "17:35:22.966",
+    "buys": [
+     "Alleycat"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Alleycat"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 45,
+    "damage_taken": 0,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "17:36:10.899",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 2,
+    "health_end": 41,
+    "damage_taken": 4
+   },
+   {
+    "round": 3,
+    "t": "17:36:52.982",
+    "buys": [
+     "Decoy Conjurer"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Decoy Conjurer",
+     "Electric Synthesizer"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 4,
+    "t": "17:37:50.866",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [
+     "Alleycat"
+    ],
+    "plays": [
+     "Scarlet Survivor"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 3,
+    "health_end": 31,
+    "damage_taken": 10
+   },
+   {
+    "round": 5,
+    "t": "17:39:08.616",
+    "buys": [
+     "Gormling Gourmet",
+     "Electric Synthesizer"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Tabbycat",
+     "Intrepid Botanist"
+    ],
+    "plays": [
+     "Intrepid Botanist",
+     "Gormling Gourmet",
+     "Electric Synthesizer",
+     "Seafood Stew"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 24,
+    "damage_taken": 7,
+    "tier": 3
+   },
+   {
+    "round": 6,
+    "t": "17:40:36.239",
+    "buys": [
+     "Decoy Conjurer"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Decoy Conjurer",
+     "Gormling Gourmet",
+     "Electric Synthesizer",
+     "Boom-in-a-Box",
+     "Scarlet Survivor"
+    ],
+    "plays": [
+     "Timewarped Morchie",
+     "Timewarped Clan Trainer",
+     "Electric Synthesizer",
+     "Triple Reward",
+     "Boom-in-a-Box",
+     "Seafood Stew",
+     "Flying Monkey",
+     "Decoy Conjurer"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 19,
+    "damage_taken": 5,
+    "tier": 3
+   },
+   {
+    "round": 7,
+    "t": "17:42:47.200",
+    "buys": [
+     "Young Mukla"
+    ],
+    "buy_spells": [
+     "Might of Stormwind"
+    ],
+    "sells": [
+     "Decoy Conjurer",
+     "Flying Monkey",
+     "Young Mukla"
+    ],
+    "plays": [
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Young Mukla",
+     "Might of Stormwind",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Timewarped Mycologist",
+     "Chef's Choice",
+     "Magicfin Apprentice",
+     "Diremuck Forager"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 3
+   },
+   {
+    "round": 8,
+    "t": "17:44:46.398",
+    "buys": [],
+    "buy_spells": [
+     "Fortify"
+    ],
+    "sells": [
+     "Magicfin Apprentice",
+     "Flighty Scout",
+     "Diremuck Forager",
+     "Timewarped Mycologist",
+     "Magicfin Apprentice",
+     "Timewarped Morchie"
+    ],
+    "plays": [
+     "Timewarped Clan Trainer",
+     "Flighty Scout",
+     "Echoing Roar",
+     "Magicfin Apprentice",
+     "Fortify"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 4,
+    "health_end": 4,
+    "damage_taken": 15
+   },
+   {
+    "round": 9,
+    "t": "17:46:55.517",
+    "buys": [
+     "Cord Puller"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Cord Puller"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 10,
+    "t": "17:49:50.953",
+    "buys": [
+     "Timewarped Clan Trainer",
+     "Timewarped Clan Trainer"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Cord Puller"
+    ],
+    "plays": [
+     "Timewarped Wisdomball",
+     "Timewarped Clan Trainer",
+     "Timewarped Clan Trainer",
+     "Triple Reward",
+     "Draconic Warden",
+     "Blue Chromadrake",
+     "Repair Job"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 11,
+    "t": "17:52:26.252",
+    "buys": [
+     "Annoy-o-Module"
+    ],
+    "buy_spells": [
+     "Careful Investment"
+    ],
+    "sells": [
+     "Blue Chromadrake",
+     "Draconic Warden",
+     "Green Chromadrake"
+    ],
+    "plays": [
+     "Careful Investment",
+     "Green Chromadrake",
+     "Annoy-o-Module"
+    ],
+    "rerolls": 3,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 12,
+    "t": "17:55:04.030",
+    "buys": [
+     "Deadly Spore",
+     "Underrot Spawn"
+    ],
+    "buy_spells": [
+     "Tavern Coin"
+    ],
+    "sells": [
+     "Annoy-o-Module"
+    ],
+    "plays": [
+     "Tavern Coin",
+     "Underrot Spawn",
+     "Deadly Spore"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 13,
+    "t": "17:57:27.173",
+    "buys": [
+     "Alleycat"
+    ],
+    "buy_spells": [
+     "A New Sprout"
+    ],
+    "sells": [
+     "Underrot Spawn",
+     "Deadly Spore"
+    ],
+    "plays": [
+     "A New Sprout",
+     "Zoatroid",
+     "Alleycat"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 14,
+    "t": "18:00:03.851",
+    "buys": [
+     "Drifting Sacrifice",
+     "Faceless Operative"
+    ],
+    "buy_spells": [
+     "Chef's Choice"
+    ],
+    "sells": [
+     "Alleycat",
+     "Tabbycat",
+     "Zoatroid",
+     "Aberrant Tentacle",
+     "Faceless Operative"
+    ],
+    "plays": [
+     "Aberrant Tentacle",
+     "Chef's Choice",
+     "Mindbending Recruiter",
+     "Drifting Sacrifice",
+     "Faceless Operative",
+     "Zoatroid",
+     "Cutthroat K'Thir"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": -18,
+    "damage_taken": 22,
+    "tier": 4
+   }
+  ]
+ },
+ {
+  "start": "18:04:03.105",
+  "hero": "Mutanus the Devourer",
+  "placement": 4,
+  "me_id": "1",
+  "player": "Tourist#11578",
+  "hero_card": "BG20_HERO_301",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "18:04:54.551",
+    "buys": [],
+    "buy_spells": [
+     "A New Sprout"
+    ],
+    "sells": [],
+    "plays": [
+     "A New Sprout",
+     "Zoatroid"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "18:05:42.550",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 3,
+    "t": "18:06:23.709",
+    "buys": [
+     "Decoy Conjurer"
+    ],
+    "buy_spells": [
+     "Winner's Bread"
+    ],
+    "sells": [
+     "Aberrant Tentacle"
+    ],
+    "plays": [
+     "Decoy Conjurer",
+     "Aberrant Tentacle",
+     "Tusked Camper",
+     "Winner's Bread"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": 46,
+    "damage_taken": 0,
+    "tier": 2
+   },
+   {
+    "round": 4,
+    "t": "18:07:21.038",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Soul Rewinder"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 1,
+    "tier": 3
+   },
+   {
+    "round": 5,
+    "t": "18:08:34.378",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 4,
+    "health_end": 39,
+    "damage_taken": 7
+   },
+   {
+    "round": 6,
+    "t": "18:10:00.391",
+    "buys": [
+     "Intrepid Botanist"
+    ],
+    "buy_spells": [
+     "Seafood Stew"
+    ],
+    "sells": [
+     "Tusked Camper",
+     "Intrepid Botanist"
+    ],
+    "plays": [
+     "Timewarped Morchie",
+     "Timewarped Clan Trainer",
+     "Intrepid Botanist",
+     "Seafood Stew"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 4
+   },
+   {
+    "round": 7,
+    "t": "18:12:12.754",
+    "buys": [
+     "Tortollan Blue Shell"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Timewarped Sr. Scout",
+     "Tortollan Blue Shell"
+    ],
+    "rerolls": 1,
+    "freezes": 1,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 30,
+    "damage_taken": 9,
+    "tier": 4
+   },
+   {
+    "round": 8,
+    "t": "18:14:07.979",
+    "buys": [
+     "Accord-o-Tron",
+     "Dauntless Adventurer"
+    ],
+    "buy_spells": [
+     "Weapons Forge",
+     "Defender's Rites"
+    ],
+    "sells": [
+     "Timewarped Sr. Scout"
+    ],
+    "plays": [
+     "Accord-o-Tron",
+     "Defender's Rites"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 4
+   },
+   {
+    "round": 9,
+    "t": "18:16:14.845",
+    "buys": [
+     "Laboratory Assistant"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Accord-o-Tron",
+     "Timewarped Recyclebot",
+     "Dauntless Adventurer",
+     "Timewarped Scrapsmith",
+     "Laboratory Assistant"
+    ],
+    "plays": [
+     "Dauntless Adventurer",
+     "Timewarped Ball of Minions",
+     "Timewarped Scrapsmith",
+     "Blood Gem",
+     "Timewarped Recyclebot",
+     "Satellite",
+     "Satellite",
+     "Weapons Forge",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Laboratory Assistant",
+     "Pointy Arrow",
+     "Bonker"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 5,
+    "health_end": 15,
+    "damage_taken": 15
+   },
+   {
+    "round": 10,
+    "t": "18:19:08.779",
+    "buys": [
+     "Annoy-o-Module"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Bonker",
+     "Timewarped Recyclebot"
+    ],
+    "plays": [
+     "Timewarped Recyclebot",
+     "Annoy-o-Module",
+     "Satellite",
+     "Satellite"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 3,
+    "damage_taken": 12,
+    "tier": 5
+   },
+   {
+    "round": 11,
+    "t": "18:21:42.151",
+    "buys": [
+     "Underrot Infestor"
+    ],
+    "buy_spells": [
+     "Careful Investment"
+    ],
+    "sells": [],
+    "plays": [
+     "Timewarped Amalgam of the Deep",
+     "Hackerfin"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 5
+   },
+   {
+    "round": 12,
+    "t": "18:24:15.035",
+    "buys": [
+     "Heroic Underdog"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Hackerfin",
+     "Timewarped Amalgam of the Deep"
+    ],
+    "plays": [
+     "Underrot Infestor",
+     "Careful Investment",
+     "Heroic Underdog",
+     "Tad"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 5
+   },
+   {
+    "round": 13,
+    "t": "18:26:50.774",
+    "buys": [
+     "Rescue Bot"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Tad",
+     "Very Hungry Winterfinner",
+     "Heroic Underdog"
+    ],
+    "plays": [
+     "Very Hungry Winterfinner",
+     "Rescue Bot"
+    ],
+    "rerolls": 6,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": -12,
+    "damage_taken": 15,
+    "tier": 5
+   }
+  ]
+ },
+ {
+  "start": "18:30:47.929",
+  "hero": "Malygos",
+  "placement": 3,
+  "me_id": "2",
+  "player": "Tourist#11578",
+  "hero_card": "TB_BaconShop_HERO_58",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "18:31:41.373",
+    "buys": [
+     "Zoatroid"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Zoatroid"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 45,
+    "damage_taken": 0,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "18:32:29.369",
+    "buys": [],
+    "buy_spells": [
+     "Fortify"
+    ],
+    "sells": [
+     "Zoatroid"
+    ],
+    "plays": [
+     "Aberrant Tentacle",
+     "Fortify"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 3,
+    "t": "18:33:12.587",
+    "buys": [
+     "Electric Synthesizer"
+    ],
+    "buy_spells": [
+     "Chef's Choice"
+    ],
+    "sells": [],
+    "plays": [
+     "Chef's Choice",
+     "Future Fighter",
+     "Electric Synthesizer"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 4,
+    "t": "18:34:11.471",
+    "buys": [],
+    "buy_spells": [
+     "Pointy Arrow"
+    ],
+    "sells": [],
+    "plays": [
+     "Pointy Arrow"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 3
+   },
+   {
+    "round": 5,
+    "t": "18:35:29.199",
+    "buys": [
+     "Future Fighter",
+     "Young Mukla"
+    ],
+    "buy_spells": [
+     "Tavern Dish Banana"
+    ],
+    "sells": [],
+    "plays": [
+     "Future Fighter",
+     "Young Mukla"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 3
+   },
+   {
+    "round": 6,
+    "t": "18:36:59.581",
+    "buys": [
+     "Iron Groundskeeper"
+    ],
+    "buy_spells": [
+     "Tavern Dish Banana"
+    ],
+    "sells": [],
+    "plays": [
+     "Iron Groundskeeper",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Fortify",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 4,
+    "health_end": 35,
+    "damage_taken": 10
+   },
+   {
+    "round": 7,
+    "t": "18:39:12.757",
+    "buys": [
+     "Apprentice of Sefin",
+     "Future Fighter",
+     "Timeless Mount"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Young Mukla"
+    ],
+    "plays": [
+     "Future Fighter",
+     "Triple Reward",
+     "Firescale Hoarder",
+     "Apprentice of Sefin",
+     "Timeless Mount",
+     "Shiny Ring",
+     "Fortify"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 25,
+    "damage_taken": 10,
+    "tier": 4
+   },
+   {
+    "round": 8,
+    "t": "18:41:09.408",
+    "buys": [
+     "Young Mukla",
+     "Shoalfin Mystic"
+    ],
+    "buy_spells": [
+     "Weapons Forge"
+    ],
+    "sells": [
+     "Electric Synthesizer",
+     "Tsunami Surfer",
+     "Scarlet Survivor",
+     "Young Mukla",
+     "Shoalfin Mystic"
+    ],
+    "plays": [
+     "The Shadow of Doubt",
+     "Shiny Ring",
+     "Young Murk-Eye",
+     "Young Mukla",
+     "Shoalfin Mystic",
+     "Echoing Roar",
+     "Echoing Roar",
+     "Invocation of Water"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 5,
+    "health_end": 10,
+    "damage_taken": 15
+   },
+   {
+    "round": 9,
+    "t": "18:43:16.860",
+    "buys": [
+     "Wandering Willbreaker",
+     "Young Mukla",
+     "Wandering Willbreaker",
+     "Titus Rivendare"
+    ],
+    "buy_spells": [
+     "Corrupted Coin"
+    ],
+    "sells": [
+     "Wandering Willbreaker",
+     "Young Mukla",
+     "Wandering Willbreaker"
+    ],
+    "plays": [
+     "Echoing Roar",
+     "Echoing Roar",
+     "Wandering Willbreaker",
+     "Armor Stash",
+     "Young Mukla",
+     "Wandering Willbreaker",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Corrupted Coin",
+     "Staff of Enrichment",
+     "Titus Rivendare",
+     "Shiny Ring",
+     "Shiny Ring",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Weapons Forge",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Pointy Arrow"
+    ],
+    "rerolls": 3,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 5,
+    "damage_taken": 5,
+    "tier": 5
+   },
+   {
+    "round": 10,
+    "t": "18:46:06.192",
+    "buys": [
+     "Reverber Drake",
+     "Gormling Gourmet"
+    ],
+    "buy_spells": [
+     "Corrupted Coin",
+     "Winner's Bread"
+    ],
+    "sells": [
+     "Future Fighter",
+     "Reverber Drake"
+    ],
+    "plays": [
+     "Reverber Drake",
+     "Gormling Gourmet",
+     "Echoing Roar",
+     "Echoing Roar",
+     "Echoing Roar",
+     "Shiny Ring",
+     "Winner's Bread",
+     "Seafood Stew",
+     "Shiny Ring",
+     "Shiny Ring"
+    ],
+    "rerolls": 5,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 5
+   },
+   {
+    "round": 11,
+    "t": "18:48:28.092",
+    "buys": [
+     "Mindbending Recruiter",
+     "Patient Scout",
+     "Iron Groundskeeper",
+     "Ominous Ooze",
+     "Faceless Operative",
+     "Underrot Spawn"
+    ],
+    "buy_spells": [
+     "Leaf Through the Pages"
+    ],
+    "sells": [
+     "Firescale Hoarder",
+     "Timeless Mount",
+     "Patient Scout",
+     "Zoatroid",
+     "Aberrant Tentacle",
+     "Iron Groundskeeper",
+     "Zoatroid",
+     "Aberrant Tentacle",
+     "Faceless Operative",
+     "Zoatroid",
+     "Aberrant Tentacle",
+     "Fire-forged Evoker"
+    ],
+    "plays": [
+     "Mindbending Recruiter",
+     "Patient Scout",
+     "Zoatroid",
+     "Aberrant Tentacle",
+     "Iron Groundskeeper",
+     "Zoatroid",
+     "Leaf Through the Pages",
+     "Aberrant Tentacle",
+     "Faceless Operative",
+     "Zoatroid",
+     "Aberrant Tentacle",
+     "Ominous Ooze",
+     "Fortify",
+     "Underrot Spawn"
+    ],
+    "rerolls": 7,
+    "freezes": 1,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 5
+   },
+   {
+    "round": 12,
+    "t": "18:50:52.767",
+    "buys": [
+     "Faceless Operative",
+     "Young Mukla",
+     "Heroic Underdog"
+    ],
+    "buy_spells": [
+     "Upper Hand"
+    ],
+    "sells": [
+     "Gormling Gourmet",
+     "Mindbending Recruiter",
+     "Faceless Operative",
+     "Underrot Spawn",
+     "Young Mukla",
+     "Growing Ooze",
+     "Growing Ooze",
+     "Timewarped Engineer"
+    ],
+    "plays": [
+     "Seafood Stew",
+     "Seafood Stew",
+     "Harbinger Aph'lass",
+     "Faceless Operative",
+     "Underrot Infestor",
+     "Young Mukla",
+     "Upper Hand",
+     "Growing Ooze",
+     "Growing Ooze",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Timewarped Engineer",
+     "Heroic Underdog"
+    ],
+    "rerolls": 3,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 6,
+    "health_end": -7,
+    "damage_taken": 12
+   }
+  ]
+ },
+ {
+  "start": "18:54:55.744",
+  "hero": "Morchie",
+  "placement": 2,
+  "me_id": "7",
+  "player": "Tourist#11578",
+  "hero_card": "BG34_HERO_004",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "18:55:29.355",
+    "buys": [],
+    "buy_spells": [
+     "A New Sprout"
+    ],
+    "sells": [],
+    "plays": [
+     "A New Sprout",
+     "Alleycat"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 35,
+    "damage_taken": 0,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "18:56:17.264",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 3,
+    "t": "18:57:05.616",
+    "buys": [
+     "Roadboar"
+    ],
+    "buy_spells": [
+     "Chef's Choice"
+    ],
+    "sells": [],
+    "plays": [
+     "Roadboar",
+     "Chef's Choice",
+     "Tusked Camper"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 4,
+    "t": "18:58:06.409",
+    "buys": [],
+    "buy_spells": [
+     "Enchanted Lasso"
+    ],
+    "sells": [
+     "Alleycat"
+    ],
+    "plays": [
+     "Enchanted Lasso",
+     "Cut-rate Crewman",
+     "Blood Gem"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 3,
+    "health_end": 30,
+    "damage_taken": 5
+   },
+   {
+    "round": 5,
+    "t": "18:59:21.060",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Timewarped Jazzer",
+     "Blood Gem"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 4,
+    "health_end": 22,
+    "damage_taken": 8
+   },
+   {
+    "round": 6,
+    "t": "19:00:50.957",
+    "buys": [
+     "Redtusk Thornraiser",
+     "Patron Gatherer"
+    ],
+    "buy_spells": [
+     "Misplaced Tea Set"
+    ],
+    "sells": [
+     "Tabbycat",
+     "Patron Gatherer",
+     "Cut-rate Crewman"
+    ],
+    "plays": [
+     "Timewarped Zerus",
+     "Mangled Bandit",
+     "Patron Gatherer",
+     "Redtusk Thornraiser",
+     "Misplaced Tea Set",
+     "Blood Gem"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 4
+   },
+   {
+    "round": 7,
+    "t": "19:03:00.748",
+    "buys": [
+     "Prickly Piper"
+    ],
+    "buy_spells": [
+     "Weapons Forge",
+     "Misplaced Tea Set"
+    ],
+    "sells": [
+     "Tusked Camper"
+    ],
+    "plays": [
+     "Mangled Bandit",
+     "Prickly Piper",
+     "Misplaced Tea Set",
+     "Weapons Forge",
+     "Pointy Arrow"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": 12,
+    "damage_taken": 10,
+    "tier": 4
+   },
+   {
+    "round": 8,
+    "t": "19:04:57.413",
+    "buys": [
+     "Mangled Bandit"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Roadboar",
+     "Timewarped Amalgam of the Deep"
+    ],
+    "plays": [
+     "Blood Gem",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Mangled Bandit",
+     "Triple Reward",
+     "Three Lil' Quilboar",
+     "Timewarped Amalgam of the Deep",
+     "Prickly Piper",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem"
+    ],
+    "rerolls": 3,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": 2,
+    "damage_taken": 10,
+    "tier": 4
+   },
+   {
+    "round": 9,
+    "t": "19:07:02.729",
+    "buys": [
+     "Blade Collector"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Timewarped Greenskeeper",
+     "Prickly Piper",
+     "Prickly Piper"
+    ],
+    "plays": [
+     "Timewarped Bonker",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Sanguine Champion",
+     "Blade Collector",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 1,
+    "tier": 5
+   },
+   {
+    "round": 10,
+    "t": "19:09:57.252",
+    "buys": [
+     "Young Mukla",
+     "Fearless Foodie"
+    ],
+    "buy_spells": [
+     "Tricky Trousers"
+    ],
+    "sells": [
+     "Blade Collector",
+     "Young Mukla",
+     "Fearless Foodie"
+    ],
+    "plays": [
+     "Young Mukla",
+     "Blood Gem",
+     "Fearless Foodie",
+     "Tricky Trousers",
+     "Timewarped Bonker",
+     "Blood Gem",
+     "Blood Gem",
+     "Tavern Dish Banana",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem"
+    ],
+    "rerolls": 4,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 5
+   },
+   {
+    "round": 11,
+    "t": "19:12:33.113",
+    "buys": [],
+    "buy_spells": [
+     "Gem Confiscation",
+     "Weapons Forge",
+     "Overconfidence"
+    ],
+    "sells": [],
+    "plays": [
+     "Timewarped Bonker",
+     "Triple Reward",
+     "Gem Confiscation",
+     "Weapons Forge",
+     "Overconfidence",
+     "Sanguine Champion",
+     "Blood Gem",
+     "Pointy Arrow",
+     "Pointy Arrow",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem"
+    ],
+    "rerolls": 4,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 5
+   },
+   {
+    "round": 12,
+    "t": "19:14:58.345",
+    "buys": [
+     "Titus Rivendare"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Redtusk Thornraiser"
+    ],
+    "plays": [
+     "Titus Rivendare",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 1,
+    "tier": 6
+   },
+   {
+    "round": 13,
+    "t": "19:17:31.311",
+    "buys": [
+     "Sanguine Refiner"
+    ],
+    "buy_spells": [
+     "Tumultuous Growth"
+    ],
+    "sells": [],
+    "plays": [
+     "Sanguine Champion",
+     "Triple Reward",
+     "Tumultuous Growth",
+     "Sanguine Refiner",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem"
+    ],
+    "rerolls": 3,
+    "freezes": 3,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": -33,
+    "damage_taken": 35,
+    "tier": 6
+   }
+  ]
+ },
+ {
+  "start": "19:23:17.228",
+  "hero": "Kil'rek",
+  "placement": 8,
+  "me_id": "1",
+  "player": "Tourist#11578",
+  "hero_card": "TB_BaconShop_HERO_37_Buddy_G",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "19:23:41.711",
+    "buys": [
+     "Risen Rider"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Risen Rider"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "19:24:29.662",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 2,
+    "health_end": 43,
+    "damage_taken": 0
+   },
+   {
+    "round": 3,
+    "t": "19:25:13.529",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [
+     "Risen Rider"
+    ],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 3,
+    "health_end": 39,
+    "damage_taken": 4
+   },
+   {
+    "round": 4,
+    "t": "19:26:12.345",
+    "buys": [
+     "Iron Groundskeeper"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Kil'rek",
+     "Iron Groundskeeper"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": 11,
+    "damage_taken": 28,
+    "tier": 3
+   },
+   {
+    "round": 5,
+    "t": "19:27:27.546",
+    "buys": [
+     "Imp-erial"
+    ],
+    "buy_spells": [
+     "Repair Job"
+    ],
+    "sells": [
+     "Iron Groundskeeper"
+    ],
+    "plays": [
+     "Akali, Rock Rhino",
+     "Hardy Felhound",
+     "Imp-erial",
+     "Repair Job",
+     "Fortify",
+     "Fortify"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": 11,
+    "damage_taken": 0,
+    "tier": 3
+   },
+   {
+    "round": 6,
+    "t": "19:28:55.599",
+    "buys": [
+     "Shoalfin Mystic"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Timewarped Shadowdancer",
+     "Imp-erial",
+     "Kil'rek",
+     "Triple Reward",
+     "Imp-lusionist"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 2,
+    "health_end": 4,
+    "damage_taken": 7,
+    "tier": 3
+   },
+   {
+    "round": 7,
+    "t": "19:31:06.146",
+    "buys": [
+     "Imp-erial",
+     "Deadly Spore"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Hardy Felhound",
+     "Shoalfin Mystic",
+     "Shoalfin Mystic",
+     "Wrath Weaver",
+     "Hardy Felhound",
+     "Akali, Rock Rhino",
+     "Trapped Clapper"
+    ],
+    "plays": [
+     "Shoalfin Mystic",
+     "Shoalfin Mystic",
+     "Wrath Weaver",
+     "Hardy Felhound",
+     "Triple Reward",
+     "Gorloc Gardener",
+     "Trapped Clapper",
+     "Imp-erial",
+     "Triple Reward",
+     "Timewarped Shadowdancer",
+     "Titanic Guardian",
+     "Methodical Madness"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 2,
+    "tier": 4,
+    "health_end": 2,
+    "damage_taken": 2
+   },
+   {
+    "round": 8,
+    "t": "19:33:06.097",
+    "buys": [
+     "Tad",
+     "Shadowdancer"
+    ],
+    "buy_spells": [
+     "Planar Telescope"
+    ],
+    "sells": [
+     "Titanic Guardian",
+     "Tad",
+     "Squirky",
+     "Gorloc Gardener",
+     "Flaming Enforcer",
+     "Deadly Spore",
+     "Accord-o-Tron",
+     "Devilish Distractor"
+    ],
+    "plays": [
+     "Tad",
+     "Squirky",
+     "Careful Investment",
+     "Devilish Distractor",
+     "Flaming Enforcer",
+     "Methodical Madness",
+     "Planar Telescope",
+     "Deadly Spore",
+     "Accord-o-Tron",
+     "Imp-lusionist",
+     "Shadowdancer",
+     "Planar Telescope",
+     "Imp-lusionist"
+    ],
+    "rerolls": 3,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 2,
+    "health_end": -5,
+    "damage_taken": 7,
+    "tier": 4
+   },
+   {
+    "round": 9,
+    "t": "19:35:15.764",
+    "buys": [
+     "Imp-lusionist",
+     "Monstrous Macaw"
+    ],
+    "buy_spells": [
+     "Defender's Rites",
+     "Leaf Through the Pages",
+     "Leaf Through the Pages"
+    ],
+    "sells": [
+     "Ominous Seer",
+     "Imp-erial",
+     "Shadowdancer",
+     "Ribbiting Magician",
+     "Evergreen Botani",
+     "Imp-erial"
+    ],
+    "plays": [
+     "Ominous Seer",
+     "Staff of Enrichment",
+     "Imp-erial",
+     "Triple Reward",
+     "Nonchalant Napper",
+     "Triple Reward",
+     "Ribbiting Magician",
+     "Defender's Rites",
+     "Evergreen Botani",
+     "Leaf Through the Pages",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Timewarped Mosher",
+     "Monstrous Macaw"
+    ],
+    "rerolls": 8,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": -20,
+    "damage_taken": 15,
+    "tier": 4
+   }
+  ]
+ },
+ {
+  "start": "19:39:22.594",
+  "hero": "Vanessa the Ringleader",
+  "placement": 1,
+  "me_id": "4",
+  "player": "Tourist#11578",
+  "hero_card": "BG37_HERO_300",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "19:39:58.779",
+    "buys": [
+     "Zoatroid"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Zoatroid",
+     "Aberrant Tentacle"
+    ],
+    "plays": [
+     "Zoatroid",
+     "Aberrant Tentacle",
+     "Roadboar"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "19:40:46.829",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Blood Gem",
+     "Blood Gem"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 3,
+    "t": "19:41:35.212",
+    "buys": [
+     "Ambitious Cannoneer"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Ambitious Cannoneer",
+     "Roadboar",
+     "Blood Gem",
+     "Blood Gem"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 2
+   },
+   {
+    "round": 4,
+    "t": "19:42:37.413",
+    "buys": [
+     "Free Travel Winner"
+    ],
+    "buy_spells": [
+     "Fortify"
+    ],
+    "sells": [],
+    "plays": [
+     "Free Travel Winner",
+     "Fortify",
+     "Patient Scout",
+     "Blood Gem"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": 41,
+    "damage_taken": 0,
+    "tier": 2
+   },
+   {
+    "round": 5,
+    "t": "19:44:24.281",
+    "buys": [
+     "Wandering Willbreaker",
+     "Cord Puller"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Wandering Willbreaker"
+    ],
+    "plays": [
+     "Blood Gem",
+     "Blood Gem",
+     "Wandering Willbreaker",
+     "Chef's Choice",
+     "Bristleback Bully",
+     "Blood Gem",
+     "Cord Puller",
+     "Blood Gem"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 2
+   },
+   {
+    "round": 6,
+    "t": "19:46:08.134",
+    "buys": [],
+    "buy_spells": [
+     "Friendly Bounty",
+     "Healthy Bounty"
+    ],
+    "sells": [
+     "Free Travel Winner",
+     "Patient Scout",
+     "Intrepid Botanist",
+     "Ruthless Pursuer",
+     "Fearless Foodie",
+     "Cord Puller"
+    ],
+    "plays": [
+     "Timewarped Morchie",
+     "Triple Reward",
+     "Intrepid Botanist",
+     "Ruthless Pursuer",
+     "Friendly Bounty",
+     "Fearless Foodie",
+     "Prickly Piper",
+     "Timewarped Clan Trainer",
+     "Healthy Bounty",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 2,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 7,
+    "t": "19:48:26.697",
+    "buys": [
+     "Moon-Bacon Jazzer",
+     "Iron Groundskeeper",
+     "Patient Scout"
+    ],
+    "buy_spells": [
+     "Pointy Arrow",
+     "Careful Investment"
+    ],
+    "sells": [
+     "Ambitious Cannoneer",
+     "Moon-Bacon Jazzer",
+     "Bristleback Bully",
+     "Iron Groundskeeper",
+     "Patient Scout",
+     "Alleycat",
+     "Reef Explorer"
+    ],
+    "plays": [
+     "Moon-Bacon Jazzer",
+     "Timewarped Cutlassier",
+     "Iron Groundskeeper",
+     "Patient Scout",
+     "Alleycat",
+     "Careful Investment",
+     "Reef Explorer",
+     "Cunning Chameleon",
+     "Fortify",
+     "Fortify"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "health_end": 31,
+    "damage_taken": 10,
+    "tier": 4
+   },
+   {
+    "round": 8,
+    "t": "19:50:34.549",
+    "buys": [
+     "Hostile Haggler"
+    ],
+    "buy_spells": [
+     "Misplaced Tea Set",
+     "Friendly Bounty"
+    ],
+    "sells": [
+     "Timewarped Cutlassier",
+     "Cunning Chameleon",
+     "Roadboar",
+     "Roadboar",
+     "Prickly Piper"
+    ],
+    "plays": [
+     "Pointy Arrow",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Blood Gem",
+     "Misplaced Tea Set",
+     "Blood Gem",
+     "Flying Monkey",
+     "Hostile Haggler"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 4
+   },
+   {
+    "round": 9,
+    "t": "19:52:53.249",
+    "buys": [
+     "Underrot Infestor",
+     "Iron Groundskeeper"
+    ],
+    "buy_spells": [
+     "Overconfidence",
+     "Tricky Trousers"
+    ],
+    "sells": [
+     "Hostile Haggler",
+     "Timewarped Morchie",
+     "Sewer Rat",
+     "Sewer Rat",
+     "Flying Monkey",
+     "Iron Groundskeeper"
+    ],
+    "plays": [
+     "Timewarped Clan Trainer",
+     "Friendly Bounty",
+     "Sewer Rat",
+     "Sewer Rat",
+     "Tavern Dish Banana",
+     "Tavern Dish Banana",
+     "Tricky Trousers",
+     "Iron Groundskeeper",
+     "Fortify",
+     "Fortify",
+     "Overconfidence"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 16,
+    "damage_taken": 15,
+    "tier": 4
+   },
+   {
+    "round": 10,
+    "t": "19:55:48.835",
+    "buys": [
+     "Underrot Infestor"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Bilgewater Breakout"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 4
+   },
+   {
+    "round": 11,
+    "t": "19:58:30.359",
+    "buys": [
+     "Cunning Chameleon"
+    ],
+    "buy_spells": [
+     "Careful Investment"
+    ],
+    "sells": [
+     "Bilgewater Breakout"
+    ],
+    "plays": [
+     "Careful Investment",
+     "Cunning Chameleon",
+     "Drifting Sacrifice"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 12,
+    "t": "20:00:56.248",
+    "buys": [
+     "Ambitious Cannoneer"
+    ],
+    "buy_spells": [
+     "Weapons Forge"
+    ],
+    "sells": [
+     "Drifting Sacrifice",
+     "Cunning Chameleon"
+    ],
+    "plays": [
+     "Ambitious Cannoneer",
+     "Ambitious Cannoneer",
+     "Weapons Forge",
+     "Pointy Arrow",
+     "Pointy Arrow"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 4
+   },
+   {
+    "round": 13,
+    "t": "20:03:25.542",
+    "buys": [
+     "Iron Groundskeeper"
+    ],
+    "buy_spells": [
+     "Might of Stormwind",
+     "Tumultuous Growth"
+    ],
+    "sells": [
+     "Ambitious Cannoneer",
+     "Ambitious Cannoneer",
+     "Iron Groundskeeper",
+     "Brain Rotter"
+    ],
+    "plays": [
+     "Timewarped Soldier",
+     "Pointy Arrow",
+     "Might of Stormwind",
+     "Tumultuous Growth",
+     "Iron Groundskeeper",
+     "Fortify",
+     "Fortify",
+     "Brain Rotter",
+     "Underrot Infestor",
+     "Underrot Infestor",
+     "Timewarped Chameleon",
+     "Sewer Rat"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 1,
+    "tier": 4
+   },
+   {
+    "round": 14,
+    "t": "20:05:54.059",
+    "buys": [
+     "Underrot Infestor",
+     "Monstrous Macaw"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Sewer Rat",
+     "Rodeo Performer",
+     "Sewer Rat"
+    ],
+    "plays": [
+     "Underrot Infestor",
+     "Triple Reward",
+     "Rodeo Performer",
+     "Sewer Rat",
+     "Monstrous Macaw",
+     "Time Management"
+    ],
+    "rerolls": 4,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   }
+  ]
+ },
+ {
+  "start": "20:09:59.676",
+  "hero": "Morchie",
+  "placement": 2,
+  "me_id": "4",
+  "player": "Tourist#11578",
+  "hero_card": "BG34_HERO_004",
+  "rounds": [
+   {
+    "round": 1,
+    "t": "20:10:42.976",
+    "buys": [
+     "Aureate Laureate"
+    ],
+    "buy_spells": [
+     "Tavern Coin"
+    ],
+    "sells": [],
+    "plays": [
+     "Tavern Coin",
+     "Aureate Laureate"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 35,
+    "damage_taken": 0,
+    "tier": 1
+   },
+   {
+    "round": 2,
+    "t": "20:11:30.826",
+    "buys": [],
+    "buy_spells": [
+     "Tavern Coin"
+    ],
+    "sells": [],
+    "plays": [
+     "Tavern Coin"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 3,
+    "t": "20:12:12.852",
+    "buys": [
+     "Laboratory Assistant"
+    ],
+    "buy_spells": [
+     "Them Apples"
+    ],
+    "sells": [],
+    "plays": [
+     "Them Apples",
+     "Laboratory Assistant"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 2
+   },
+   {
+    "round": 4,
+    "t": "20:13:10.252",
+    "buys": [],
+    "buy_spells": [
+     "Tavern Coin"
+    ],
+    "sells": [],
+    "plays": [],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 3
+   },
+   {
+    "round": 5,
+    "t": "20:14:26.336",
+    "buys": [],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Timewarped Amalgam of the Deep",
+     "Imp-erial",
+     "Tavern Coin"
+    ],
+    "rerolls": 0,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 4,
+    "health_end": 29,
+    "damage_taken": 6
+   },
+   {
+    "round": 6,
+    "t": "20:15:56.027",
+    "buys": [
+     "Laboratory Assistant",
+     "Hardy Felhound"
+    ],
+    "buy_spells": [
+     "Strike Oil"
+    ],
+    "sells": [],
+    "plays": [
+     "Laboratory Assistant",
+     "Timewarped Devourer",
+     "Imp-lusionist",
+     "Hardy Felhound",
+     "Strike Oil"
+    ],
+    "rerolls": 1,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 4
+   },
+   {
+    "round": 7,
+    "t": "20:18:06.070",
+    "buys": [
+     "Pain Promoter",
+     "Shadowdancer"
+    ],
+    "buy_spells": [
+     "Planar Telescope"
+    ],
+    "sells": [
+     "Aureate Laureate"
+    ],
+    "plays": [
+     "Shadowdancer",
+     "Malchezaar, Prince of Dance",
+     "Tavern Coin",
+     "Planar Telescope",
+     "Imp-erial",
+     "Shadowdancer",
+     "Methodical Madness"
+    ],
+    "rerolls": 8,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 25,
+    "damage_taken": 4,
+    "tier": 4
+   },
+   {
+    "round": 8,
+    "t": "20:19:59.537",
+    "buys": [
+     "Ashen Corruptor",
+     "Imp-lusionist",
+     "Pain Promoter",
+     "Malchezaar, Prince of Dance"
+    ],
+    "buy_spells": [
+     "Careful Investment",
+     "Leaf Through the Pages"
+    ],
+    "sells": [
+     "Malchezaar, Prince of Dance"
+    ],
+    "plays": [
+     "Ashen Corruptor",
+     "Ashen Corruptor",
+     "Tavern Coin",
+     "Tavern Coin",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Imp-lusionist",
+     "Malchezaar, Prince of Dance",
+     "Tavern Coin",
+     "Tavern Coin",
+     "Careful Investment",
+     "Leaf Through the Pages",
+     "Methodical Madness"
+    ],
+    "rerolls": 9,
+    "freezes": 1,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 10,
+    "damage_taken": 15,
+    "tier": 4
+   },
+   {
+    "round": 9,
+    "t": "20:22:06.536",
+    "buys": [
+     "Malchezaar, Prince of Dance",
+     "Imposing Percussionist",
+     "Imp-lusionist",
+     "Imp-lusionist"
+    ],
+    "buy_spells": [
+     "Methodical Madness"
+    ],
+    "sells": [
+     "Timewarped Amalgam of the Deep",
+     "Imposing Percussionist",
+     "Laboratory Assistant",
+     "Malchezaar, Prince of Dance"
+    ],
+    "plays": [
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Pain Promoter",
+     "Imposing Percussionist",
+     "Imp-erial",
+     "Laboratory Assistant",
+     "Malchezaar, Prince of Dance",
+     "Timewarped Nether Construct",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Tavern Coin",
+     "Tavern Coin",
+     "Tavern Coin",
+     "Imp-lusionist",
+     "Imp-lusionist",
+     "Tavern Coin"
+    ],
+    "rerolls": 10,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": 20,
+    "damage_taken": 0,
+    "tier": 4
+   },
+   {
+    "round": 10,
+    "t": "20:24:52.788",
+    "buys": [
+     "Laboratory Assistant",
+     "Flaming Enforcer"
+    ],
+    "buy_spells": [],
+    "sells": [
+     "Imp-erial",
+     "Laboratory Assistant",
+     "Laboratory Assistant",
+     "Laboratory Assistant"
+    ],
+    "plays": [
+     "Laboratory Assistant",
+     "Laboratory Assistant",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Laboratory Assistant",
+     "Methodical Madness",
+     "Flaming Enforcer"
+    ],
+    "rerolls": 2,
+    "freezes": 0,
+    "upgrades": 1,
+    "hero_power": 0,
+    "tier": 5
+   },
+   {
+    "round": 11,
+    "t": "20:27:15.791",
+    "buys": [
+     "Titus Rivendare",
+     "Titus Rivendare"
+    ],
+    "buy_spells": [
+     "Tumultuous Growth",
+     "Leaf Through the Pages"
+    ],
+    "sells": [
+     "Ashen Corruptor"
+    ],
+    "plays": [
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Tumultuous Growth",
+     "Leaf Through the Pages",
+     "Tavern Coin",
+     "Tavern Coin",
+     "Titus Rivendare",
+     "Tavern Coin"
+    ],
+    "rerolls": 8,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 5
+   },
+   {
+    "round": 12,
+    "t": "20:29:37.998",
+    "buys": [
+     "Deadly Spore"
+    ],
+    "buy_spells": [],
+    "sells": [],
+    "plays": [
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Deadly Spore",
+     "Methodical Madness",
+     "Methodical Madness"
+    ],
+    "rerolls": 10,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 5
+   },
+   {
+    "round": 13,
+    "t": "20:32:07.800",
+    "buys": [
+     "Balinda Stonehearth"
+    ],
+    "buy_spells": [
+     "Unmasked Identity",
+     "Arcane Absorption"
+    ],
+    "sells": [],
+    "plays": [
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Staff of Enrichment",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Unmasked Identity",
+     "Balinda Stonehearth",
+     "Methodical Madness",
+     "Arcane Absorption"
+    ],
+    "rerolls": 6,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "tier": 5
+   },
+   {
+    "round": 14,
+    "t": "20:34:30.650",
+    "buys": [],
+    "buy_spells": [
+     "Methodical Madness"
+    ],
+    "sells": [],
+    "plays": [
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness",
+     "Methodical Madness"
+    ],
+    "rerolls": 11,
+    "freezes": 0,
+    "upgrades": 0,
+    "hero_power": 0,
+    "health_end": -11,
+    "damage_taken": 31,
+    "tier": 5
+   }
+  ]
+ }
+]

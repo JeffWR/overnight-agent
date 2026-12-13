@@ -131,6 +131,11 @@ def launchctl_load(plist: Path, label: str) -> str:
     return (r.stderr or "").strip()
 
 
+def _tcc_protected(root: Path) -> bool:
+    home = Path.home()
+    return any(str(root.resolve()).startswith(str(home / d)) for d in ("Desktop", "Documents", "Downloads"))
+
+
 def start(root: Path, cfg: dict, agent_args: list[str], use_nohup: bool = False) -> dict:
     """Start `agent.py <agent_args>` owned by the OS, not by this shell."""
     other = current(root, cfg)
@@ -143,6 +148,12 @@ def start(root: Path, cfg: dict, agent_args: list[str], use_nohup: bool = False)
     cmd = keep_awake([sys.executable, str(root / "agent.py"), *agent_args])
     env = detached_env(cfg)
 
+    if platform.system() == "Darwin" and not use_nohup and _tcc_protected(root):
+        # Learned 2026-12-13: a launchd job has no permission for ~/Desktop, ~/Documents or
+        # ~/Downloads (macOS privacy, TCC). It silently waits on a permission prompt nobody
+        # sees. A setsid process keeps the launching app's permission and still outlives it.
+        print(f"note: {root} is in a macOS-protected folder; using a setsid process, not launchd.")
+        use_nohup = True
     if platform.system() == "Darwin" and not use_nohup:
         # A one-shot launchd job: launchd is the parent, so closing the chat, the app or
         # the terminal can't kill it. The plist lives in state/, not ~/Library/LaunchAgents,

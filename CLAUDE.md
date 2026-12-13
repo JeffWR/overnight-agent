@@ -8,6 +8,10 @@ session ended around 1 AM the agent died with it, even though `caffeinate` kept 
 
 - To start a run now: `python3 agent.py start --share <N>` (or `start --task "..."`).
   On macOS this hands the run to launchd; on Linux use `start --nohup` (setsid).
+- macOS privacy (TCC): launchd jobs cannot read ~/Desktop, ~/Documents or ~/Downloads; they
+  hang on an invisible permission prompt. While the repo lives on the Desktop, `start` uses a
+  setsid process instead (automatic), and `schedule` (launchd) will not work until the repo
+  moves (e.g. to ~/overnight-agent) or python3 gets Full Disk Access.
 - For a nightly run: `python3 agent.py schedule --at HH:MM --share <N>`.
 - Check and end runs with `python3 agent.py status` and `python3 agent.py stop`.
   Never `kill` by hand without checking `status` first.

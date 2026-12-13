@@ -1,0 +1,1502 @@
+[
+ {
+  "start_t": 30,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 30,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 2,
+    "t_first": 60,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 100.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 90,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 4,
+    "t_first": 150,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 240,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 330,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 9.4,
+     "tie": 16.5,
+     "loss": 74.1,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 480,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 28.6,
+     "tie": 19.3,
+     "loss": 52.1,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 8,
+    "t_first": 600,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 720,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 77.3,
+     "tie": 9.6,
+     "loss": 13.1,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 10,
+    "t_first": 930,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 11,
+    "t_first": 1050,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 20.3,
+     "tie": 8.2,
+     "loss": 71.5,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 12,
+    "t_first": 1200,
+    "odds": {
+     "lethal_for": 93.6,
+     "win": 93.6,
+     "tie": 4.9,
+     "loss": 1.5,
+     "lethal_against": 1.5
+    }
+   },
+   {
+    "turn": 13,
+    "t_first": 1350
+   }
+  ],
+  "samples": 51,
+  "end_t": 1530,
+  "mmr_start": 5862,
+  "max_turn": 13,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ },
+ {
+  "start_t": 1560,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 1560
+   },
+   {
+    "turn": 2,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 100.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 1710,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 4,
+    "t_first": 1770,
+    "armor": 16,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 63.2,
+     "loss": 36.8,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 1830,
+    "armor": 16,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 99.3,
+     "tie": 0.7,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 1950,
+    "armor": 16,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 2070,
+    "armor": 16,
+    "health": 30,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 8,
+    "t_first": 2220,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 2310,
+    "armor": 26,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 63.6,
+     "tie": 20.6,
+     "loss": 15.8,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 10,
+    "t_first": 2490,
+    "armor": 26,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 63.3,
+     "tie": 16.8,
+     "loss": 19.9,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 11,
+    "t_first": 2610,
+    "armor": 26,
+    "health": 30,
+    "odds": {
+     "lethal_for": 99.1,
+     "win": 99.1,
+     "tie": 0.6,
+     "loss": 0.3,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 12,
+    "t_first": 2760,
+    "armor": 26,
+    "odds": {
+     "win": 0.0,
+     "tie": 69.9,
+     "loss": 0.0
+    }
+   },
+   {
+    "turn": 13,
+    "t_first": 2910,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 14,
+    "t_first": 3060,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 15,
+    "t_first": 3180
+   }
+  ],
+  "samples": 60,
+  "end_t": 3330,
+  "mmr_start": 6076,
+  "final_odds": {
+   "lethal_for": 100.0,
+   "win": 100.0,
+   "tie": 0.0,
+   "loss": 0.0,
+   "lethal_against": 0.0
+  },
+  "placement": 1,
+  "rating_after": 6376,
+  "rating_delta": 300,
+  "max_turn": 15,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ },
+ {
+  "start_t": 3360,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 3360,
+    "armor": 18
+   },
+   {
+    "turn": 2,
+    "t_first": 3450,
+    "armor": 18,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 3510,
+    "armor": 18,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 4,
+    "t_first": 3570,
+    "armor": 18,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 94.0,
+     "loss": 6.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 3660,
+    "armor": 17,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 92.9,
+     "tie": 7.1,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 3750,
+    "armor": 17,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 97.5,
+     "tie": 2.3,
+     "loss": 0.2,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 3900,
+    "armor": 17,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 8,
+    "t_first": 4020,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.2,
+     "tie": 3.9,
+     "loss": 95.9,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 4140,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 97.9,
+     "tie": 2.1,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 10,
+    "t_first": 4320,
+    "odds": {
+     "lethal_for": 2.0,
+     "win": 5.4,
+     "tie": 19.7,
+     "loss": 74.9,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 11,
+    "t_first": 4500,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.4,
+     "tie": 2.2,
+     "loss": 97.4,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 12,
+    "t_first": 4620,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 99.7,
+     "tie": 0.2,
+     "loss": 0.1,
+     "lethal_against": 0.1
+    }
+   },
+   {
+    "turn": 13,
+    "t_first": 4770
+   }
+  ],
+  "samples": 54,
+  "end_t": 4950,
+  "mmr_start": 6376,
+  "max_turn": 13,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ },
+ {
+  "start_t": 4980,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 4980,
+    "armor": 17,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 2,
+    "t_first": 5100,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 5130,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 4,
+    "t_first": 5190,
+    "armor": 11,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 5280,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 5370,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 5490,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 40.1,
+     "tie": 38.8,
+     "loss": 21.1,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 8,
+    "t_first": 5640,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 5760,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 10,
+    "t_first": 5940,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 11,
+    "t_first": 6090,
+    "odds": {
+     "lethal_for": 100.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 12,
+    "t_first": 6240,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 13,
+    "t_first": 6390,
+    "odds": {
+     "lethal_for": 100.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 14,
+    "t_first": 6600
+   }
+  ],
+  "samples": 59,
+  "end_t": 6720,
+  "mmr_start": 6463,
+  "max_turn": 14,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ },
+ {
+  "start_t": 6750,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 6750,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 2,
+    "t_first": 6870,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 100.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 6900,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 6.2,
+     "loss": 93.8,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 4,
+    "t_first": 6960,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 49.9,
+     "tie": 50.1,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 7050,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 7140,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 81.3,
+     "tie": 18.7,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 7260,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 3.1,
+     "tie": 19.5,
+     "loss": 77.4,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 8,
+    "t_first": 7380,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 7530,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.5,
+     "tie": 0.3,
+     "loss": 99.2,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 10,
+    "t_first": 7710,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 70.4
+    }
+   },
+   {
+    "turn": 11,
+    "t_first": 7860,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 91.5,
+     "tie": 0.0,
+     "loss": 8.5,
+     "lethal_against": 8.5
+    }
+   },
+   {
+    "turn": 12,
+    "t_first": 8010,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 70.8,
+     "tie": 20.5,
+     "loss": 8.7,
+     "lethal_against": 8.7
+    }
+   },
+   {
+    "turn": 13,
+    "t_first": 8190
+   }
+  ],
+  "samples": 54,
+  "end_t": 8340,
+  "mmr_start": 6663,
+  "placement": 4,
+  "rating_after": 6665,
+  "rating_delta": 2,
+  "max_turn": 13,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ },
+ {
+  "start_t": 8370,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 8370,
+    "armor": 17,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 2,
+    "t_first": 8460,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 8520,
+    "armor": 5,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 4,
+    "t_first": 8580,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 8670,
+    "armor": 15,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 8760,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.7,
+     "tie": 5.0,
+     "loss": 94.3,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 8880,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 2.0,
+     "tie": 6.5,
+     "loss": 91.5,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 8,
+    "t_first": 9000,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 3.9,
+     "tie": 6.4,
+     "loss": 89.7,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 9150,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 77.6
+    }
+   },
+   {
+    "turn": 10,
+    "t_first": 9330,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 11,
+    "t_first": 9420,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 21.4,
+     "tie": 37.4,
+     "loss": 41.2,
+     "lethal_against": 41.2
+    }
+   },
+   {
+    "turn": 12,
+    "t_first": 9600
+   }
+  ],
+  "samples": 48,
+  "end_t": 9780,
+  "mmr_start": 6665,
+  "max_turn": 12,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ },
+ {
+  "start_t": 9810,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 9810,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 2,
+    "t_first": 9900,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 9960,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 75.1,
+     "tie": 18.7,
+     "loss": 6.2,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 4,
+    "t_first": 10020,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 74.9,
+     "loss": 25.1,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 10080,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 10200,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 10320
+   },
+   {
+    "turn": 8,
+    "t_first": 10440,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 1.9
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 10590,
+    "odds": {
+     "lethal_for": 11.0,
+     "win": 14.6,
+     "tie": 1.2,
+     "loss": 84.2,
+     "lethal_against": 84.2
+    }
+   },
+   {
+    "turn": 10,
+    "t_first": 10740,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 11,
+    "t_first": 10920,
+    "odds": {
+     "lethal_for": 100.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 12,
+    "t_first": 11070,
+    "odds": {
+     "lethal_for": 99.4,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 13,
+    "t_first": 11190
+   }
+  ],
+  "samples": 56,
+  "end_t": 11460,
+  "mmr_start": 6725,
+  "max_turn": 13,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ },
+ {
+  "start_t": 11490,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 11490,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 100.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 2,
+    "t_first": 11580,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 11640,
+    "armor": 13,
+    "health": 30,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    },
+    "result_from_health": 0.0,
+    "luck": 0.0
+   },
+   {
+    "turn": 4,
+    "t_first": 11700,
+    "health": 30,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 11790,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 11880,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 34.0,
+     "tie": 39.7,
+     "loss": 26.3,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 12030,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 89.9,
+     "tie": 7.6,
+     "loss": 2.5,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 8,
+    "t_first": 12150,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 12270
+   }
+  ],
+  "samples": 33,
+  "end_t": 12450,
+  "mmr_start": 6866,
+  "max_turn": 9,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ },
+ {
+  "start_t": 12480,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 12480,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 2,
+    "t_first": 12570,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 12630,
+    "health": 30,
+    "armor": 15,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 66.7,
+     "tie": 33.3,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 4,
+    "t_first": 12690,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 9.5,
+     "tie": 7.7,
+     "loss": 82.8,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 12810,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 12900,
+    "health": 30,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 13050,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 8,
+    "t_first": 13170,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 13320,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 10,
+    "t_first": 13470,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 11,
+    "t_first": 13650,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 12,
+    "t_first": 13800,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 13,
+    "t_first": 13980,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 14,
+    "t_first": 14130
+   }
+  ],
+  "samples": 61,
+  "end_t": 14280,
+  "mmr_start": 6769,
+  "max_turn": 14,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ },
+ {
+  "start_t": 14310,
+  "turns": [
+   {
+    "turn": 1,
+    "t_first": 14310,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 2,
+    "t_first": 14430,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 100.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 3,
+    "t_first": 14460,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 54.5,
+     "tie": 45.5,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 4,
+    "t_first": 14520,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 81.5,
+     "loss": 18.5,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 5,
+    "t_first": 14610,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 0.0,
+     "tie": 0.0,
+     "loss": 100.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 6,
+    "t_first": 14700,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 74.9,
+     "tie": 24.2,
+     "loss": 0.9,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 7,
+    "t_first": 14820,
+    "odds": {
+     "lethal_for": 97.9,
+     "win": 98.2,
+     "tie": 1.5,
+     "loss": 0.3,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 8,
+    "t_first": 14940,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 65.3,
+     "tie": 0.1,
+     "loss": 34.6,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 9,
+    "t_first": 15090,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 94.1,
+     "tie": 2.2,
+     "loss": 3.7,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 10,
+    "t_first": 15240,
+    "armor": 10,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 100.0,
+     "tie": 0.0,
+     "loss": 0.0,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 11,
+    "t_first": 15390,
+    "odds": {
+     "lethal_for": 0.0,
+     "win": 18.9,
+     "tie": 1.8,
+     "loss": 13.3,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 12,
+    "t_first": 15540,
+    "odds": {
+     "lethal_for": 10.0,
+     "win": 1.0,
+     "tie": 6.7,
+     "loss": 92.3,
+     "lethal_against": 0.0
+    }
+   },
+   {
+    "turn": 13,
+    "t_first": 15690,
+    "odds": {
+     "lethal_for": 21.8,
+     "win": 21.8,
+     "tie": 13.3,
+     "loss": 64.9,
+     "lethal_against": 3.8
+    }
+   },
+   {
+    "turn": 14,
+    "t_first": 15810
+   }
+  ],
+  "samples": 56,
+  "end_t": 15960,
+  "mmr_start": 6927,
+  "max_turn": 14,
+  "expected_combat_wins": 0.0,
+  "actual_combat_wins": 0.0,
+  "luck_total": 0.0
+ }
+]

@@ -81,6 +81,7 @@ class Meter:
         # ledger: state/windows.json, {window_key: base_pct}. With per_window, the first run
         # to see a window records where it started, so queued tasks share ONE cap per window.
         self.ledger = ledger
+        self.claude_bin = cfg.get("agent", {}).get("claude_bin") if "oauth" in b["probes"] else None
         self.unit, self.share = unit, share
         self.probes = list(b["probes"])
         self.ceiling = b.get("ceiling", 95)
@@ -125,6 +126,19 @@ class Meter:
             r = None
             if name == "oauth":
                 r = probe_oauth()
+                if r is None and not getattr(self, "_warmed", False) and self.claude_bin:
+                    # Learned 2026-12-13: the stored login token expires after a few idle hours
+                    # and only a real Claude call refreshes it. One tiny call (<1% of a window)
+                    # makes the real usage % readable again.
+                    self._warmed = True
+                    try:
+                        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+                        subprocess.run([self.claude_bin, "-p", "Reply: ok", "--model", "haiku",
+                                        "--max-turns", "1", "--no-session-persistence"],
+                                       input="", capture_output=True, text=True, timeout=120, env=env)
+                    except Exception:
+                        pass
+                    r = probe_oauth()
             elif name == "statusline_cache":
                 r = probe_statusline(*self.statusline)
             if r:

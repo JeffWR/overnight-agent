@@ -5,3 +5,6 @@ queue.json
 __pycache__/
 *.pyc
 data/hsbg/recordings/frames/
+tools/hsbg/video/ocr_bin
+data/hsbg/recordings/*.log
+data/hsbg/logs/

@@ -25,6 +25,7 @@ def make_env(tmp: Path, probes=("stream", "tokens"), **fake):
     cfg["agent"]["claude_bin"] = str(FAKE)
     cfg["budget"]["probes"] = list(probes)      # no oauth/statusline: offline + deterministic
     cfg["budget"]["per_window"] = False         # tests opt in to per-window budgets explicitly
+    cfg["budget"]["fallback"]["window_tokens"]["pro"] = 44000   # small window so fake calls register
     (tmp / "skills").symlink_to(ROOT / "skills")
     os.environ["FAKE_STATE"] = str(tmp / "window.json")
     for k in ("FAKE_STEP", "FAKE_WORDS", "FAKE_STREAM"):

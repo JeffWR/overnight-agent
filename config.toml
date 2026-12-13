@@ -29,8 +29,10 @@ statusline_max_age_sec = 900
 [budget.fallback]
 # Only used when no real % can be read. Unofficial third-party estimates of tokens per
 # 5-hour window. The tuner replaces this with a calibrated number once it has seen real %.
+# pro = 3.5M weighted tokens: measured on night 1 (2026-12-13), passes of 222k-339k weighted
+# tokens moved the real window 5-10 points. The old third-party 44k estimate was ~80x too low.
 plan = "pro"
-window_tokens = { pro = 44000, max5 = 88000, max20 = 220000 }
+window_tokens = { pro = 3500000, max5 = 88000, max20 = 220000 }
 # How much each token type is assumed to count toward the window.
 weights = { input = 1.0, output = 1.0, cache_creation = 1.0, cache_read = 0.1 }
 
