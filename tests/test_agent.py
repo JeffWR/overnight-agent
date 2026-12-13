@@ -129,5 +129,45 @@ class ReviewParsing(unittest.TestCase):
         self.assertTrue(loop.parse_review("no json here").get("parse_error"))
 
 
+class DetachTests(unittest.TestCase):
+    """Night 1 lesson: runs launched as children of a chat died with it."""
+
+    def setUp(self):
+        self.saved = {k: os.environ.get(k) for k in ("CLAUDECODE", "OVERNIGHT_DETACHED")}
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    def test_refuses_inside_chat_session(self):
+        from core import detach
+        os.environ["CLAUDECODE"] = "1"; os.environ.pop("OVERNIGHT_DETACHED", None)
+        with self.assertRaises(SystemExit):
+            detach.guard(foreground=False)
+        detach.guard(foreground=True)                 # explicit short test is allowed
+        os.environ["OVERNIGHT_DETACHED"] = "1"
+        detach.guard(foreground=False)                # launched by start/schedule: fine
+
+    def test_detached_env_drops_chat_markers(self):
+        from core import detach
+        os.environ["CLAUDECODE"] = "1"
+        env = detach.detached_env({"agent": {"claude_bin": "claude"}})
+        self.assertNotIn("CLAUDECODE", env)
+        self.assertEqual(env["OVERNIGHT_DETACHED"], "1")
+
+    def test_launchd_plist_is_valid(self):
+        import plistlib
+        from core import detach
+        x = detach.launchd_plist(ROOT, detach.LABEL_NOW, ["py", "agent.py", "run", "a & <b>"],
+                                 Path("/tmp/x.log"), {"PATH": "/bin", "OVERNIGHT_DETACHED": "1"},
+                                 "<key>RunAtLoad</key><true/>")
+        d = plistlib.loads(x.encode())
+        self.assertEqual(d["ProgramArguments"][-1], "a & <b>")
+        self.assertTrue(d["RunAtLoad"])
+
+
 if __name__ == "__main__":
     unittest.main()

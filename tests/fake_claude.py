@@ -5,6 +5,7 @@ Behaviour is driven by env vars so tests can simulate any situation:
   FAKE_STATE   json file holding the simulated 5-hour window {pct, resets_at}
   FAKE_STEP    % of the window each call uses (default 2)
   FAKE_WORDS   words the build step adds to the deliverable per pass (default 300)
+  FAKE_SLEEP   seconds each call takes (default 0)
   FAKE_STREAM  "1" to emit rate_limit_event lines with utilization (default 1)
 """
 import json
@@ -50,6 +51,7 @@ elif role == "final":
     (cwd / "MORNING.md").write_text("# Morning\nDone.\n")
     text = "Summary written.\nLESSON: Search primary sources first.\nLESSON: Cite every number."
 
+time.sleep(float(os.environ.get("FAKE_SLEEP", 0)))
 state["pct"] += step
 state_p.write_text(json.dumps(state))
 out = [{"type": "system", "subtype": "init", "model": model}]

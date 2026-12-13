@@ -362,11 +362,13 @@ python3 agent.py run "Compare 3 Ironman 70.3 taper protocols" --share 10</code><
 <div class="copyrow"><button type="button" data-copy="c2">Copy</button></div>
 <pre id="c2"><code>python3 agent.py queue add "Research: open-source Strava analytics tools"
 python3 agent.py queue add "Draft a 12-week base plan, 8h/week" --skill produce
-python3 agent.py schedule --at 23:30 --share 50
+python3 agent.py start --share 50     # now, detached
+python3 agent.py schedule --at 23:30 --share 50   # or nightly
 # morning:
 cat workspace/*/MORNING.md
 python3 agent.py tune</code></pre>
 <p class="small muted" style="margin-top:8px">The queue shares one budget across the night's tasks. The Mac has to be awake at 23:30.</p>
+<p class="small" style="margin-top:8px"><b style="color:var(--stop)">Never launch a night's run from a chat.</b> On night 1 a run started from a Remote Control session died when the session ended at 1 AM. <code>start</code> and <code>schedule</code> hand the run to launchd, so it outlives the chat; <code>run</code> refuses inside a chat unless you add <code>--foreground</code>.</p>
 </div>
 </div>
 </div></section>

@@ -1,0 +1,24 @@
+# Instructions for Claude working in overnight-agent
+
+## Launching runs (hard rule, learned on night 1, 2026-12-13)
+
+Never start an overnight or long run as a child of a chat, Remote Control session or
+terminal tab. On night 1 the run was launched from a Remote Control session; when the
+session ended around 1 AM the agent died with it, even though `caffeinate` kept the Mac awake.
+
+- To start a run now: `python3 agent.py start --share <N>` (or `start --task "..."`).
+  On macOS this hands the run to launchd; on Linux use `start --nohup` (setsid).
+- For a nightly run: `python3 agent.py schedule --at HH:MM --share <N>`.
+- Check and end runs with `python3 agent.py status` and `python3 agent.py stop`.
+  Never `kill` by hand without checking `status` first.
+- `agent.py run` / `queue run` from a chat are for short supervised tests only, with
+  `--foreground`. Don't remove or bypass the guard in `core/detach.py`.
+- After launching, confirm with `status` that the run shows as `detached` before ending
+  the session, and tell the person how to check on it in the morning.
+
+## Working on the code
+
+- Python standard library only; must run on the Python macOS ships (3.9, see core/tomlcompat.py).
+- Behaviour lives in config.toml and skills/<name>/, not hard-coded in core/.
+- Run `python3 -m unittest discover -s tests` before pushing; tests use tests/fake_claude.py,
+  never real Claude calls.

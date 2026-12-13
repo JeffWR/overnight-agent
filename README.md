@@ -24,10 +24,37 @@ Overnight:
 ```bash
 python3 agent.py queue add "Research: best open-source Strava analytics tools"
 python3 agent.py queue add "Draft a 12-week base-building plan, 8h/week" --skill produce
-python3 agent.py schedule --at 23:30 --share 50   # macOS launchd (prints a cron line on Linux)
+python3 agent.py start --share 50                  # start NOW, detached (survives the chat)
+python3 agent.py schedule --at 23:30 --share 50    # or every night via launchd (cron line on Linux)
+python3 agent.py status                            # is it running? last passes
+python3 agent.py stop
 ```
 
-The Mac must be awake at that time (System Settings → Battery → Schedule, or `pmset`).
+The Mac must be awake when a scheduled run starts (System Settings → Battery → Schedule,
+or `pmset`). Once running, the job holds its own `caffeinate -i` until it ends.
+
+## Rule: overnight runs are never children of a chat
+
+**Night 1 (2026-12-13):** the run was launched from a Claude chat / Remote Control session.
+When that session ended around 1 AM the run died with it, even though `caffeinate` kept the
+Mac awake. A process started by a chat belongs to the chat's process tree and is killed
+with it.
+
+So long runs are always started by the OS:
+
+| how | parent | use for |
+|---|---|---|
+| `agent.py start` (macOS) | launchd, one-shot job `com.overnight-agent.now` | start a night's run right now, from anywhere, including a chat |
+| `agent.py start --nohup` (Linux/fallback) | new session via `setsid` | same, without launchd |
+| `agent.py schedule` | launchd `com.overnight-agent.nightly` / cron | every night at a set time |
+| `agent.py run` / `queue run` | whatever shell ran it | **only** short supervised tests |
+
+`run` and `queue run` refuse to start inside a Claude Code session (they see `CLAUDECODE`
+in the environment) unless you add `--foreground`. A pid lock in `state/agent.pid` keeps a
+scheduled run and a manual `start` from overlapping. `start` and `schedule` mark their child
+with `OVERNIGHT_DETACHED=1`. The check is tested: `tests/test_agent.py::DetachTests`, plus a
+manual test that killed the launching shell's whole process group and confirmed the run
+carried on.
 
 ## How it works (one paragraph each)
 
@@ -92,7 +119,8 @@ Uses `tests/fake_claude.py`, which simulates calls and the 5-hour window offline
 ## Layout
 
 ```
-agent.py            CLI: run, queue, usage, tune, schedule, skills
+agent.py            CLI: run, queue, start, status, stop, usage, tune, schedule, skills
+core/detach.py      detached launch (launchd / setsid), chat-session guard, pid lock
 config.toml         all defaults (nothing is hard-coded in core/)
 core/loop.py        the loop
 core/claude.py      the only place that talks to Claude

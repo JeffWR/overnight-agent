@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Filled in by core/detach.py. launchd owns the process, so it survives the chat,
+     terminal or app that started it. -->
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>com.overnight-agent.nightly</string>
+  <key>Label</key><string>{label}</string>
   <key>ProgramArguments</key>
   <array>
 {args}
   </array>
   <key>WorkingDirectory</key><string>{cwd}</string>
-  <key>StartCalendarInterval</key>
-  <dict><key>Hour</key><integer>{hour}</integer><key>Minute</key><integer>{minute}</integer></dict>
+  {when}
   <key>EnvironmentVariables</key>
-  <dict><key>PATH</key><string>{path}</string></dict>
+  <dict>
+{env}
+  </dict>
   <key>StandardOutPath</key><string>{log}</string>
   <key>StandardErrorPath</key><string>{log}</string>
 </dict>
