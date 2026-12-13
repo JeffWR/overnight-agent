@@ -1,0 +1,82 @@
+id,name,tier,cost,played,avg_place,text
+BG33_101,A New Sprout,1,3,20014,3.538,Discover a Tier 1 minion.
+BG28_512,Enchanted Lasso,1,2,78651,3.45,Steal a random minion from the Tavern.
+BG28_503,Fortify,1,1,163556,3.128,Give a minion +3 Health and Taunt.
+EBG_Spell_014,Pointy Arrow,1,1,239472,3.04,Give a minion +4 Attack.
+BG28_504,Recruit a Trainee,1,2,38758,3.585,Get a random Tier 1 minion.
+BG28_810,Tavern Coin,1,1,,,Gain 1 Gold.
+BG28_897,Tavern Dish Banana,1,1,308100,3.451,Give a minion +2/+2.
+BG28_966,Them Apples,1,1,24415,3.608,Give minions in the Tavern +1/+2.
+BG28_518,Chef's Choice,2,2,124155,3.404,Choose a minion. Get a different minion of the same type.
+BG28_571,Hasty Excavation,2,3,47935,3.466,Gain 1 Gold. This costs Health to buy instead of Gold.
+BG37_891,Invocation of Earth,2,1,106274,2.919,"Give a minion +3/+3. If it's an Elemental, also give it Taunt until next turn."
+BG28_827,Leaf Through the Pages,2,1,118503,3.319,Gain 2 free Refreshes.
+BG35_951,Might of Stormwind,2,2,32734,3.361,Give four random friendly minions +1/+2.
+BG34_330,Search Through Time,2,2,47776,3.389,Discover a minion of your Tier. Lock it in your hand for 1 turn.
+BG28_805,Strike Oil,2,3,54008,3.448,Increase your maximum Gold by 1.
+BG36_883,Winner's Bread,2,2,41714,3.358,"Give a minion +2/+3. If you win your next combat, give it another +4/+6 at the start of your next turn."
+BG28_800,Careful Investment,3,1,118876,3.147,Gain 2 Gold next turn.
+BG28_814,Echoing Roar,3,2,150641,3.217,"Give a friendly minion ""At the end of your turn, gain +3/+3."""
+BG33_814,Friendly Bounty,3,2,90268,2.859,Get a random minion of your most common type.
+BG33_811,Healthy Bounty,3,2,69856,2.798,Give four friendly minions +4 Health.
+BG33_812,Hostile Bounty,3,2,70347,2.791,Give four friendly minions +4 Attack.
+BG37_892,Invocation of Fire,3,1,109800,2.913,"Give a minion +4/+4. If it's an Elemental, also give it Reborn until next turn."
+BG28_884,Overconfidence,3,1,82838,2.998,"If you win your next combat, gain 3 Gold. If you tie, gain 1."
+BG28_521,Planar Telescope,3,4,94746,3.106,Discover a minion of your most common type.
+BG31_243,Portal in a Fountain,3,3,2,2.5,Pass a minion in the Tavern.
+BG36_624,Repair Job,3,2,96809,3.159,Give a minion +4/+8.
+BG30_804,Robust Evolution,3,1,24110,3.37,Choose a minion. Transform it into a random minion of a higher Tier. It keeps its stats.
+BG32_337,Seafood Stew,3,2,103873,3.15,Give a minion +1/+1. Repeat for each different Bonus Keyword in your warband.
+BG33_813,Selfish Bounty,3,2,78056,2.848,Give your left-most minion +6/+6.
+BG28_168,Shiny Ring,3,2,76372,3.055,Give your minions +1/+1.
+BG28_886,Staff of Enrichment,3,2,77546,3.097,Give minions in the Tavern +2/+2 this game.
+BG31_881,Time Management,3,4,29103,2.812,"Choose One - Give your minions +2/+2; or At the start of your next turn, give your minions +2/+2 twice."
+BG28_520,Tricky Trousers,3,1,75355,2.999,"Give a minion +1/+2 and Taunt. If it already has Taunt, remove it."
+BG37_900,Unholy Ritual,3,1,68256,3.301,"Give an Undead ""Deathrattle: Summon one 1/1 Skeleton."""
+BG33_815,Wealthy Bounty,3,2,90350,2.826,Gain 2 Gold.
+BG35_911,Arcane Absorption,4,1,80062,3.01,Give a friendly Elemental half the stats of the highest-Health minion in the Tavern.
+BG28_601,Cloning Conch,4,4,10137,2.905,Get a random Murloc and a copy of it.
+BG35_149,Deepwater Clan,4,2,74180,2.993,Give a minion +2/+2. Give your Murlocs +2/+2.
+BG28_825,Defender's Rites,4,2,56576,2.993,Give a minion +7/+7 and Taunt.
+BG34_444,Easterly Winds,4,1,10061,3.184,"After the Tavern is Refreshed this game, give a random minion in it +10/+10."
+BG35_912,Eonar's Favor,4,2,35749,2.968,Choose a minion. Give minions of its type in the Tavern +3/+3 this game.
+BG28_698,Gem Confiscation,4,1,14323,2.896,This plays 3 Blood Gems on a minion. It steals all Blood Gems from its neighbors.
+BG37_320,Goldrinn's Blessing,4,1,122913,3.007,Your Beasts have +2/+2 this game (wherever they are).
+BG37_893,Invocation of Air,4,1,111419,2.899,"Give a minion +5/+5. If it's an Elemental, also give it Windfury until next turn."
+BG36_880,Methodical Madness,4,3,67372,2.882,Choose a friendly Demon. It consumes 2 random Tavern minions to gain their stats and Bonus Keywords.
+BG28_888,Misplaced Tea Set,4,2,25560,2.93,Give a friendly minion of each type +3/+3.
+BG28_845,Natural Blessing,4,2,46333,3.024,Choose a minion. Give all minions that share a type with it +2/+2.
+BG33_817,Sanctify,4,1,57771,2.862,Give your minions with Divine Shield +4/+2.
+BG32_815,Shifting Tide,4,1,,,"Give a minion +1/+1 twice. If it's a Naga, repeat this."
+BG28_606,Spitescale Special,4,2,,,Get 3 random Spellcraft spells.
+BG31_819,Temperature Shift,4,4,10066,2.776,Get a Fire Baller and a Snow Baller.
+BG34_888,Tomb Turning,4,2,53745,2.763,Discover an Undead. It dies if you play it this turn.
+BG37_901,Tumultuous Growth,4,2,39028,2.978,Choose a minion. Cast 2 random Tavern spells (targeting it if possible).
+BG36_884,Weapons Forge,4,2,65017,2.946,Get 3 Pointy Arrows.
+BG28_500,Armor Stash,5,3,35178,2.933,Set your Armor to 5.
+BG31_242,Bargain Bundle,5,5,2,1,Discover a minion. Your teammate gets the other options.
+BG34_889,Brood of Nozdormu,5,2,5854,2.599,Start of Combat: Double your left-most minion's Attack.
+EBG_Spell_032,Channel the Devourer,5,4,12025,2.436,Sell a friendly minion. Give its stats to a random friendly minion.
+BG37_894,Command the Elements,5,3,63030,2.707,Get all 4 Elemental Invocations.
+BG28_882,Contracted Corpse,5,3,20955,2.854,Discover a Deathrattle minion.
+BG36_303,Corrupted Coin,5,2,22685,2.77,"Gain 2 Gold. If you discard this, increase your maximum Gold by 2."
+BG28_607,Corrupted Cupcakes,5,4,4171,2.693,Choose a friendly Demon. It consumes 3 random minions in the Tavern to gain their stats.
+BG31_886,Forest's Bounty,5,2,27451,2.74,Choose One - Give a minion +6/+6 twice; or Give your minions +2/+2.
+BG28_830,Golden Touch,5,5,23907,3.096,Make a random minion in the Tavern Golden.
+BG28_GIL_836,Hired Headhunter,5,3,36480,2.797,Discover a Battlecry minion.
+BG37_890,Invocation of Water,5,1,106458,2.849,"Give a minion +6/+6. If it's an Elemental, also give it Divine Shield until next turn."
+BG31_244,Portal in a Crystal,5,2,,,Pass a friendly non-Golden minion.
+BG35_922,Queen's Command,5,2,,,Give your minions +2/+2. Give all your Naga another +2/+2.
+BG28_849,Saloon's Finest,5,2,30186,2.584,Refresh the Tavern with Tavern spells.
+EBG_Spell_037,Unmasked Identity,5,3,31810,2.654,Discover a new Hero Power.
+BG28_573,Upper Hand,5,3,13705,2.389,Start of Combat: Set a random enemy minion's Health to 1.
+BG34_990,Wave of Gold,5,2,6935,2.742,Give your minions +3/+3. Give Golden ones another +3/+3.
+BG28_169,Azerite Empowerment,6,4,7556,2.347,Give your minions +2/+2 twice.
+BG37_311,Dragonstorm,6,3,44757,2.931,"Give your Dragons ""At the end of your turn, gain +2/+2."""
+EBG_Spell_017,Eyes of the Earth Mother,6,5,21182,2.495,Choose a friendly minion from Tier 4 or below. Make it Golden.
+EBG_Spell_038,Lost Staff of Hamuul,6,2,42584,2.493,Choose a minion. Refresh the Tavern with minions of its type.
+BG28_838,Perfect Vision,6,1,6437,2.805,Set a minion's stats to 20/20.
+BG31_896,Hallowed Ritual,7,5,1,6,Discover a Tier 7 minion.
+BG34_272,Menagerie Tableware,7,4,104,3.212,Give your minions +3/+3. Repeat for each different friendly minion type.
+BG28_507,Sacred Gift,7,4,5,1,Give a minion Divine Shield.
+BG31_889,Sharing is Caring,7,2,6,1.333,Start of Combat: Your left-most minion gains stats equal to the nearest enemy minion's.

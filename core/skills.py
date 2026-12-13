@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import importlib.util
 import re
-import tomllib
+from . import tomlcompat as tomllib
 from dataclasses import dataclass
 from pathlib import Path
 

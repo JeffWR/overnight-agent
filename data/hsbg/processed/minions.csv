@@ -1,0 +1,254 @@
+id,name,tier,attack,health,stat_index,tribes,mechanics,roles,played,avg_place,lift,lift_early,lift_mid,lift_late,lift_top25,curve,text
+BG29_611,Cord Puller,1,1,1,0.5,MECHANICAL,DEATHRATTLE/DIVINE_SHIELD,deathrattle_value/defensive,20527,3.566,0.077,0.086,0.099,0.032,0.003,filler,Divine Shield Deathrattle: Summon a 1/1 Microbot.
+BG36_098,Zoatroid,1,3,2,1.25,ABERRATION,,vanilla_body,56095,3.558,0.073,0.079,0.12,0.01,0.052,filler,"When you sell this, get a 1/1 Tentacle."
+BG_CFM_315,Alleycat,1,1,1,0.5,BEAST,BATTLECRY,battlecry_value,45163,3.728,0.035,0.04,0.011,0.047,0.041,filler,Battlecry: Summon a 1/1 Cat.
+BG26_146,Lullabot,1,2,2,1.0,MECHANICAL,END_OF_TURN_TRIGGER/MAGNETIC,end_of_turn_scaler/magnetic,29407,3.323,0.03,0.024,0.141,-0.044,-0.05,filler,"Magnetic At the end of your turn, gain +1 Health."
+BG31_149,Bubble Gunner,1,2,2,1.0,MURLOC,BATTLECRY,battlecry_value,37305,3.443,0.018,-0.021,0.027,0.059,0.046,filler,Battlecry: Gain a random Bonus Keyword.
+BG36_110,Joyous,1,2,3,1.25,ABERRATION,BATTLECRY,battlecry_value,30307,3.58,0.016,-0.006,0.05,0.026,0.039,filler,Battlecry: Give your Deity +2/+1.
+BG32_330,Flighty Scout,1,3,3,1.5,MURLOC,START_OF_COMBAT,combat_scaler,27454,3.409,0.013,0.017,-0.042,0.077,0.005,filler,"Start of Combat: If this minion is in your hand, summon a copy of it."
+BG26_800,Manasaber,1,4,1,1.25,BEAST,DEATHRATTLE,deathrattle_value/defensive,25599,3.527,0.003,-0.046,0.03,0.054,0.013,filler,Deathrattle: Summon two 0/1 Cublings with Taunt.
+BG37_238,Cut-rate Crewman,1,2,2,1.0,PIRATE,TAUNT,defensive,55173,3.544,-0.005,-0.023,0.0,0.024,0.022,filler,Taunt This costs (2).
+BG28_590,Emerald Proto-Whelp,1,0,3,0.75,DRAGON,END_OF_TURN_TRIGGER,end_of_turn_scaler,29550,3.738,-0.008,0.007,-0.13,0.051,-0.014,filler,"At the end of your turn, gain +1/+1."
+BG31_330,Ominous Seer,1,2,1,0.75,DEMON/NAGA,BATTLECRY,economy/battlecry_value,45125,3.478,-0.011,-0.075,0.002,0.057,0.009,filler,Battlecry: The next Tavern spell you buy costs (1) less.
+BG33_886,Tusked Camper,1,2,3,1.25,QUILBOAR,BACON_RALLY,permanent_scaler/combat_scaler,19549,3.748,-0.021,-0.023,-0.093,0.066,-0.046,filler,Rally: This plays a Blood Gem on itself.
+BG20_100,Razorfen Geomancer,1,2,1,0.75,QUILBOAR,BATTLECRY,permanent_scaler/battlecry_value,38227,3.607,-0.023,0.013,-0.1,-0.012,0.023,filler,Battlecry: Get 2 Blood Gems.
+BG37_400,Patron Gatherer,1,2,3,1.25,NEUTRAL,BACON_MISSION,permanent_scaler/mission,62898,3.773,-0.029,0.001,-0.11,0.004,-0.013,filler,Mission: Fill your warband to give your minions +2/+1 permanently.
+BGS_119,Crackling Cyclone,1,2,1,0.75,ELEMENTAL,DIVINE_SHIELD/WINDFURY,defensive/damage_burst,31837,3.578,-0.033,-0.036,-0.021,-0.036,-0.069,filler,Divine Shield Windfury
+BG31_815,Dune Dweller,1,3,3,1.5,ELEMENTAL,BATTLECRY,permanent_scaler/battlecry_value,37010,3.565,-0.036,-0.004,-0.061,-0.066,-0.052,filler,Battlecry: Give Elementals in the Tavern +1/+1 this game.
+BG35_814,Scarlet Survivor,1,3,3,1.5,DRAGON,BACON_MISSION,permanent_scaler/defensive/mission,26867,3.761,-0.046,-0.019,-0.174,-0.007,-0.048,filler,"Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+BGS_004,Wrath Weaver,1,1,3,1.0,DEMON,,damage_burst,31542,3.706,-0.07,-0.054,-0.149,-0.004,-0.051,filler,"After you play a Demon, deal 1 damage to your hero and gain +2/+2."
+BG28_300,Harmless Bonehead,1,1,1,0.5,UNDEAD,DEATHRATTLE,deathrattle_value,34988,3.588,-0.073,-0.049,-0.208,0.004,-0.064,filler,Deathrattle: Summon two 1/1 Skeletons.
+BG25_001,Risen Rider,1,2,1,0.75,UNDEAD,REBORN/TAUNT,defensive,27299,3.639,-0.101,-0.139,-0.188,0.038,-0.078,filler,Taunt Reborn
+BG25_013,Rot Hide Gnoll,1,1,4,1.25,UNDEAD,AURA,combat_scaler/aura,,,,,,,,no_data,Has +1 Attack for each friendly minion that died this combat.
+BG32_236,Aureate Laureate,1,2,2,1.0,PIRATE,DIVINE_SHIELD,economy/defensive,,,,,,,,no_data,"Divine Shield This minion is always Golden, but doesn't give a Triple Reward."
+BG_BOT_911,Annoy-o-Module,2,2,4,1.0,MECHANICAL,DIVINE_SHIELD/MAGNETIC/TAUNT,defensive/magnetic,41167,3.173,0.126,0.17,0.276,-0.004,0.053,early_tempo,Magnetic Divine Shield Taunt
+BG_TTN_401,Ancestral Automaton,2,3,4,1.17,MECHANICAL,AURA,permanent_scaler/aura,18692,3.611,0.097,0.152,0.125,-0.136,0.023,early_tempo,Has +4/+2 for each other Ancestral Automaton you've summoned this game (wherever this is).
+BG31_177,Mechagnome Interpreter,2,3,1,0.67,MECHANICAL,,combat_scaler,12634,3.6,0.096,0.147,0.111,-0.079,-0.073,early_tempo,"Whenever you play or Magnetize a Mech, give it +3/+1."
+BG32_860,Shoalfin Mystic,2,3,3,1.0,MURLOC,,economy/permanent_scaler,56193,3.284,0.094,0.067,0.172,0.044,0.073,filler,"When you sell this, your Tavern spells give an extra +1/+1 this game."
+BG36_100,Wandering Willbreaker,2,1,3,0.67,ABERRATION,,economy,46542,3.339,0.088,0.128,0.148,0.0,0.056,filler,"When you sell this, get 2 random Tavern spells. When you cast one, discard the other."
+BG22_202,Tad,2,2,2,0.67,MURLOC,,economy,55844,3.264,0.085,0.053,0.172,0.042,0.092,filler,"When you sell this, get a random Murloc."
+BG36_099,Brain Rotter,2,3,4,1.17,ABERRATION,,vanilla_body,22660,3.331,0.079,0.024,0.165,0.064,0.106,filler,Activate (0): Discard a card to give your Deity +2/+2.
+BG36_116,Underrot Spawn,2,2,1,0.5,ABERRATION,DEATHRATTLE,deathrattle_value,21059,3.586,0.064,0.09,0.048,0.016,0.057,filler,Deathrattle: Summon a 1/1 Tentacle. Give your minions +1 Attack.
+BG37_001,Obsessive Artisan,2,3,3,1.0,NEUTRAL,BACON_MISSION,economy/mission,45453,3.819,0.062,0.104,-0.12,-0.012,0.052,filler,Mission: Buy 5 cards to Discover a Tier 4 minion. (5 left!)
+BG37_031,Hostile Haggler,2,3,4,1.17,PIRATE,,permanent_scaler,30959,3.515,0.059,0.093,-0.086,0.093,0.113,filler,"At the start of your turn, reduce the cost of two random cards in the Tavern by (1)."
+BG37_314,Ambitious Cannoneer,2,1,7,1.33,PIRATE,BACON_MISSION,economy/mission,25989,3.43,0.058,0.078,0.004,0.079,0.085,filler,Mission: End your turn with this at 6 Attack or higher to increase your maximum Gold by 1.
+BG36_520,Bilgewater Breakout,2,3,2,0.83,PIRATE,BATTLECRY,battlecry_value,43829,3.384,0.052,0.056,0.008,0.085,0.087,filler,"Battlecry: Get a Lockbox. If you already have one, it opens 1 turn sooner instead."
+BG24_715,Patient Scout,2,1,1,0.33,NEUTRAL,END_OF_TURN_TRIGGER,economy,57739,3.525,0.037,0.022,0.05,0.053,0.051,filler,"When you sell this, Discover a Tier 1 minion. (Improves each turn!)"
+BG37_325,Young Mukla,2,1,1,0.33,BEAST,BATTLECRY,battlecry_value,34704,3.418,0.037,0.035,0.066,0.01,0.035,filler,Battlecry: Get 2 Tavern Dish Bananas.
+BG30_103,Free Travel Winner,2,2,2,0.67,NEUTRAL,BACON_MISSION,mission,21594,3.809,0.022,0.018,0.024,0.049,0.037,filler,"Mission: Once this minion survives combat, get a Triple Reward."
+BG26_805,Humming Bird,2,1,3,0.67,BEAST,START_OF_COMBAT,permanent_scaler/combat_scaler,9506,3.637,0.01,-0.053,0.087,0.032,-0.021,filler,"Start of Combat: For the rest of this combat, your minions have +1 Attack."
+BG31_818,Snow Baller,2,3,4,1.17,ELEMENTAL,,vanilla_body,36365,3.259,0.003,-0.03,0.071,-0.027,0.005,filler,"When you sell this, give your minions +1 Health. Improve your future Ballers."
+BG31_816,Fire Baller,2,4,3,1.17,ELEMENTAL,,vanilla_body,37632,3.31,-0.012,-0.077,0.049,-0.02,-0.001,filler,"When you sell this, give your minions +1 Attack. Improve your future Ballers."
+BGS_115,Sellemental,2,3,3,1.0,ELEMENTAL,,vanilla_body,55832,3.464,-0.016,0.006,0.001,-0.051,-0.025,filler,"When you sell this, get a 3/3 Elemental."
+BG26_159,Moon-Bacon Jazzer,2,2,3,0.83,QUILBOAR,BATTLECRY,permanent_scaler/battlecry_value,27149,3.618,-0.023,-0.029,-0.035,0.004,-0.058,filler,Battlecry: Your Blood Gems give an extra +1 Health this game.
+BG29_300,Very Hungry Winterfinner,2,2,6,1.33,MURLOC,TAUNT,combat_scaler/defensive,23168,3.586,-0.033,-0.083,-0.037,0.055,-0.016,filler,"Taunt Whenever this takes damage, give a minion in your hand +2/+1."
+BG35_432,Bristleback Bully,2,4,3,1.17,QUILBOAR,DEATHRATTLE/TAUNT,permanent_scaler/deathrattle_value/defensive,18408,3.804,-0.034,-0.006,-0.112,-0.003,-0.071,filler,Taunt Deathrattle: Get a Blood Gem that also gives a Quilboar Taunt.
+BG36_354,Decoy Conjurer,2,3,4,1.17,NEUTRAL,,permanent_scaler,31025,3.908,-0.062,-0.066,-0.103,0.077,-0.063,filler,Activate (2): Steal the highest-Attack minion in the Tavern.
+BG35_150,Laboratory Assistant,2,3,4,1.17,DEMON,BATTLECRY,economy/battlecry_value,30926,3.49,-0.069,-0.098,-0.095,-0.024,-0.058,filler,Battlecry: Add a Fodder to your next 3 Refreshes.
+BG20_101,Roadboar,2,2,5,1.17,QUILBOAR,BACON_RALLY,permanent_scaler/combat_scaler,15663,3.874,-0.075,-0.028,-0.219,-0.064,-0.077,filler,Rally: Get a Blood Gem.
+BG19_010,Sewer Rat,2,3,2,0.83,BEAST,DEATHRATTLE,deathrattle_value/defensive,21074,3.672,-0.077,-0.083,-0.081,-0.063,-0.087,filler,Deathrattle: Summon a 2/3 Turtle with Taunt.
+BG26_174,Soul Rewinder,2,4,2,1.0,DEMON,,vanilla_body,28413,3.797,-0.085,-0.043,-0.179,-0.031,-0.084,filler,"After your hero takes damage, rewind it and give this +2 Health."
+BG26_963,Electric Synthesizer,2,3,4,1.17,DRAGON,BATTLECRY,combat_scaler/battlecry_value,23657,3.737,-0.104,0.008,-0.217,-0.139,-0.126,filler,Battlecry and Start of Combat: Give your other Dragons +1/+1.
+BG37_009,Future Fighter,2,2,2,0.67,DRAGON,END_OF_TURN_TRIGGER,end_of_turn_scaler/battlecry_value,17364,3.825,-0.116,-0.084,-0.21,-0.084,-0.136,filler,"At the end of your turn, reduce the cost of the next Battlecry minion you buy by (1)."
+BG25_022,Scarlet Skull,2,2,1,0.5,UNDEAD,DEATHRATTLE/REBORN,deathrattle_value/defensive,15005,3.519,-0.127,-0.173,-0.228,-0.011,-0.099,filler,Reborn Deathrattle: Give a friendly Undead +1/+2.
+BG37_041,Patrolling Gargoyle,2,3,3,1.0,UNDEAD,BATTLECRY,battlecry_value,42172,3.465,-0.154,-0.239,-0.24,-0.049,-0.169,filler,Battlecry: Get an Unholy Ritual.
+BG21_015,Tarecgosa,2,4,4,1.33,DRAGON,,permanent_scaler/combat_scaler,17696,3.878,-0.171,-0.145,-0.226,-0.161,-0.212,trap,This permanently keeps Bonus Keywords and stats gained in combat.
+BG37_005,Hardy Felhound,2,2,4,1.0,DEMON,KEYWORD_RESILIENT,defensive,18740,3.843,-0.2,-0.297,-0.17,-0.003,-0.169,filler,Resilient
+BG25_011,Nerubian Deathswarmer,2,1,4,0.83,UNDEAD,BATTLECRY,permanent_scaler/battlecry_value,21222,3.679,-0.207,-0.189,-0.329,-0.111,-0.215,trap,Battlecry: Your Undead have +1 Attack this game (wherever they are).
+BG27_084,Sprightly Scarab,3,3,1,0.67,BEAST,CHOOSE_ONE,defensive/damage_burst,28929,3.001,0.155,0.14,0.213,0.112,0.136,all_game,Choose One - Give a Beast +1/+1 and Reborn; or +4 Attack and Windfury.
+BG37_180,Bot Launcher,3,3,1,0.67,MECHANICAL,BACON_MISSION/DIVINE_SHIELD,defensive/mission/magnetic,11800,3.406,0.148,0.05,0.319,-0.123,0.066,filler,"Divine Shield. Mission: Once 5 friendly minions lose Divine Shield, get two random Magnetic Mechs. (5 left!)"
+BG37_512,Faceless Necromancer,3,5,1,1.0,ABERRATION,REBORN,defensive,26026,3.122,0.138,0.235,0.238,0.014,0.154,early_tempo,Reborn Activate (0): Discard a card to give your left-most Aberration Reborn until next turn.
+BG36_311,Abyssal Envoy,3,2,2,0.67,ABERRATION,,economy,24845,3.123,0.105,0.156,0.18,0.029,0.095,filler,Activate (0): Discard a card to get a random Tavern spell.
+BG37_050,Erupting Eyestalk,3,1,6,1.17,ABERRATION,,combat_scaler,12347,3.484,0.098,0.329,0.098,-0.097,0.107,early_tempo,"Whenever you summon an Aberration, give this and your Deity +2/+1."
+BG32_172,Auto Assembler,3,2,2,0.67,MECHANICAL,DEATHRATTLE/MAGNETIC,deathrattle_value/magnetic,30097,3.101,0.082,0.098,0.245,-0.05,-0.035,filler,Magnetic Deathrattle: Summon an Ancestral Automaton.
+BGS_071,Deflect-o-Bot,3,3,2,0.83,MECHANICAL,DIVINE_SHIELD,combat_scaler/defensive,10745,3.465,0.074,-0.055,0.202,-0.097,0.017,filler,"Divine Shield Whenever you summon a Mech during combat, gain +2 Attack and Divine Shield."
+BG26_147,Accord-o-Tron,3,3,3,1.0,MECHANICAL,MAGNETIC,economy/magnetic,35565,3.123,0.073,0.007,0.208,-0.025,0.006,filler,"Magnetic At the start of your turn, gain 1 Gold."
+BG37_037,Tenacious Thorn-witch,3,5,6,1.83,QUILBOAR,BACON_MISSION,permanent_scaler/mission,11770,3.542,0.069,0.045,0.089,0.04,0.078,filler,"Mission: Once 8 spells are cast on this, your Blood Gems give an extra +2/+2 this game. (8 left!)"
+BG32_336,Gormling Gourmet,3,3,3,1.0,MURLOC,BATTLECRY/DEATHRATTLE/TAUNT,deathrattle_value/battlecry_value/defensive,30355,3.183,0.068,0.161,0.128,-0.007,0.092,early_tempo,Taunt Battlecry and Deathrattle: Get a Seafood Stew.
+BG27_000,Iron Groundskeeper,3,2,2,0.67,NEUTRAL,BATTLECRY,battlecry_value,48958,3.11,0.043,-0.002,0.099,0.008,0.043,filler,Battlecry: Get 2 copies of Fortify.
+BG32_235,Surfing Sylvar,3,3,5,1.33,PIRATE,END_OF_TURN_TRIGGER,economy/end_of_turn_scaler/aura,11244,3.088,0.043,-0.045,0.013,0.085,0.085,filler,"At the end of your turn, give adjacent minions +2 Attack. Repeat for each friendly Golden minion."
+BG25_032,Peggy Sturdybone,3,2,2,0.67,PIRATE,,combat_scaler,14277,3.248,0.029,0.123,-0.008,0.036,0.055,filler,"Whenever a card is added to your hand, give another friendly Pirate +2/+2."
+BG37_322,Great Wolf Cub,3,4,5,1.5,BEAST,BATTLECRY,economy/battlecry_value,18174,3.423,0.027,0.101,0.061,-0.053,0.022,early_tempo,Battlecry: Get a Goldrinn's Blessing.
+BG30_123,Fearless Foodie,3,2,4,1.0,QUILBOAR,CHOOSE_ONE,permanent_scaler,30018,3.316,0.024,-0.016,0.071,-0.02,0.012,filler,Choose One - Your Blood Gems give an extra +1/+1 this game; or Get 4 Blood Gems.
+BG37_232,Ruthless Pursuer,3,4,3,1.17,PIRATE,,economy,45792,3.14,0.017,-0.084,0.053,0.002,0.0,filler,"When you sell this, Refresh the Tavern with two extra Bounties that cost (1)."
+BG32_237,Intrepid Botanist,3,4,5,1.5,NEUTRAL,CHOOSE_ONE,economy/permanent_scaler,24005,3.482,0.015,-0.017,0.061,-0.044,-0.038,filler,Choose One - Your Tavern spells give an extra +2 Attack this game; or +2 Health.
+BG36_113,Drifting Sacrifice,3,2,1,0.5,ABERRATION,DEATHRATTLE/REBORN/TAUNT,deathrattle_value/defensive,15620,3.535,0.002,0.071,0.014,-0.074,-0.016,filler,"Taunt, Reborn Deathrattle: Give your Deity +2/+1."
+BG_DEEP_015,Prosthetic Hand,3,3,1,0.67,UNDEAD/MECHANICAL,MAGNETIC/REBORN,defensive/magnetic,50691,3.15,-0.003,-0.098,0.112,-0.082,-0.033,filler,"Magnetic, Reborn Can Magnetize to Mechs or Undead."
+BG37_862,Squirky,3,4,3,1.17,MURLOC,,economy,22973,3.406,-0.016,0.049,0.02,-0.084,-0.015,filler,Activate (0): Choose a Tavern spell in your hand that gives stats. It gives an extra +3/+3.
+BG37_015,Tsunami Surfer,3,3,3,1.0,ELEMENTAL,END_OF_TURN_TRIGGER,economy/end_of_turn_scaler,17867,3.439,-0.027,0.091,0.01,-0.133,-0.049,filler,"At the end of your turn, get a random Elemental Invocation."
+BG27_556,Diremuck Forager,3,4,5,1.5,MURLOC,,combat_scaler,14349,3.337,-0.035,-0.19,0.002,-0.029,0.036,filler,"Once you have space each combat, summon the highest- Attack Murloc from your hand for this combat only."
+BG37_326,Flying Monkey,3,4,4,1.33,BEAST,DEATHRATTLE,deathrattle_value,14027,3.652,-0.049,0.067,-0.065,-0.129,-0.037,filler,Deathrattle: Get 2 Tavern Dish Bananas.
+BG26_524,"Malchezaar, Prince of Dance",3,4,3,1.17,DEMON,,economy,29573,3.369,-0.053,0.039,-0.066,-0.052,-0.02,filler,Two Refreshes each turn cost Health instead of Gold. (2 left!)
+BG27_005,Timecap'n Hooktail,3,1,4,0.83,DRAGON/PIRATE,,economy/combat_scaler,20302,3.4,-0.064,-0.029,-0.11,-0.027,-0.067,filler,"Whenever you cast a Tavern spell, give your minions +1 Attack."
+BG37_887,Driftaway Djinni,3,6,5,1.83,ELEMENTAL,,combat_scaler,14510,3.482,-0.073,-0.032,-0.026,-0.154,-0.045,filler,"Whenever a friendly minion gains a Bonus Keyword, gain +3/+4."
+BG34_856,Waveling,3,3,1,0.67,ELEMENTAL,DEATHRATTLE,economy/permanent_scaler/deathrattle_value,14762,3.43,-0.078,0.041,-0.091,-0.109,-0.141,filler,"Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +6/+6."
+BG37_008,Imp-erial,3,3,5,1.33,DEMON,BACON_MISSION/KEYWORD_RESILIENT/TAUNT,economy/defensive/mission,23332,3.731,-0.094,0.199,-0.203,-0.085,-0.009,early_tempo,"Taunt, Resilient Mission: Once this is attacked 5 times, get a random Golden Demon. (5 left!)"
+BG36_521,Locked-up Mutineer,3,6,3,1.5,PIRATE,DEATHRATTLE,deathrattle_value,18580,3.466,-0.097,-0.105,-0.199,0.023,-0.111,filler,"Deathrattle: Get a Lockbox. If you already have one, it opens 1 turn sooner instead."
+BG26_160,Prickly Piper,3,5,1,1.0,QUILBOAR,DEATHRATTLE,permanent_scaler/deathrattle_value,12259,3.798,-0.099,-0.046,-0.107,-0.139,-0.055,filler,Deathrattle: Your Blood Gems give an extra +1 Attack this game.
+BG28_582,Mangled Bandit,3,3,3,1.0,QUILBOAR,,permanent_scaler,13518,3.628,-0.111,-0.091,-0.106,-0.13,-0.11,filler,Activate (0): Discard a card to get 3 Blood Gems.
+BG33_924,Blue Whelp,3,1,5,1.0,DRAGON,BACON_RALLY,economy/permanent_scaler/combat_scaler,14453,3.77,-0.12,0.054,-0.169,-0.174,-0.139,filler,Rally: Your Tavern spells give an extra +1 Health this game.
+BGS_126,Wildfire Elemental,3,6,3,1.5,ELEMENTAL,,aura,17725,3.469,-0.129,-0.222,-0.119,-0.108,-0.15,trap,"After this attacks and kills a minion, deal excess damage to an adjacent enemy."
+BG24_500,Amber Guardian,3,3,2,0.83,DRAGON,START_OF_COMBAT/TAUNT,combat_scaler/defensive,11009,3.626,-0.162,-0.13,-0.21,-0.1,-0.139,filler,Taunt Start of Combat: Give another friendly Dragon +2/+2 and Divine Shield.
+BG31_300,Reverber Drake,3,2,2,0.67,DRAGON,BATTLECRY,battlecry_value,26071,3.6,-0.162,-0.061,-0.192,-0.147,-0.198,filler,Battlecry: Cast Echoing Roar on a friendly minion.
+BG25_010,Handless Forsaken,3,2,1,0.5,UNDEAD,DEATHRATTLE,deathrattle_value/defensive,17829,3.445,-0.178,-0.341,-0.244,-0.077,-0.193,filler,Deathrattle: Summon a 2/1 Hand with Reborn.
+BG36_730,Trapped Clapper,3,2,2,0.67,DEMON,DEATHRATTLE,economy/deathrattle_value,11639,3.652,-0.203,-0.345,-0.24,-0.092,-0.094,filler,Deathrattle: Add a Fodder to your next 3 Refreshes.
+BG28_309,Mummifier,3,5,2,1.17,UNDEAD,DEATHRATTLE,deathrattle_value/defensive,16832,3.45,-0.215,-0.536,-0.286,-0.103,-0.155,trap,Deathrattle: Give a different friendly Undead Reborn.
+BGS_131,Deadly Spore,3,1,1,0.33,NEUTRAL,VENOMOUS,damage_burst,9532,3.101,-0.226,-0.335,-0.298,-0.166,-0.247,trap,Venomous
+BG37_042,Crypt Crawler,3,5,6,1.83,UNDEAD,BACON_MISSION,permanent_scaler/mission,10610,3.76,-0.228,-0.121,-0.28,-0.205,-0.227,trap,"Mission: Once 15 friendly minions die, your Undead have +10 Attack this game, wherever they are. (15 left!)"
+BG28_303,Disguised Graverobber,3,4,4,1.33,NEUTRAL,BATTLECRY,battlecry_value/damage_burst,10593,3.694,-0.238,-0.386,-0.251,-0.183,-0.188,trap,Battlecry: Destroy a friendly Undead to get a plain copy of it.
+BG37_870,Graveyard Skulker,3,5,5,1.67,UNDEAD,,economy/damage_burst,13925,3.662,-0.243,-0.174,-0.28,-0.222,-0.214,trap,Activate (0): Destroy another friendly Undead to gain 2 Gold.
+BG36_763,Treasure Parrot,3,5,5,1.67,BEAST/PIRATE,BACON_MISSION,economy/mission,22113,3.422,-0.0,-0.062,-0.015,0.059,0.022,filler,"Mission: Once this deals 30 damage, get a Golden Touch. (30 left!)"
+BG37_521,Sickly Ooze,4,4,6,1.11,ABERRATION,BACON_RALLY,combat_scaler,18036,3.341,0.258,0.812,0.347,-0.065,0.228,early_tempo,Rally: Get a Growing Ooze.
+BG36_312,Mindbending Recruiter,4,6,2,0.89,ABERRATION,,economy,23455,3.028,0.233,0.427,0.328,0.137,0.235,early_tempo,Activate (0): Discard a card to get a random Aberration.
+BG37_019,Hammer Hero,4,4,4,0.89,MECHANICAL,,combat_scaler/defensive,7899,3.32,0.205,0.161,0.364,-0.071,0.113,early_tempo,"After a friendly minion loses Divine Shield, give your minions +1/+1. After you Magnetize, improve this."
+BG36_106,Cutthroat K'Thir,4,4,4,0.89,ABERRATION,,combat_scaler,9317,3.327,0.189,0.086,0.269,0.06,0.229,all_game,"Whenever you discard a card, give this and your Deity +4/+4."
+BG36_308,Faceless Operative,4,4,2,0.67,ABERRATION,,vanilla_body,27871,3.091,0.182,0.201,0.283,0.092,0.169,all_game,"When you sell this, get 2 random Aberrations. When you play one, discard the other."
+BG35_143,Deepwater Chieftain,4,3,2,0.56,MURLOC,BATTLECRY/DEATHRATTLE,deathrattle_value/battlecry_value,24650,3.083,0.172,0.188,0.234,0.121,0.148,all_game,Battlecry and Deathrattle: Get a Deepwater Clan.
+BG35_341,Enchanted Sentinel,4,3,5,0.89,MECHANICAL,AURA/MAGNETIC,economy/magnetic/aura,22057,2.959,0.161,-0.248,0.3,0.083,0.11,filler,Magnetic Your Tavern spells give an extra +1/+1.
+BG37_863,Greymist Infiltrator,4,5,6,1.22,MURLOC,BACON_MISSION,mission,13731,3.244,0.152,-0.161,0.163,0.165,0.193,late_scaler,"Mission: Once this deals 15 damage, get a Big Brann Play. (15 left!)"
+BG37_054,Vindictive Preacher,4,2,7,1.0,ABERRATION,AVENGE,combat_scaler,9427,3.4,0.144,0.121,0.197,0.041,0.202,filler,Avenge (3): Give your Deity +7/+7.
+BG29_503,Clunker Junker,4,3,4,0.78,MECHANICAL,BATTLECRY,economy/battlecry_value,17204,3.165,0.139,0.004,0.262,0.032,0.109,filler,Battlecry: Choose a friendly Mech. Discover a Mech to Magnetize to it.
+BG37_051,Underrot Infestor,4,6,4,1.11,ABERRATION,DEATHRATTLE,deathrattle_value,18373,3.275,0.135,0.13,0.166,0.092,0.121,all_game,Deathrattle: Summon two 1/1 Tentacles. Give them this minion's Attack.
+BG26_137,Bream Counter,4,6,6,1.33,MURLOC,,vanilla_body,5920,3.087,0.122,-0.13,0.134,0.117,0.141,late_scaler,"While this is in your hand, after you play a Murloc, gain +6/+6."
+BG33_809,Divine Sparkbot,4,4,1,0.56,MECHANICAL,DEATHRATTLE/DIVINE_SHIELD/TAUNT,deathrattle_value/defensive,11325,3.384,0.114,0.097,0.204,-0.028,-0.007,filler,"Taunt, Divine Shield Deathrattle: Get a Sanctify."
+BG37_018,Prototype Builder,4,2,6,0.89,MECHANICAL,,vanilla_body,8167,3.405,0.109,0.113,0.18,-0.02,0.112,filler,"Once you have space each combat, summon an Ancestral Automaton. Give it this minion's Bonus Keywords."
+BG35_433,Redtusk Thornraiser,4,3,7,1.11,QUILBOAR,END_OF_TURN_TRIGGER,permanent_scaler/end_of_turn_scaler/defensive,10978,3.479,0.099,0.099,0.107,0.084,0.139,all_game,"At the end of your turn, get a Blood Gem that also gives a Quilboar Reborn."
+BG37_886,Crafty Cookfire,4,7,7,1.56,ELEMENTAL,BACON_MISSION,mission,14461,3.229,0.095,-0.202,0.135,0.069,0.082,filler,"Mission: Once friendly minions gain Bonus Keywords 8 times, get an Elemental of Surprise. (8 left!)"
+BG26_810,Gunpowder Courier,4,2,5,0.78,PIRATE,,economy/combat_scaler,10781,3.154,0.092,0.088,0.055,0.125,0.092,all_game,"Whenever you spend 5 Gold, give your Pirates +3/+1. (5 Gold left!)"
+BG32_332,Apprentice of Sefin,4,4,4,0.89,MURLOC,END_OF_TURN_TRIGGER,end_of_turn_scaler,12310,3.33,0.092,0.104,0.095,0.085,0.107,all_game,"At the end of your turn, gain +2/+2 and a random Bonus Keyword."
+BG37_864,Ambitious Recruit,4,6,6,1.33,MURLOC,BATTLECRY,economy/battlecry_value,23101,3.195,0.089,-0.156,0.109,0.078,0.119,filler,Battlecry: Give a minion in your hand +6/+6. (Improved by Tavern spells you've cast this turn!)
+BG23_016,Reef Explorer,4,3,3,0.67,NEUTRAL,BATTLECRY,economy/battlecry_value,45855,3.158,0.086,-0.256,0.077,0.112,0.07,late_scaler,Battlecry: Discover a minion of a type you don't control.
+BG26_525,Imposing Percussionist,4,4,4,0.89,DEMON,BATTLECRY,economy/battlecry_value,32549,3.214,0.086,-0.129,0.076,0.096,0.121,filler,Battlecry: Discover a Demon. Deal damage to your hero equal to its Tier.
+BG37_231,Crooked Banker,4,5,6,1.22,PIRATE,,permanent_scaler,16977,3.215,0.083,-0.183,0.047,0.146,0.076,late_scaler,Activate (1): Reduce the cost of cards in the Tavern by (1).
+BG37_038,Brutal Bristlethorn,4,4,7,1.22,QUILBOAR,,economy,11145,3.481,0.078,-0.136,0.055,0.157,0.11,late_scaler,"After you spend 5 Gold, gain a random Bonus Keyword until next turn. (5 left!)"
+BGS_123,Tavern Tempest,4,2,2,0.44,ELEMENTAL,BATTLECRY,economy/battlecry_value,38469,3.107,0.074,0.021,0.135,0.036,0.046,filler,Battlecry: Get a random Elemental.
+BG37_016,Effusive Dancer,4,4,4,0.89,ELEMENTAL,BATTLECRY/DEATHRATTLE,economy/deathrattle_value/battlecry_value,26004,3.214,0.071,0.126,0.091,0.051,0.03,all_game,Battlecry and Deathrattle: Get a random Elemental Invocation.
+BG26_814,Lovesick Balladist,4,3,4,0.78,PIRATE,BATTLECRY,economy/battlecry_value,18277,3.097,0.063,0.115,0.03,0.083,0.081,filler,Battlecry: Give a Pirate +2 Health. (Improved by each Gold you spent this turn!)
+BG26_817,Blade Collector,4,3,2,0.56,PIRATE,,vanilla_body,15087,3.244,0.054,-0.434,0.02,0.118,0.103,late_scaler,Also damages the enemies next to whomever this attacks.
+BG36_854,Rescue Bot,4,4,1,0.56,MECHANICAL,BATTLECRY/DEATHRATTLE/TAUNT,deathrattle_value/battlecry_value/defensive,11984,3.408,0.044,0.099,0.04,0.041,0.048,filler,Taunt Battlecry and Deathrattle: Get a Repair Job.
+BG37_035,Dauntless Adventurer,4,5,5,1.11,QUILBOAR,,permanent_scaler,14107,3.431,0.03,-0.137,0.032,0.042,0.031,filler,Activate (1): This plays 2 Blood Gems on another minion. (Improved by each different Bonus Keyword in your warband!)
+BG33_822,Bigwig Bandit,4,4,6,1.11,PIRATE,BACON_RALLY,economy/combat_scaler,14884,3.356,0.024,0.27,-0.08,0.112,0.044,early_tempo,Rally: Get a random Bounty.
+BG36_181,Air Baller,4,6,6,1.33,ELEMENTAL,,vanilla_body,17580,3.279,0.02,-0.045,0.079,-0.033,0.001,filler,"When you sell this, give your minions +2/+2. Improve your future Ballers."
+BGS_078,Monstrous Macaw,4,4,3,0.78,BEAST,BACON_RALLY,combat_scaler/deathrattle_value,23393,3.431,0.017,-0.382,-0.029,0.106,0.0,late_scaler,Rally: Trigger your left-most Deathrattle (except this minion's).
+BG35_881,Leyline Surfacer,4,4,6,1.11,ELEMENTAL,BATTLECRY/DEATHRATTLE,deathrattle_value/battlecry_value,20526,3.256,0.016,-0.283,0.006,0.04,-0.021,filler,Battlecry and Deathrattle: Get an Arcane Absorption.
+BG26_802,Banana Slamma,4,3,6,1.0,BEAST,,combat_scaler,7998,3.296,0.015,-0.945,0.007,0.056,0.047,filler,"After you summon a Beast in combat, double its Attack."
+BG37_327,Great Direwolf,4,6,6,1.33,BEAST,BACON_RALLY,economy/combat_scaler,11885,3.599,0.011,0.524,-0.024,-0.049,-0.021,early_tempo,Rally: Get a Goldrinn's Blessing.
+BG20_104,Bonker,4,2,7,1.0,QUILBOAR,BACON_RALLY/WINDFURY,permanent_scaler/combat_scaler/damage_burst,10022,3.597,0.009,-0.023,0.015,0.003,-0.018,filler,Windfury Rally: This plays a Blood Gem on all your other minions.
+BG28_583,Geomagus Roogug,4,4,6,1.11,QUILBOAR,DIVINE_SHIELD,permanent_scaler/combat_scaler/defensive,8633,3.559,0.007,-0.12,-0.009,0.056,-0.068,filler,"Divine Shield. Whenever a Blood Gem is played on this, this plays a Blood Gem on a different friendly minion."
+BG34_865,En-Djinn Blazer,4,5,5,1.11,ELEMENTAL,BATTLECRY,economy/permanent_scaler/battlecry_value,18668,3.344,0.005,-0.039,0.023,-0.011,-0.02,filler,"Battlecry: After the Tavern is Refreshed this game, give a random minion in it +10/+10."
+BG36_204,Headhunter Gryphon,4,3,5,0.89,BEAST,BACON_RALLY,economy/combat_scaler,9543,3.67,-0.008,0.051,-0.035,0.05,-0.046,filler,Rally: Get a random Beast.
+BG37_330,U'cha the Mighty,4,4,4,0.89,BEAST,DEATHRATTLE,economy/permanent_scaler/deathrattle_value,13090,3.507,-0.009,0.143,0.026,-0.09,-0.039,early_tempo,Deathrattle: Summon a 2/2 Monkey. (Improved by each Tavern spell you've cast this game!)
+BG34_500,Flaming Enforcer,4,4,5,1.0,ELEMENTAL/DEMON,END_OF_TURN_TRIGGER,permanent_scaler/end_of_turn_scaler,20740,3.438,-0.034,-0.112,-0.039,-0.021,-0.024,filler,"At the end of your turn, consume the highest-Health minion in the Tavern to gain its stats."
+BG36_731,Imp-lusionist,4,4,2,0.67,DEMON,DEATHRATTLE,deathrattle_value,19629,3.527,-0.042,-0.049,-0.073,0.007,0.013,filler,Deathrattle: Get a Methodical Madness.
+BG34_690,Plaguerunner,4,6,3,1.0,UNDEAD,DEATHRATTLE,permanent_scaler/deathrattle_value,12834,3.434,-0.062,0.128,-0.154,0.029,-0.129,filler,"Deathrattle: Your Undead have +3 Attack this game, wherever they are. (+6 if triggered outside combat!)"
+BG32_873,Ashen Corruptor,4,8,8,1.78,DEMON,,permanent_scaler,19315,3.65,-0.064,-0.16,-0.071,-0.038,-0.069,filler,"After your hero takes damage, rewind it and give minions in the Tavern +1/+1 this turn."
+BG36_620,Boom-in-a-Box,4,5,10,1.67,NEUTRAL,START_OF_COMBAT/TAUNT,combat_scaler/defensive/damage_burst,5182,3.162,-0.069,-0.329,-0.141,0.026,-0.055,filler,Taunt Start of Combat: Deal 3 damage to all other minions.
+BG37_012,Twilight Traverser,4,3,5,0.89,DRAGON,END_OF_TURN_TRIGGER,economy/end_of_turn_scaler,19324,3.69,-0.074,0.208,-0.103,-0.069,-0.148,early_tempo,"At the end of your turn, get a random Chromadrake."
+BG36_245,Runic Arcanist,4,2,4,0.67,DRAGON,START_OF_COMBAT,combat_scaler,14298,3.657,-0.075,0.092,-0.085,-0.08,-0.134,filler,Start of Combat: Cast Shiny Ring twice.
+BG25_016,Sin'dorei Straight Shot,4,3,4,0.78,NEUTRAL,BACON_RALLY/DIVINE_SHIELD/WINDFURY,combat_scaler/defensive/damage_burst,12688,3.031,-0.083,-0.386,-0.283,0.061,-0.044,filler,"Divine Shield, Windfury Rally: Remove Taunt, Reborn, and Resilient from the target."
+BG29_813,Persistent Poet,4,2,3,0.56,DRAGON,DIVINE_SHIELD,permanent_scaler/combat_scaler/defensive/aura,10625,3.592,-0.102,-0.433,-0.133,-0.027,-0.08,filler,Divine Shield. Adjacent Dragons permanently keep Bonus Keywords and stats gained in combat.
+BG32_891,Shadowdancer,4,4,3,0.78,DEMON,DEATHRATTLE/TAUNT,deathrattle_value/defensive,15573,3.64,-0.103,-0.118,-0.156,-0.002,-0.065,filler,Taunt Deathrattle: Get a Staff of Enrichment.
+BG37_321,Cunning Chameleon,4,9,3,1.33,BEAST,,economy/deathrattle_value,5318,3.693,-0.128,-0.2,-0.161,-0.04,-0.086,filler,Activate (2): Discover a Deathrattle minion. Copy its Deathrattle until next turn.
+BG37_871,Scaretaker,4,5,4,1.0,UNDEAD,,vanilla_body,20547,3.43,-0.137,-0.716,-0.26,-0.0,-0.134,filler,Activate (1): Cast Unholy Ritual on another Undead.
+BG37_304,Timeless Mount,4,4,6,1.11,DRAGON,BACON_RALLY/DEATHRATTLE,combat_scaler/deathrattle_value,17681,3.746,-0.139,0.422,-0.214,-0.092,-0.174,early_tempo,Deathrattle and Rally: Get an Echoing Roar.
+BG34_604,Heroic Underdog,4,1,10,1.22,NEUTRAL,BACON_RALLY/STEALTH,combat_scaler,9139,3.059,-0.144,-0.218,-0.255,-0.073,-0.154,filler,Stealth Rally: Gain the target's Attack.
+BG32_340,Maw Caster,4,4,5,1.0,UNDEAD,BATTLECRY,economy/battlecry_value/damage_burst,15106,3.557,-0.163,-0.238,-0.186,-0.138,-0.205,trap,Battlecry: Destroy a friendly Undead to Discover an Undead.
+BG37_007,Pain Promoter,4,6,3,1.0,DEMON,AURA,permanent_scaler/aura,20032,3.757,-0.173,0.064,-0.209,-0.121,-0.198,filler,Has +1/+2 for each damage your hero has taken this game (wherever this is).
+BG37_110,Ossifier,4,4,4,0.89,UNDEAD,,combat_scaler,6842,3.573,-0.201,-0.252,-0.28,-0.096,-0.159,filler,"Whenever you cast a spell on this, summon a 1/1 Skeleton. (3 times per turn.)"
+BG37_039,Saronite Colossus,4,4,6,1.11,UNDEAD,,combat_scaler,9816,3.723,-0.266,-0.673,-0.322,-0.151,-0.276,trap,"Whenever you would summon an excess minion, give your highest-Health minion +12/+12."
+BG24_018,Tortollan Blue Shell,4,3,6,1.0,NEUTRAL,,economy,78856,3.893,-0.455,-0.192,-0.397,-0.534,-0.414,trap,"If you lost your last combat, this minion sells for 5 Gold."
+BG37_034,Voidtouched Geopriestess,5,6,7,1.18,QUILBOAR,,permanent_scaler/combat_scaler,9892,2.96,0.314,,0.451,0.18,0.32,late_scaler,"Whenever a friendly minion gains a Bonus Keyword, this plays 2 Blood Gems on your other minions."
+BG37_514,Ominous Ooze,5,5,3,0.73,ABERRATION,BATTLECRY/DEATHRATTLE,deathrattle_value/battlecry_value,23494,2.94,0.204,0.876,0.384,0.068,0.203,early_tempo,Battlecry and Deathrattle: Get a Growing Ooze.
+BG35_604,Sewer Lord,5,4,6,0.91,BEAST,DEATHRATTLE,deathrattle_value/defensive,10900,2.895,0.184,,0.238,0.15,0.153,late_scaler,Deathrattle: Summon two Sewer Rats that summon 2/3 Turtles with Taunt.
+BG37_052,Shambling Shadowfiend,5,4,8,1.09,ABERRATION,,economy,16797,2.858,0.182,,0.26,0.14,0.159,late_scaler,Activate (0): Discard a card and its neighbors. Gain 1 Gold for each discarded.
+BG37_013,Thunder Knight,5,5,5,0.91,ELEMENTAL,,vanilla_body,22381,2.827,0.145,,0.223,0.111,0.153,late_scaler,"When you sell this, get a Command the Elements."
+BGS_020,Primalfin Lookout,5,3,2,0.45,MURLOC,BATTLECRY/DISCOVER,economy/battlecry_value,24097,2.861,0.123,,0.227,0.076,0.124,all_game,"Battlecry: If you control another Murloc, Discover a Murloc."
+BG36_704,Shamanic Tidecaller,5,6,9,1.36,MURLOC,,combat_scaler,8902,3.049,0.121,,0.254,0.019,0.106,filler,"Whenever you cast a spell on a Murloc, give Murlocs in your hand and board +3/+4."
+BG37_033,Freedom Fighter,5,6,6,1.09,PIRATE,,combat_scaler,10478,3.029,0.106,,0.205,0.029,0.11,filler,"Whenever you buy a card that costs (2) or less, give your Pirates +5/+5."
+BG37_883,Wave Watcher,5,4,9,1.18,ELEMENTAL,END_OF_TURN_TRIGGER,end_of_turn_scaler,9265,3.031,0.096,,0.27,-0.027,0.067,filler,"At the end of your turn, give your Elementals +4/+3. Repeat for each different Bonus Keyword in your warband."
+BG26_ICC_901,Drakkari Enchanter,5,1,5,0.55,NEUTRAL,AURA,end_of_turn_scaler/aura,28653,3.101,0.093,-0.169,0.161,0.043,0.079,filler,Your end of turn effects trigger twice.
+BG36_097,Mindbender Ghur'sha,5,3,9,1.09,ABERRATION,,combat_scaler,8233,3.152,0.09,,0.203,-0.018,0.1,filler,"Whenever you discard a card, give your other minions +4/+4."
+BG31_148,Hackerfin,5,5,3,0.73,MURLOC,BATTLECRY,battlecry_value,17639,2.961,0.084,,0.183,0.03,0.115,filler,Battlecry: Give your other minions +3/+2. Repeat for each different Bonus Keyword in your warband.
+BG34_175,Junk Jouster,5,5,5,0.91,MECHANICAL,,vanilla_body,5822,3.14,0.083,,0.259,-0.073,0.043,filler,"After you Magnetize a minion, give your minions +5/+5."
+BG33_888,Hog Watcher,5,5,5,0.91,NEUTRAL,BATTLECRY,permanent_scaler/battlecry_value/defensive,10580,2.909,0.081,,-0.014,0.123,0.127,late_scaler,Battlecry: Get a Blood Gem that also gives a Quilboar Divine Shield.
+BG37_022,Gorloc Gardener,5,4,6,0.91,MURLOC,,economy,12488,3.215,0.062,-0.065,0.114,0.009,0.043,filler,"After you play 3 minions, get a random Tier 3 Tavern spell. (3 left!)"
+BG33_821,Shipwrecked Rascal,5,5,4,0.82,PIRATE,BATTLECRY/DEATHRATTLE,economy/deathrattle_value/battlecry_value,32042,2.94,0.061,-0.133,0.025,0.079,0.054,filler,Battlecry and Deathrattle: Get a random Bounty.
+BG37_049,Tainted Tormentor,5,4,9,1.18,ABERRATION,,permanent_scaler/combat_scaler,7278,3.083,0.06,,0.204,-0.043,0.125,filler,"Whenever you summon an Aberration, give it +3 Attack. (Improved by each card you've discarded this game!)"
+BG37_323,Ribbiting Magician,5,3,9,1.09,BEAST,AVENGE,economy/permanent_scaler/combat_scaler,7428,3.284,0.054,,0.1,-0.003,0.103,filler,Avenge (3): Your Tavern spells give an extra +2/+1 this game.
+BG33_885,Sanguine Refiner,5,4,9,1.18,QUILBOAR,BACON_RALLY,permanent_scaler/combat_scaler,10133,3.273,0.052,0.516,0.118,-0.029,0.047,early_tempo,Rally: Your Blood Gems give an extra +1/+1 this game.
+BG28_550,Rodeo Performer,5,3,4,0.64,NEUTRAL,BATTLECRY,economy/battlecry_value,59131,2.936,0.048,-0.234,0.036,0.053,0.049,filler,Battlecry: Discover a Tavern spell.
+BGFYM_005,Harbinger Aph'lass,5,3,6,0.82,ABERRATION,,combat_scaler,8581,3.197,0.044,,0.09,0.001,0.044,filler,"Whenever you discard a card, give your Deity +1/+1 and improve this."
+BG37_023,Bloodfin Scholar,5,6,8,1.27,MURLOC,END_OF_TURN_TRIGGER,economy/end_of_turn_scaler,11476,3.178,0.031,,0.085,-0.016,0.013,filler,"At the end of your turn, cast a copy of the left-most Tavern spell in your hand (targets this if possible)."
+BG34_142,Costume Enthusiast,5,4,5,0.82,MURLOC,DIVINE_SHIELD/START_OF_COMBAT,combat_scaler/defensive,7075,2.958,0.024,,0.02,0.027,0.084,filler,Divine Shield Start of Combat: Gain the Attack of the highest-Attack minion in your hand.
+BG32_892,Dream Inquisitor,5,5,5,0.91,DEMON,,economy/combat_scaler/damage_burst,14876,3.244,0.022,,0.067,-0.018,0.036,filler,"Whenever you cast a Tavern spell, deal 1 damage to your hero and give your Demons +1/+1."
+BG31_301,Efficient Engineer,5,5,6,1.0,DRAGON,,end_of_turn_scaler,21493,3.113,0.016,,-0.015,0.037,-0.021,filler,Activate (1): Trigger another friendly minion's end of turn effects.
+BG35_152,Void Pup Trainer,5,5,5,0.91,DEMON,BATTLECRY,permanent_scaler/battlecry_value,14634,3.153,0.014,,0.014,0.015,0.056,filler,Battlecry: Give minions in the Tavern from Tier 3 and below +5/+5 this game.
+BG34_633,Draconic Warden,5,7,4,1.0,DRAGON,BATTLECRY/DEATHRATTLE,economy/deathrattle_value/battlecry_value,28988,3.1,0.008,0.241,-0.01,0.018,-0.017,early_tempo,Battlecry and Deathrattle: Get a random Chromadrake.
+BG25_354,Titus Rivendare,5,1,7,0.73,NEUTRAL,AURA,deathrattle_value/aura,35710,3.168,0.005,0.081,0.012,0.0,0.006,filler,Your Deathrattles trigger an extra time.
+BG35_602,Lurking Leviathan,5,3,9,1.09,BEAST,,permanent_scaler/combat_scaler,3379,3.302,-0.019,,-0.017,-0.021,-0.142,filler,"Whenever you summon a Beast, give it +3 Attack and improve this permanently."
+BG28_707,Living Azerite,5,6,6,1.09,ELEMENTAL,,economy/permanent_scaler/combat_scaler,10841,3.214,-0.022,,0.091,-0.115,-0.083,filler,"Whenever you cast a Tavern spell, give Elementals in the Tavern +3/+3 this game."
+BG37_312,Temple Keeper,5,6,8,1.27,NEUTRAL,,vanilla_body,24411,2.916,-0.026,-0.166,-0.165,0.043,0.038,filler,Activate (0): Give another minion 2 random Bonus Keywords until next turn.
+BG37_324,"Loti, Devilsaur Form",5,10,10,1.82,BEAST,BACON_MISSION,economy/mission,8543,3.4,-0.036,-0.093,-0.123,0.089,-0.044,filler,"Mission: Once this deals 40 damage, get a random Tier 7 minion. (40 left!)"
+BG33_825,Proud Privateer,5,8,8,1.45,PIRATE,AURA,aura,14732,3.264,-0.048,-0.317,-0.008,-0.081,-0.036,filler,Your Bounties cast twice.
+BG28_595,Ignition Specialist,5,8,8,1.45,DRAGON,END_OF_TURN_TRIGGER,economy/end_of_turn_scaler,11422,3.437,-0.072,-0.185,-0.083,-0.054,-0.129,filler,"At the end of your turn, get 2 random Tavern spells."
+BGS_121,Gentle Djinni,5,5,6,1.0,ELEMENTAL,DEATHRATTLE/TAUNT,economy/deathrattle_value/defensive,12742,3.279,-0.075,0.289,-0.086,-0.066,-0.082,early_tempo,Taunt Deathrattle: Get a random Elemental.
+BGS_008,Ghastcoiler,5,7,7,1.27,BEAST,DEATHRATTLE,deathrattle_value,7866,3.297,-0.08,-0.291,-0.097,-0.06,-0.12,filler,Deathrattle: Summon 2 random Deathrattle minions.
+BG_LOE_077,Brann Bronzebeard,5,2,4,0.55,NEUTRAL,AURA,aura,30321,3.483,-0.083,-0.254,-0.047,-0.116,-0.102,filler,Your Battlecries trigger twice.
+BG34_858,Air Revenant,5,3,6,0.82,ELEMENTAL,,economy,8131,3.214,-0.086,,-0.054,-0.108,-0.135,filler,"After you spend 7 Gold, cast Easterly Winds. (7 left!)"
+BG26_148,Scrap Scraper,5,6,5,1.0,MECHANICAL,DEATHRATTLE,economy/deathrattle_value/magnetic,7724,3.378,-0.088,,-0.066,-0.112,-0.095,filler,Deathrattle: Get a random Magnetic Mech.
+BG33_883,Razorfen Vineweaver,5,4,4,0.73,QUILBOAR,BACON_RALLY,permanent_scaler/combat_scaler,5516,3.385,-0.093,,-0.094,-0.092,-0.126,filler,Rally: This plays 4 permanent Blood Gems on itself.
+BG37_182,Defense Mechanism,5,3,10,1.18,MECHANICAL,TAUNT,combat_scaler/defensive,8238,3.188,-0.096,,-0.098,-0.094,-0.114,filler,"Taunt Whenever this is attacked, give a different friendly minion Divine Shield."
+BG32_820,Firescale Hoarder,5,5,5,0.91,NAGA/DRAGON,BATTLECRY/DEATHRATTLE,deathrattle_value/battlecry_value,15230,3.249,-0.097,,-0.149,-0.058,-0.14,filler,Battlecry and Deathrattle: Get a Shiny Ring.
+BGS_012,Kangor's Apprentice,5,3,6,0.82,NEUTRAL,DEATHRATTLE,combat_scaler/deathrattle_value,3802,3.217,-0.101,,-0.061,-0.131,-0.1,filler,Deathrattle: Summon plain copies of your first 2 Mechs that died this combat.
+BGS_041,"Kalecgos, Arcane Aspect",5,4,12,1.45,DRAGON,,battlecry_value,7362,3.478,-0.107,,-0.023,-0.23,-0.159,filler,"After you trigger a Battlecry, give your Dragons +3/+3."
+BG37_006,Nonchalant Napper,5,6,5,1.0,DEMON,KEYWORD_RESILIENT,economy/combat_scaler/defensive,14619,3.418,-0.108,0.209,-0.148,-0.065,-0.129,early_tempo,"Resilient Whenever this is attacked, get a random Tavern spell."
+BG26_867,Three Lil' Quilboar,5,3,3,0.55,QUILBOAR,DEATHRATTLE,permanent_scaler/deathrattle_value,6954,3.33,-0.116,,-0.118,-0.115,-0.161,trap,Deathrattle: This plays 3 Blood Gems on all your Quilboar.
+BG37_876,Shackled Shade,5,4,8,1.09,UNDEAD,,permanent_scaler/combat_scaler/deathrattle_value,5949,3.341,-0.124,,-0.054,-0.193,-0.142,filler,"Whenever a friendly Deathrattle minion dies, your Undead have +3 Attack this game (wherever they are)."
+BG36_762,Devilish Distractor,5,4,8,1.09,DEMON,,permanent_scaler/combat_scaler,10502,3.427,-0.135,,-0.142,-0.128,-0.075,trap,"Whenever you cast a spell on this, give minions in the Tavern +1/+2 this game."
+BG37_318,Eclectic Musician,5,8,6,1.27,NEUTRAL,END_OF_TURN_TRIGGER,end_of_turn_scaler,6899,3.676,-0.152,0.996,-0.199,-0.123,-0.137,early_tempo,"At the end of your turn, give a friendly minion of each type +4/+3 and improve this."
+BG23_318,Leeroy the Reckless,5,6,2,0.73,NEUTRAL,DEATHRATTLE,deathrattle_value/damage_burst,20425,2.755,-0.168,,-0.445,-0.094,-0.146,filler,Deathrattle: Destroy the minion that killed this.
+BG30_124,Thundering Abomination,5,2,6,0.73,UNDEAD,,permanent_scaler/combat_scaler,11357,3.438,-0.197,,-0.191,-0.202,-0.235,trap,"Whenever you summon an Undead, gain +3/+3 permanently. (+9/+9 if it doesn't fit!)"
+BG24_003,Nether Drake,5,4,12,1.45,DRAGON,END_OF_TURN_TRIGGER,end_of_turn_scaler,11799,3.585,-0.21,0.518,-0.165,-0.276,-0.241,early_tempo,"At the end of your turn, give your Dragons +2/+1 and improve this."
+BG34_694,Wintergrasp Ghoul,5,5,3,0.73,UNDEAD,DEATHRATTLE,deathrattle_value,12325,3.534,-0.245,-0.502,-0.328,-0.153,-0.27,trap,Deathrattle: Get a Tomb Turning.
+BG26_523,Tichondrius,6,4,8,1.0,DEMON,END_OF_TURN_TRIGGER,end_of_turn_scaler,15534,2.991,0.146,1.414,0.307,-0.001,0.168,early_tempo,"After your hero takes damage, give your Demons +2/+2. At the end of your turn, improve this."
+BG33_893,Primitive Painter,6,3,7,0.83,MURLOC,,vanilla_body,11490,2.886,0.146,,0.319,0.031,0.152,filler,"After you play a card from Tier 3 or below, give your Murlocs +4/+4."
+BG37_888,Desert Duelist,6,6,6,1.0,ELEMENTAL,,combat_scaler,16246,2.886,0.129,0.478,0.292,0.026,0.116,early_tempo,"Whenever a friendly minion gains a Bonus Keyword, give your minions +6/+6."
+BG37_014,Land Upheaver,6,9,3,1.0,ELEMENTAL,DEATHRATTLE,permanent_scaler/deathrattle_value,13436,2.873,0.098,0.364,0.247,0.011,-0.002,early_tempo,Deathrattle: Give your Elementals +3/+2. (Improved by each Elemental you played this game!)
+BG33_826,Wizened Captain,6,6,6,1.0,PIRATE,,economy/combat_scaler,17862,2.941,0.092,,0.222,0.008,0.123,filler,"Whenever you cast a Tavern spell, give your Pirates +3/+2."
+BG35_431,Earthsong Shaman,6,4,8,1.0,QUILBOAR,END_OF_TURN_TRIGGER/WINDFURY,permanent_scaler/end_of_turn_scaler/damage_burst,16067,2.971,0.092,0.351,0.092,0.091,0.096,early_tempo,"Windfury. At the end of your turn, this plays a Blood Gem on your other minions. Repeat for each Bonus Keyword this has."
+BG23_017,Sanguine Champion,6,9,4,1.08,QUILBOAR,BATTLECRY/DEATHRATTLE,permanent_scaler/deathrattle_value/battlecry_value,21043,2.952,0.082,-0.169,0.116,0.059,0.08,filler,Battlecry and Deathrattle: Your Blood Gems give an extra +1/+1 this game.
+BGS_018,"Goldrinn, the Great Wolf",6,6,6,1.0,BEAST,DEATHRATTLE,permanent_scaler/deathrattle_value,11968,3.035,0.066,1.424,0.133,-0.006,0.011,early_tempo,Deathrattle: Your Beasts have +6/+6 this game (wherever they are).
+BG36_344,"Hooktusk, Master Marauder",6,8,8,1.33,PIRATE,,economy/permanent_scaler,15712,2.945,0.061,,0.154,0.006,0.086,filler,"After you Discover a card, give your other Pirates +2/+2. (Improved by Golden minions you played this game!)"
+BG26_354,Choral Mrrrglr,6,6,6,1.0,MURLOC,START_OF_COMBAT,combat_scaler,10518,2.802,0.059,,0.075,0.053,0.066,all_game,Start of Combat: Gain the stats of all the minions in your hand.
+BG36_109,The Shadow of Doubt,6,10,10,1.67,ABERRATION,,combat_scaler,12647,2.965,0.056,0.531,0.096,0.026,0.062,early_tempo,"Whenever a card is added to your hand, give your Deity +5/+5."
+BG33_884,Bloodsnout Warlord,6,5,5,0.83,QUILBOAR,,permanent_scaler/combat_scaler,10888,2.962,0.047,,0.067,0.033,0.062,filler,"Whenever a friendly Rally minion attacks, this plays 3 Blood Gems on all your minions."
+BG32_822,Fire-forged Evoker,6,8,6,1.17,DRAGON,START_OF_COMBAT,economy/permanent_scaler/combat_scaler,14690,3.041,0.027,0.45,0.099,-0.028,0.016,early_tempo,Start of Combat: Give your Dragons +2/+2. Improves permanently after you cast a Tavern spell.
+BG37_510,Merciless Warden,6,5,11,1.33,ABERRATION,AVENGE,combat_scaler,12681,2.952,0.003,,-0.044,0.029,-0.003,filler,Avenge (4): Deal damage equal to this minion's Attack to the highest-Health enemy minion.
+BG35_883,Balinda Stonehearth,6,6,6,1.0,NEUTRAL,AURA,aura,48866,2.97,0.002,,-0.001,0.005,0.003,filler,Your spells that target friendly minions cast twice.
+BG36_640,Gatekeeper Amalgam,6,6,6,1.0,ALL,,combat_scaler,47182,2.979,-0.019,0.399,-0.094,0.024,-0.015,early_tempo,"Whenever you cast a spell on this, it casts Misplaced Tea Set."
+BG33_823,Sky Admiral Rogers,6,6,10,1.33,PIRATE,,economy,27424,3.111,-0.02,-0.925,0.002,-0.032,-0.003,filler,"After you spend 10 Gold, get a random Bounty. (10 Gold left!)"
+BG22_403,Young Murk-Eye,6,8,5,1.08,MURLOC,END_OF_TURN_TRIGGER,end_of_turn_scaler/aura,17729,3.007,-0.021,-1.602,-0.063,0.006,-0.014,filler,"At the end of your turn, trigger the Battlecries of adjacent minions."
+BG37_328,Elder Moonbeast,6,12,8,1.67,BEAST,,permanent_scaler/combat_scaler,10593,3.068,-0.022,0.185,0.004,-0.043,-0.064,early_tempo,"Whenever you cast a spell on this, give your Beasts +3/+3 this game (wherever they are)."
+BG36_352,Unbound Tempest,6,3,9,1.0,ELEMENTAL,,permanent_scaler,10727,2.971,-0.023,,-0.085,0.008,-0.099,filler,"After you play 3 Elementals, gain the stats of the highest- Health minion in the Tavern. (3 left!)"
+BG31_871,Batty Terrorguard,6,6,2,0.67,DEMON,,economy/permanent_scaler,16603,3.078,-0.032,,-0.079,-0.001,0.001,filler,"After you cast a Tavern spell, another friendly Demon consumes a minion in the Tavern to gain its stats."
+BG37_178,Light Generator,6,6,6,1.0,MECHANICAL,,economy/permanent_scaler/combat_scaler/defensive,10463,3.075,-0.038,,-0.033,-0.041,-0.042,filler,"After a friendly minion loses Divine Shield, your Tavern spells give an extra +2 Attack this game."
+BG22_402,Mantid Queen,6,5,5,0.83,NEUTRAL,START_OF_COMBAT/VENOMOUS,combat_scaler/damage_burst,35088,2.831,-0.063,,-0.168,-0.025,-0.042,filler,"Venomous. Start of Combat: For each of your minion types, gain +5/+5 and a random Bonus Keyword."
+BG32_821,Felfire Conjurer,6,8,7,1.25,DEMON/DRAGON,END_OF_TURN_TRIGGER,economy/permanent_scaler/end_of_turn_scaler,36557,3.124,-0.064,-0.64,-0.157,0.004,-0.079,filler,"At the end of your turn, your Tavern spells give an extra +1/+1 this game."
+BG30_129,Catacomb Crasher,6,4,10,1.17,UNDEAD,,permanent_scaler/combat_scaler,17715,3.096,-0.065,-0.373,-0.116,-0.032,-0.096,filler,"Whenever you would summon an excess minion, give your minions +3/+2 permanently."
+BG37_173,Surging Sanctifier,6,4,8,1.0,MECHANICAL,DIVINE_SHIELD,defensive,10547,3.069,-0.069,,-0.044,-0.084,-0.114,filler,"Divine Shield After you cast a spell on this, cast Sanctify."
+BG37_011,Scaled Sovereign,6,5,7,1.0,DRAGON,,economy,19847,3.134,-0.088,-0.179,-0.188,-0.023,-0.139,filler,"Activate (2): Cast Dragonstorm. After you play a Dragon, refresh this."
+BG34_692,Forsaken Weaver,6,3,8,0.92,UNDEAD,,economy/permanent_scaler,12982,3.132,-0.091,0.612,-0.121,-0.074,-0.048,early_tempo,"After you cast a Tavern spell, your Undead have +3 Attack this game (wherever they are)."
+BG35_155,Twisted Wrathguard,6,8,8,1.33,DEMON,,economy,12835,3.151,-0.096,,-0.22,-0.009,-0.083,filler,"After you sell a minion, add a Fodder to your next Refresh."
+BG31_835,Deathly Striker,6,8,8,1.33,UNDEAD,AVENGE/DEATHRATTLE,economy/combat_scaler/deathrattle_value,11842,3.192,-0.178,-0.03,-0.334,-0.073,-0.156,filler,Avenge (4): Get a random Undead. Deathrattle: Summon it from your hand for this combat only.
+BG34_320,The Last One Standing,7,8,8,0.76,ALL,BACON_RALLY,permanent_scaler/combat_scaler,4224,3.22,0.196,,0.287,0.011,0.182,filler,Rally: Give a friendly minion of each type +8/+8 permanently and improve this.
+BG27_016,Champion of Sargeras,7,12,12,1.14,DEMON,BATTLECRY/DEATHRATTLE,permanent_scaler/deathrattle_value/battlecry_value,2008,3.227,0.193,,0.253,0.078,0.249,all_game,Battlecry and Deathrattle: Give minions in the Tavern +12/+12 this game.
+BG25_034,Captain Sanders,7,9,9,0.86,PIRATE,BATTLECRY,economy/battlecry_value,3257,3.164,0.179,,0.255,0.09,0.19,all_game,Battlecry: Make a friendly minion from Tier 6 or below Golden.
+BG34_322,Stalwart Kodo,7,15,30,2.14,BEAST,,combat_scaler,1541,3.063,0.152,,0.234,0.089,0.152,all_game,"After you summon a different minion in combat, give it double this minion's maximum stats. (3 times per combat.)"
+BG36_111,Sha of Fear,7,10,13,1.1,ABERRATION,,economy/combat_scaler,1490,3.411,-0.002,,0.028,-0.049,0.052,filler,"Whenever you cast a Tavern spell, give your minions and Deity +3/+3."
+BG34_145,Futurefin,7,17,23,1.9,MURLOC,END_OF_TURN_TRIGGER,end_of_turn_scaler,1462,3.377,-0.03,,-0.036,-0.021,-0.029,filler,"At the end of your turn, give this minion's stats to the left-most minion in your hand."
+BG36_333,Jailbird Juggernaut,7,13,17,1.43,QUILBOAR,BACON_RALLY,combat_scaler,1610,3.418,-0.06,,-0.17,0.096,0.012,filler,Rally: Summon a Golem with this minion's stats to attack the target first.
+BG26_149,Polarizing Beatboxer,7,5,10,0.71,MECHANICAL,,combat_scaler,1683,3.481,-0.065,,-0.049,-0.09,-0.323,filler,"Whenever you Magnetize to a different minion, it also Magnetizes to this."
+BG34_950,Stone Age Slab,7,10,10,0.95,ELEMENTAL,,vanilla_body,1381,3.459,-0.117,,-0.226,0.025,-0.169,filler,Activate (0): Give the next minion you buy this turn +30/+30 and double its stats.
+BG31_999,Stitched Salvager,7,16,4,0.95,UNDEAD,DEATHRATTLE/START_OF_COMBAT,combat_scaler/deathrattle_value/damage_burst,1692,3.463,-0.144,,-0.199,-0.073,-0.164,filler,Start of Combat: Destroy the minion to the left. Deathrattle: Summon an exact copy of it. (Except Stitched Salvager.)
+BG27_017,Obsidian Ravager,7,11,11,1.05,DRAGON,BACON_RALLY,combat_scaler/aura,1916,3.578,-0.178,,-0.237,-0.079,-0.052,filler,Rally: Deal damage equal to this minion's Attack to the target and an adjacent minion.
+BG34_319,Highkeeper Ra,7,6,6,0.57,NEUTRAL,BATTLECRY/BACON_RALLY/DEATHRATTLE,economy/combat_scaler/deathrattle_value/battlecry_value,4760,3.625,-0.199,,-0.259,-0.081,-0.226,filler,"Battlecry, Deathrattle, and Rally: Get a random Tier 6 minion."

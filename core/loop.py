@@ -70,7 +70,8 @@ def call_role(skill, role, meter, cfg, ws, tuner=None, model=None, **ctx):
                      max_usd=spec.get("max_usd") if cfg["budget"]["unit"] == "usd" else None)
     before = meter.spent()
     tokens = meter.observe(res)
-    return res, meter.spent() - before, tokens
+    meter.refresh()          # real reading right after the call, so its cost is measured, not guessed
+    return res, max(0.0, meter.spent() - before), tokens
 
 
 def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
@@ -97,7 +98,8 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
     (ws / "PROGRESS.md").write_text("# Progress\n\n")
     log = RunLog(root / a["runs_dir"] / run_id / "log.jsonl")
 
-    meter = Meter(cfg, unit, share, tuner.window_tokens())
+    meter = Meter(cfg, unit, share, tuner.window_tokens(),
+                  ledger=root / a["state_dir"] / "windows.json")
     meter.refresh()                                 # baseline reading before any spend
     log.write(kind="start", run_id=run_id, skill=skill.name, task=task, unit=unit, share=share,
               reserve=reserve, pass_cost_est=pass_cost, window_at_start=meter.window_now(),
@@ -114,6 +116,15 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
             stop = "deadline"; break
         upcoming = pass_cost + (comp_cost if n % compress_every == 0 else 0)
         if meter.remaining() - reserve < upcoming:
+            reset = meter.resets_at()
+            if meter.per_window and b.get("wait_for_reset") and reset and reset < deadline - 1800:
+                # This window's share is used up; the next window brings a fresh share.
+                log.write(kind="wait", reason="window_share_used",
+                          spent_this_window=round(meter.spent_this_window(), 2),
+                          until=datetime.fromtimestamp(reset).isoformat(timespec="minutes"))
+                time.sleep(max(0, reset - time.time()) + 120)
+                meter.refresh()
+                continue
             stop = "budget"; break
         if unit == "window_pct" and meter.window_full():
             reset = meter.resets_at()
@@ -161,7 +172,8 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
                   work_cost=round(c_build + c_check, 3), compress_cost=round(c_comp, 3) or None,
                   real_delta=(round(real_after - real_before, 3)
                               if real_before is not None and real_after is not None
-                              and meter.source == "stream" and real_after >= real_before else None),
+                              and meter.source in ("stream", "oauth", "statusline_cache")
+                              and real_after >= real_before else None),
                   notes_chars=notes_chars, notes_limit=notes_limit, probe=meter.source,
                   build_ok=build.ok, error=build.error or chk.error or None, issues=review["issues"])
         work = c_build + c_check            # smoothed estimate of the next pass (compress apart)

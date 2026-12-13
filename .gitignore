@@ -4,3 +4,4 @@ state/
 queue.json
 __pycache__/
 *.pyc
+data/hsbg/recordings/frames/

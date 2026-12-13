@@ -6,7 +6,7 @@ import json
 import os
 import sys
 import tempfile
-import tomllib
+from core import tomlcompat as tomllib
 import unittest
 from pathlib import Path
 
@@ -24,6 +24,7 @@ def make_env(tmp: Path, probes=("stream", "tokens"), **fake):
     cfg = tomllib.loads((ROOT / "config.toml").read_text())
     cfg["agent"]["claude_bin"] = str(FAKE)
     cfg["budget"]["probes"] = list(probes)      # no oauth/statusline: offline + deterministic
+    cfg["budget"]["per_window"] = False         # tests opt in to per-window budgets explicitly
     (tmp / "skills").symlink_to(ROOT / "skills")
     os.environ["FAKE_STATE"] = str(tmp / "window.json")
     for k in ("FAKE_STEP", "FAKE_WORDS", "FAKE_STREAM"):
@@ -36,6 +37,26 @@ def make_env(tmp: Path, probes=("stream", "tokens"), **fake):
 class LoopTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
+
+    def test_per_window_share_waits_for_reset_then_continues(self):
+        cfg = make_env(self.tmp, FAKE_STEP=3, FAKE_WORDS=40)
+        cfg["budget"]["per_window"] = True
+        state = self.tmp / "window.json"
+        state.write_text(json.dumps({"pct": 10.0, "resets_at": __import__("time").time() + 3600}))
+        waits = []
+
+        def fake_sleep(sec):            # simulate the window resetting while we "sleep"
+            waits.append(sec)
+            state.write_text(json.dumps({"pct": 0.0, "resets_at": __import__("time").time() + 5 * 3600}))
+
+        orig = loop.time.sleep
+        loop.time.sleep = fake_sleep
+        try:
+            s = loop.run("T", "research", cfg, share=12, max_hours=8, root=self.tmp)
+        finally:
+            loop.time.sleep = orig
+        self.assertGreaterEqual(len(waits), 1)          # it waited instead of stopping
+        self.assertGreaterEqual(s["windows_seen"], 2)   # and kept working in the next window
 
     def test_finishes_when_reviewer_says_done(self):
         cfg = make_env(self.tmp, FAKE_STEP=1, FAKE_WORDS=400)

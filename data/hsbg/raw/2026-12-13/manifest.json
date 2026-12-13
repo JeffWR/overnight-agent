@@ -1,0 +1,39 @@
+{
+  "fetched_at": "2026-12-13T00:29:29",
+  "files": {
+    "cards_bg.json.gz": {
+      "source": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "n": 6174
+    },
+    "hero-stats_mmr100.json.gz": {
+      "source": "https://static.zerotoheroes.com/api/bgs/hero-stats/mmr-100/last-patch/overview-from-hourly.gz.json",
+      "lastUpdateDate": "2026-12-12T21:10:27.011Z",
+      "dataPoints": 159631
+    },
+    "hero-stats_mmr25.json.gz": {
+      "source": "https://static.zerotoheroes.com/api/bgs/hero-stats/mmr-25/last-patch/overview-from-hourly.gz.json",
+      "lastUpdateDate": "2026-12-13T00:10:25.220Z",
+      "dataPoints": 41503
+    },
+    "card-stats_mmr100.json.gz": {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/last-patch/overview-from-hourly.gz.json",
+      "lastUpdateDate": "2026-12-13T00:10:34.219Z",
+      "dataPoints": 165566
+    },
+    "card-stats_mmr25.json.gz": {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-25/last-patch/overview-from-hourly.gz.json",
+      "lastUpdateDate": "2026-12-13T00:10:26.519Z",
+      "dataPoints": 165566
+    },
+    "comp-stats_mmr100.json.gz": {
+      "source": "https://static.zerotoheroes.com/api/bgs/comp-stats/mmr-100/last-patch/overview-from-hourly.gz.json",
+      "lastUpdateDate": "2025-07-16T15:30:32.856Z",
+      "dataPoints": 24332
+    },
+    "comp-stats_mmr25.json.gz": {
+      "source": "https://static.zerotoheroes.com/api/bgs/comp-stats/mmr-25/last-patch/overview-from-hourly.gz.json",
+      "lastUpdateDate": "2025-07-16T15:30:35.263Z",
+      "dataPoints": 0
+    }
+  }
+}

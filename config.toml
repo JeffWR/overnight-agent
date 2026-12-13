@@ -19,6 +19,7 @@ unit = "window_pct"            # "window_pct" = percentage points of the 5-hour 
 share = 50                     # default share to spend (50 = half a 5-hour window)
 reserve = 5                    # points held back for the final report (tuner adjusts)
 ceiling = 95                   # never push the 5-hour window above this absolute %
+per_window = true              # share is a cap per 5-hour window: when it's used, wait for the reset and go on
 wait_for_reset = true          # window full but share left? sleep until it resets (if before deadline)
 # Where the real usage % comes from, tried in order. See README "How usage is measured".
 probes = ["stream", "oauth", "statusline_cache", "tokens"]

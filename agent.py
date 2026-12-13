@@ -17,7 +17,7 @@ import os
 import platform
 import shutil
 import sys
-import tomllib
+from core import tomlcompat as tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -61,6 +61,9 @@ def cmd_queue(args, cfg):
         for t in q:
             if t["status"] != "pending":
                 continue
+            per_window = cfg["budget"].get("per_window") and (args.unit or cfg["budget"]["unit"]) == "window_pct"
+            if per_window:
+                left = share       # the shared cap lives in state/windows.json, per window
             if left <= cfg["budget"]["reserve"]:
                 print(f"budget used up ({share - left:.1f} of {share}); stopping queue")
                 break

@@ -1,0 +1,13 @@
+19 | 
+20 | let asset = AVURLAsset(url: url)
+21 | let duration = CMTimeGetSeconds(asset.duration)
+22 | let gen = AVAssetImageGenerator(asset: asset)
+23 | gen.appliesPreferredTrackTransform = true
+
+32 |     if !FileManager.default.fileExists(atPath: name.path) {
+33 |         do {
+34 |             let img = try gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil)
+35 |             let rep = NSBitmapImageRep(cgImage: img)
+36 |             if let data = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.7]) {
+
+duration 15981s, wrote 533 frames to /Users/jeffwr/Desktop/hs data/overnight-agent/data/hsbg/recordings/frames

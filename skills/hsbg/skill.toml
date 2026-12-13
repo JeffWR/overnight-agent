@@ -1,0 +1,49 @@
+name = "hsbg"
+description = "Hearthstone Battlegrounds research: public web sources + the local data in data/hsbg (raw, processed, recordings) -> report.md"
+deliverable = "report.md"
+done_score = 8
+
+[roles.build]
+prompt = "build.md"
+models = ["sonnet", "haiku"]
+max_turns = 40
+disallowed_tools = ["Bash(rm -rf:*)", "Bash(git push:*)", "Bash(git commit:*)", "Bash(sudo:*)"]
+
+[roles.check]
+prompt = "check.md"
+models = ["sonnet"]
+max_turns = 6
+allowed_tools = ["Read", "Glob", "Grep"]
+
+[roles.compress]
+prompt = "compress.md"
+models = ["haiku"]
+max_turns = 4
+every = 3
+notes_max_chars = 6000
+
+[roles.final]
+prompt = "final.md"
+models = ["haiku"]
+max_turns = 4
+
+[[checks]]
+type = "file_exists"
+path = "report.md"
+
+[[checks]]
+type = "min_words"
+path = "report.md"
+value = 700
+
+[[checks]]
+type = "regex_count"
+path = "report.md"
+pattern = "https?://|data/hsbg/"
+min = 5
+label = "sources (links or local data files)"
+
+[[checks]]
+type = "python"
+func = "has_sections"
+label = "has summary + assumptions + sources sections"

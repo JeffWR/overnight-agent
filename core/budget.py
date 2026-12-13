@@ -75,11 +75,18 @@ def probe_statusline(path: str, max_age: float) -> RateReading | None:
 
 # ---------------------------------------------------------------- meter
 class Meter:
-    def __init__(self, cfg: dict, unit: str, share: float, window_tokens: float):
+    def __init__(self, cfg: dict, unit: str, share: float, window_tokens: float,
+                 ledger: Path | None = None):
         b = cfg["budget"]
+        # ledger: state/windows.json, {window_key: base_pct}. With per_window, the first run
+        # to see a window records where it started, so queued tasks share ONE cap per window.
+        self.ledger = ledger
         self.unit, self.share = unit, share
         self.probes = list(b["probes"])
         self.ceiling = b.get("ceiling", 95)
+        # per_window: `share` is a cap for EACH 5-hour window (wait for the reset, then
+        # continue) instead of one total for the whole run.
+        self.per_window = bool(b.get("per_window", False)) and unit == "window_pct"
         self.statusline = (b["statusline_cache"], b.get("statusline_max_age_sec", 900))
         self.weights = b["fallback"]["weights"]
         self.window_tokens = window_tokens
@@ -132,16 +139,31 @@ class Meter:
             # First real number this run. If it came from inside a call, that call was
             # already partly spent before we could look, so back out its estimated cost.
             base = r.pct - (self._tok_pct(first_call_tokens) if r.source == "stream" else 0)
-            self.segments.append({"key": key, "base": max(0.0, base), "last": r.pct})
+            base = self._ledger_base(key, max(0.0, base))
+            self.segments.append({"key": key, "base": base, "last": r.pct})
         elif seg["key"] != key and r.pct < seg["last"]:
             # The window reset during the run: the new window started from zero.
-            self.segments.append({"key": key, "base": 0.0, "last": r.pct})
+            self.segments.append({"key": key, "base": self._ledger_base(key, 0.0), "last": r.pct})
             self.rejected = False
         else:
             seg["last"] = max(seg["last"], r.pct)
         self.readings.append(r)
         self.source = r.source
         self.tokens_at_last_reading = self.tokens
+
+    def _ledger_base(self, key, base: float) -> float:
+        if not (self.per_window and self.ledger):
+            return base
+        try:
+            book = json.loads(self.ledger.read_text()) if self.ledger.exists() else {}
+        except ValueError:
+            book = {}
+        k = str(key)
+        if k not in book:
+            book[k] = base
+            self.ledger.parent.mkdir(parents=True, exist_ok=True)
+            self.ledger.write_text(json.dumps(book))
+        return min(float(book[k]), base) if base else float(book[k])
 
     def _tok_pct(self, tokens: float) -> float:
         return tokens / self.window_tokens * 100.0 if self.window_tokens else 0.0
@@ -172,10 +194,20 @@ class Meter:
         w = self.window_now()
         return self.rejected or (w is not None and w >= self.ceiling)
 
+    def spent_this_window(self) -> float:
+        """Points used in the current 5-hour window since this run first saw it."""
+        if not self.segments:
+            return self.spent()
+        s = self.segments[-1]
+        return s["last"] - s["base"] + self._tok_pct(self.tokens - self.tokens_at_last_reading)
+
     def remaining(self) -> float:
+        if self.per_window:
+            return self.share - self.spent_this_window()
         return self.share - self.spent()
 
     def snapshot(self) -> dict:
         return {"unit": self.unit, "share": self.share, "spent": round(self.spent(), 3),
                 "window_now": self.window_now(), "source": self.source,
+                "per_window": self.per_window, "windows_seen": len(self.segments),
                 "tokens_weighted": round(self.tokens), "cost_usd": round(self.cost_usd, 4)}
