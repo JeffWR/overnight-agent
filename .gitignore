@@ -1,0 +1,6 @@
+workspace/
+runs/
+state/
+queue.json
+__pycache__/
+*.pyc

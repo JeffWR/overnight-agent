@@ -1,0 +1,39 @@
+# overnight-agent defaults. Everything here can be overridden on the command line,
+# and the tuner (state/tuning.json) layers learned values on top at run time.
+# Nothing in core/ hard-codes these numbers.
+
+[agent]
+claude_bin = "claude"          # path to the Claude Code CLI
+workspace_dir = "workspace"    # each run gets workspace/<run_id>/ as its sandbox (cwd)
+runs_dir = "runs"              # per-run logs (log.jsonl, summary.json)
+state_dir = "state"            # tuning.json + lessons/ (what the agent has learned)
+call_timeout_sec = 1800        # kill a single Claude call after this long
+max_hours = 8                  # hard wall-clock stop for one run
+max_passes = 30                # hard pass-count stop
+stall_passes = 3               # stop if the review score hasn't improved for N passes
+auth = "subscription"          # "subscription": strip ANTHROPIC_API_KEY so calls use your Pro plan
+                               # "api": keep it (billed per token; use unit = "usd")
+
+[budget]
+unit = "window_pct"            # "window_pct" = percentage points of the 5-hour window; "usd" = dollars
+share = 50                     # default share to spend (50 = half a 5-hour window)
+reserve = 5                    # points held back for the final report (tuner adjusts)
+ceiling = 95                   # never push the 5-hour window above this absolute %
+wait_for_reset = true          # window full but share left? sleep until it resets (if before deadline)
+# Where the real usage % comes from, tried in order. See README "How usage is measured".
+probes = ["stream", "oauth", "statusline_cache", "tokens"]
+statusline_cache = "~/.cache/overnight-agent/rate_limits.json"
+statusline_max_age_sec = 900
+
+[budget.fallback]
+# Only used when no real % can be read. Unofficial third-party estimates of tokens per
+# 5-hour window. The tuner replaces this with a calibrated number once it has seen real %.
+plan = "pro"
+window_tokens = { pro = 44000, max5 = 88000, max20 = 220000 }
+# How much each token type is assumed to count toward the window.
+weights = { input = 1.0, output = 1.0, cache_creation = 1.0, cache_read = 0.1 }
+
+[tuning]
+epsilon = 0.15                 # chance of trying a non-best model for a role (exploration)
+min_samples = 3                # passes a model needs before the tuner trusts its stats
+max_lessons = 12               # lessons kept per skill (oldest dropped)

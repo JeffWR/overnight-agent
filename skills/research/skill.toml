@@ -1,0 +1,50 @@
+name = "research"
+description = "Investigate a question on the web and write a sourced report (report.md)."
+deliverable = "report.md"
+done_score = 8            # reviewer score (0-10) needed to finish early
+
+[roles.build]             # does the work: searches, reads, writes report.md and NOTES.md
+prompt = "build.md"
+models = ["sonnet", "haiku"]   # first is the default; the tuner learns which pays off
+max_turns = 30
+disallowed_tools = ["Bash(rm -rf:*)", "Bash(git push:*)", "Bash(sudo:*)"]
+
+[roles.check]             # fresh-eyes reviewer; read-only
+prompt = "check.md"
+models = ["sonnet"]
+max_turns = 4
+allowed_tools = ["Read", "Glob", "Grep"]
+
+[roles.compress]          # shrinks NOTES.md so every fresh call stays cheap
+prompt = "compress.md"
+models = ["haiku"]
+max_turns = 4
+every = 3
+notes_max_chars = 6000
+
+[roles.final]             # morning summary + lessons for the tuner
+prompt = "final.md"
+models = ["haiku"]
+max_turns = 4
+
+# Free checks: run by code before and after each build, no tokens spent.
+[[checks]]
+type = "file_exists"
+path = "report.md"
+
+[[checks]]
+type = "min_words"
+path = "report.md"
+value = 600
+
+[[checks]]
+type = "regex_count"
+path = "report.md"
+pattern = "https?://"
+min = 5
+label = "source links"
+
+[[checks]]
+type = "python"
+func = "has_sections"
+label = "has summary + sources sections"

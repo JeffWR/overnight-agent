@@ -1,0 +1,195 @@
+"""The agent loop: build -> check -> report -> compress, until done or out of budget.
+
+Each Claude call starts with a fresh context. Memory lives in files in the run's
+workspace, which Claude reads and writes:
+  TASK.md      the goal (never changes)
+  NOTES.md     working memory: findings, sources, next steps (compressed when large)
+  PROGRESS.md  one line per pass, written by code (the cheap "report" step)
+  review.json  the reviewer's last verdict
+  <deliverable> the actual output, e.g. report.md
+"""
+from __future__ import annotations
+
+import json
+import re
+import time
+from datetime import datetime
+from pathlib import Path
+
+from . import skills as skills_mod
+from .budget import Meter
+from .claude import run_claude
+from .tuner import Tuner
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class RunLog:
+    def __init__(self, path: Path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.path = path
+
+    def write(self, **rec):
+        rec["at"] = datetime.now().isoformat(timespec="seconds")
+        with self.path.open("a") as f:
+            f.write(json.dumps(rec) + "\n")
+        print(f"[{rec['at']}] {rec['kind']}: " + ", ".join(
+            f"{k}={v}" for k, v in rec.items() if k not in ("at", "kind", "issues")), flush=True)
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "task"
+
+
+def parse_review(text: str) -> dict:
+    """The reviewer ends its answer with a JSON object. Take the last valid one."""
+    dec = json.JSONDecoder()
+    for i in reversed([m.start() for m in re.finditer(r"\{", text)]):
+        try:
+            d, _ = dec.raw_decode(text[i:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(d, dict) and "score" in d:
+            try:
+                return {"score": float(d["score"]), "done": bool(d.get("done", False)),
+                        "issues": [str(x) for x in d.get("issues", [])][:8],
+                        "next_step": str(d.get("next_step", ""))}
+            except (TypeError, ValueError):
+                break
+    return {"score": 0.0, "done": False, "issues": ["reviewer output was not valid JSON"],
+            "next_step": "", "parse_error": True}
+
+
+def call_role(skill, role, meter, cfg, ws, tuner=None, model=None, **ctx):
+    spec = skill.role(role)
+    model = model or (tuner.pick_model(skill, role) if tuner else spec.get("models", ["sonnet"])[0])
+    res = run_claude(skill.prompt(role, **ctx), cwd=str(ws), model=model, cfg=cfg,
+                     max_turns=spec.get("max_turns", 10),
+                     allowed_tools=spec.get("allowed_tools"),
+                     disallowed_tools=spec.get("disallowed_tools"),
+                     max_usd=spec.get("max_usd") if cfg["budget"]["unit"] == "usd" else None)
+    before = meter.spent()
+    tokens = meter.observe(res)
+    return res, meter.spent() - before, tokens
+
+
+def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
+        unit: str | None = None, max_hours: float | None = None, root: Path = ROOT) -> dict:
+    a, b = cfg["agent"], cfg["budget"]
+    unit = unit or b["unit"]
+    share = float(share if share is not None else b["share"])
+    deadline = time.time() + 3600 * float(max_hours or a["max_hours"])
+
+    skill = skills_mod.load(skill_name, root / "skills")
+    tuner = Tuner(cfg, root)
+    for c in tuner.update():                       # learn from every previous run first
+        print("tuner:", c)
+    reserve = tuner.get(skill.name, "reserve", b["reserve"])
+    pass_cost = tuner.get(skill.name, "pass_cost", 0.0)
+    compress_every = tuner.get(skill.name, "compress_every", skill.role("compress").get("every", 3))
+    notes_limit = skill.role("compress").get("notes_max_chars", 6000)
+
+    run_id = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + _slug(task)
+    ws = root / a["workspace_dir"] / run_id
+    ws.mkdir(parents=True)
+    (ws / "TASK.md").write_text(f"# Task\n\n{task}\n")
+    (ws / "NOTES.md").write_text("# Notes\n\n")
+    (ws / "PROGRESS.md").write_text("# Progress\n\n")
+    log = RunLog(root / a["runs_dir"] / run_id / "log.jsonl")
+
+    meter = Meter(cfg, unit, share, tuner.window_tokens())
+    meter.refresh()                                 # baseline reading before any spend
+    log.write(kind="start", run_id=run_id, skill=skill.name, task=task, unit=unit, share=share,
+              reserve=reserve, pass_cost_est=pass_cost, window_at_start=meter.window_now(),
+              probe=meter.source)
+
+    review = {"score": 0.0, "done": False, "issues": [], "next_step": "Start."}
+    best, stall, errors, stop = 0.0, 0, 0, "max_passes"
+    comp_cost = tuner.get(skill.name, "compress_cost", 0.0)
+    ctx = dict(task=task, pass_no=0, deliverable=skill.spec.get("deliverable", ""), notes="",
+               progress="", review="", lessons=tuner.lessons(skill.name), checks="[]")
+    for n in range(1, a["max_passes"] + 1):
+        meter.refresh()
+        if time.time() > deadline:
+            stop = "deadline"; break
+        upcoming = pass_cost + (comp_cost if n % compress_every == 0 else 0)
+        if meter.remaining() - reserve < upcoming:
+            stop = "budget"; break
+        if unit == "window_pct" and meter.window_full():
+            reset = meter.resets_at()
+            if b.get("wait_for_reset") and reset and reset < deadline:
+                log.write(kind="wait", until=datetime.fromtimestamp(reset).isoformat(timespec="minutes"))
+                time.sleep(max(0, reset - time.time()) + 60)
+                meter.rejected = False
+                continue
+            stop = "window_full"; break
+
+        real_before = meter.window_now()
+        checks = skill.run_checks(ws)
+        ctx.update(pass_no=n, notes=(ws / "NOTES.md").read_text(),
+                   progress=(ws / "PROGRESS.md").read_text(),
+                   review=json.dumps(review, indent=1), checks=json.dumps(checks))
+
+        # BUILD: do the next step of the work
+        build, c_build, tok_build = call_role(skill, "build", meter, cfg, ws, tuner, **ctx)
+        # CHECK: free code checks, then a paid reviewer with a fresh pair of eyes
+        checks = skill.run_checks(ws)
+        ctx.update(checks=json.dumps(checks), notes=(ws / "NOTES.md").read_text())
+        chk, c_check, tok_check = call_role(skill, "check", meter, cfg, ws, **ctx)
+        review = parse_review(chk.text)
+        checks_ok = all(c["ok"] for c in checks)
+        (ws / "review.json").write_text(json.dumps(review, indent=1))
+
+        # REPORT: code, not Claude. One line per pass.
+        gain = review["score"] - best
+        notes_chars = len((ws / "NOTES.md").read_text())
+        with (ws / "PROGRESS.md").open("a") as f:
+            f.write(f"- pass {n}: score {review['score']:.1f} ({gain:+.1f}), checks "
+                    f"{'ok' if checks_ok else 'failing'}, next: {review['next_step']}\n")
+
+        # COMPRESS: keep working memory small so every fresh call stays cheap
+        c_comp, tok_comp = 0.0, 0.0
+        if n % compress_every == 0 or notes_chars > notes_limit:
+            _, c_comp, tok_comp = call_role(skill, "compress", meter, cfg, ws, **ctx)
+            comp_cost = c_comp
+
+        cost = c_build + c_check + c_comp
+        real_after = meter.window_now()
+        log.write(kind="pass", skill=skill.name, n=n, model=build.model, score=review["score"],
+                  gain=round(gain, 2), done=review["done"], checks_ok=checks_ok,
+                  cost=round(cost, 3), spent=round(meter.spent(), 3), tokens=round(tok_build + tok_check + tok_comp),
+                  work_cost=round(c_build + c_check, 3), compress_cost=round(c_comp, 3) or None,
+                  real_delta=(round(real_after - real_before, 3)
+                              if real_before is not None and real_after is not None
+                              and meter.source == "stream" and real_after >= real_before else None),
+                  notes_chars=notes_chars, notes_limit=notes_limit, probe=meter.source,
+                  build_ok=build.ok, error=build.error or chk.error or None, issues=review["issues"])
+        work = c_build + c_check            # smoothed estimate of the next pass (compress apart)
+        pass_cost = 0.5 * pass_cost + 0.5 * work if pass_cost else work
+
+        errors = 0 if build.ok else errors + 1
+        if errors >= 2:
+            stop = "errors"; break
+        if review["done"] and checks_ok and review["score"] >= skill.spec.get("done_score", 8):
+            stop = "done"; break
+        if review["score"] > best:
+            best, stall = review["score"], 0
+        else:
+            stall += 1
+            if stall >= a["stall_passes"]:
+                stop = "stalled"; break
+
+    # FINAL: always leave a readable summary and lessons for next time
+    ctx.update(stop_reason=stop, review=json.dumps(review, indent=1),
+               notes=(ws / "NOTES.md").read_text(), progress=(ws / "PROGRESS.md").read_text())
+    fin, c_fin, _ = call_role(skill, "final", meter, cfg, ws, **ctx)
+    lessons = re.findall(r"^LESSON:\s*(.+)$", fin.text, re.M)
+    tuner.add_lessons(skill.name, lessons + review["issues"][:2])
+    log.write(kind="final", skill=skill.name, stop=stop, cost=round(c_fin, 3), lessons=len(lessons))
+
+    summary = {"run_id": run_id, "workspace": str(ws), "stop": stop, "score": review["score"],
+               **meter.snapshot()}
+    (root / a["runs_dir"] / run_id / "summary.json").write_text(json.dumps(summary, indent=2))
+    for c in tuner.update():
+        print("tuner:", c)
+    return summary
