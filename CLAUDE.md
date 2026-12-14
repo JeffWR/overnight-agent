@@ -31,6 +31,6 @@ session ended around 1 AM the agent died with it, even though `caffeinate` kept 
 
 - The website project-hubs.com/hq (repo JeffWR/ProjectHub, schema in supabase-hq.sql) is
   where Jeff gives orders, rules and budget. `core/hub.py` + `agent.py hub ...` is this side.
-- `hub tick` must stay short and exit; it starts real work only through `detach.start`.
+- `hq tick` must stay short and exit; it starts real work only through `detach.start`.
 - Never put a Supabase service key on the computer; the device token + the two hq_agent_*
   functions are the whole interface. Tests use the fake server in tests/test_hub.py.

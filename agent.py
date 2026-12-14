@@ -10,9 +10,9 @@
   python3 agent.py tune                           # learn from past runs, show changes
   python3 agent.py schedule --at 23:30 --share 50 # install the nightly job
   python3 agent.py skills                         # list installed skills
-  python3 agent.py hub connect --url .. --key .. --token ..   # link to project-hubs.com/hq
-  python3 agent.py hub install                    # check the HQ for orders every 10 min
-  python3 agent.py hub tick | status              # one check-in now / what the link sees
+  python3 agent.py hq connect --url .. --key .. --token ..   # link to project-hubs.com/hq
+  python3 agent.py hq install                    # check the HQ for orders every 10 min
+  python3 agent.py hq tick | status              # one check-in now / what the link sees
 """
 from __future__ import annotations
 
@@ -126,7 +126,7 @@ def _queue_run(args, cfg, q):
 
 # ---------------------------------------------------------------- hub (project-hubs.com/hq)
 HUB_CACHE = ROOT / "state" / "hub.json"
-LABEL_HUB = "com.overnight-agent.hub"
+LABEL_HUB = "com.overnight-agent.hq"
 
 
 def _hub_link():
@@ -163,12 +163,12 @@ def _apply_hub_limits(cfg):
 def cmd_hub(args, cfg):
     if args.action == "connect":
         if not (args.url and args.key and args.token):
-            raise SystemExit("hub connect needs --url, --key and --token (copy the line from the HQ page)")
+            raise SystemExit("hq connect needs --url, --key and --token (copy the line from the HQ page)")
         hub.save_conf(args.url, args.key, args.token)
         r = hub.Hub(hub.load_conf()).pull({"version": "overnight-agent", "connected": True}, claim=False)
         _hub_cache(r)
         print(f"Connected as \"{r.get('device')}\". Saved to {hub.CONF} (only you can read it).\n"
-              "Next: `python3 agent.py hub install` so this computer checks for orders every 10 min.")
+              "Next: `python3 agent.py hq install` so this computer checks for orders every 10 min.")
         return
     link = _hub_link()
     if not link:
@@ -212,8 +212,8 @@ def _hub_tick(link, cfg, args):
 
 
 def _hub_install(cfg, args):
-    cmd = [sys.executable, str(ROOT / "agent.py"), "hub", "tick"]
-    log = ROOT / cfg["agent"]["runs_dir"] / "hub.log"
+    cmd = [sys.executable, str(ROOT / "agent.py"), "hq", "tick"]
+    log = ROOT / cfg["agent"]["runs_dir"] / "hq.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     every = int(args.every) * 60
     if platform.system() == "Darwin":
@@ -354,7 +354,7 @@ def main(argv=None):
     s = sub.add_parser("schedule"); s.add_argument("--at", default="23:30")
     s.add_argument("--share", type=float, default=50); s.add_argument("--dry-run", action="store_true")
     s.set_defaults(fn=cmd_schedule)
-    h = sub.add_parser("hub", help="link to the ProjectHub HQ website (project-hubs.com/hq)")
+    h = sub.add_parser("hq", help="link to the ProjectHub HQ website (project-hubs.com/hq)")
     h.add_argument("action", choices=["connect", "tick", "status", "install"])
     h.add_argument("--url"); h.add_argument("--key"); h.add_argument("--token")
     h.add_argument("--every", type=int, default=10, help="install: minutes between check-ins")

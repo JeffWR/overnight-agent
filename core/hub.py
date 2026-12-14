@@ -3,8 +3,8 @@
 The website (project-hubs.com/hq) is where Jeff, the CEO, writes orders, rules, focus
 and the token budget. This module is the computer's side of that link:
 
-  hub connect   saves the site's URL, public key and this computer's device token
-  hub tick      every 10 min (launchd/cron): check in, and if nothing is running and
+  hq connect    saves the site's URL, public key and this computer's device token
+  hq tick       every 10 min (launchd/cron): check in, and if nothing is running and
                 orders are due, claim them, queue them and start a detached run
   queue run     reports each hub order's progress and finishing report back
 

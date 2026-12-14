@@ -63,12 +63,12 @@ rules, focus and insights, set the token budget, pause every agent, and read fin
 reports. This computer is a worker that checks in with it.
 
 1. On the HQ page press **Connect a computer**. It shows one line, once; run it here:
-   `python3 agent.py hub connect --url ... --key ... --token phd_...`
+   `python3 agent.py hq connect --url ... --key ... --token phd_...`
    (saved to `~/.config/overnight-agent/hub.json`, readable only by you).
-2. `python3 agent.py hub install` checks the HQ every 10 minutes under launchd. Each check
+2. `python3 agent.py hq install` checks the HQ every 10 minutes under launchd. Each check
    takes a few seconds and exits. When orders are due and nothing is running, it claims
    them and starts a detached `queue run` with the HQ's budget share.
-3. `python3 agent.py hub status` shows what the link sees; `hub tick` checks in once now.
+3. `python3 agent.py hq status` shows what the link sees; `hq tick` checks in once now.
 
 What flows where:
 
