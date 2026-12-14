@@ -72,8 +72,14 @@ def cmd_queue(args, cfg):
             print(f"{i:>2}. {t['status']:<8} [{t['skill']}] {t['task']}")
     elif args.action == "run":
         detach.guard(args.foreground)
-        detach.acquire(ROOT, cfg, "queue run")
+        what = f"queue run (waiting until {args.not_before})" if args.not_before else "queue run"
+        detach.acquire(ROOT, cfg, what)
         try:
+            if args.not_before:
+                detach.wait_until(args.not_before)
+                detach.acquire(ROOT, cfg, "queue run")   # same pid: just updates the label
+                detach.hold_awake_from_now()
+                q = _queue()                             # pick up edits made while waiting
             _queue_run(args, cfg, q)
         finally:
             detach.release(ROOT, cfg)
@@ -284,8 +290,12 @@ def cmd_start(args, cfg):
     for flag in ("share", "unit", "hours"):
         if getattr(args, flag) is not None:
             agent_args += [f"--{flag}", str(getattr(args, flag))]
+    if args.at:
+        if args.task:
+            raise SystemExit("--at works with the queue; queue the task first (`queue add`)")
+        agent_args += ["--not-before", args.at]
     agent_args = ["--config", str(Path(args.config).resolve()), *agent_args]
-    r = detach.start(ROOT, cfg, agent_args, use_nohup=args.nohup)
+    r = detach.start(ROOT, cfg, agent_args, use_nohup=args.nohup, awake=not args.at)
     state = f"running as pid {r['running']['pid']}" if r["running"] else "launched (not yet holding the lock)"
     print(f"Started via {r['how']}: {state}.\nLog: {r['log']}\n"
           "It no longer depends on this terminal or chat. Check with `python3 agent.py status`.")
@@ -354,10 +364,12 @@ def main(argv=None):
     budget_flags(r); fg_flag(r); r.set_defaults(fn=cmd_run)
     q = sub.add_parser("queue"); q.add_argument("action", choices=["add", "list", "run", "import"])
     q.add_argument("task", nargs="?"); q.add_argument("--skill", default="research")
+    q.add_argument("--not-before", help="run: wait until this local HH:MM before starting")
     budget_flags(q); fg_flag(q); q.set_defaults(fn=cmd_queue)
     st = sub.add_parser("start", help="run the queue (or one --task) detached from this session")
     st.add_argument("--task"); st.add_argument("--skill", default="research")
     st.add_argument("--nohup", action="store_true", help="use setsid/nohup instead of launchd")
+    st.add_argument("--at", help="HH:MM: launch now, detached, and start the queue at this local time")
     budget_flags(st); st.set_defaults(fn=cmd_start)
     sub.add_parser("status").set_defaults(fn=cmd_status)
     sub.add_parser("stop").set_defaults(fn=cmd_stop)
