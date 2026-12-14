@@ -59,10 +59,12 @@ class CaptureTest(unittest.TestCase):
                      "TAG_CHANGE Entity=Tourist#1 tag=PLAYSTATE value=WON \n")
         self.assertIn("2 finished games, 1 new", capture.run(self.cfg)[0])  # re-read while live
 
-    def test_new_game_ends_previous(self):
+    def test_no_end_marker_not_saved(self):
+        # Each real game logs CREATE_GAME twice, so a new CREATE_GAME is not proof the last
+        # game ended; only PLAYSTATE WON/LOST/CONCEDED or GameEntity STATE COMPLETE are.
         self.write_log("Hearthstone_2026_12_14_16_00_00",
                        game("16:10:34.447", 3, over=False) + game("16:40:00.000", 5, over=False))
-        self.assertIn("1 finished games, 1 new", capture.run(self.cfg)[0])
+        self.assertIn("0 finished games, 0 new", capture.run(self.cfg)[0])
 
     def test_after_midnight_goes_to_next_day(self):
         self.write_log("Hearthstone_2026_12_14_23_30_00", game("23:45:00.000", 2) + game("00:20:00.000", 4))

@@ -36,8 +36,6 @@ def parse(path: str, me: str = "Tourist"):
                 continue
             ts = line[2:14]
             if "CREATE_GAME" in line:
-                if g is not None:
-                    g["ended"] = True          # a new game started, so the last one is over
                 g = {"start": ts, "rounds": {}, "hero": None, "placement": None, "me_id": None}
                 games.append(g)
                 rnd = 0
