@@ -91,10 +91,24 @@ class CaptureTest(unittest.TestCase):
         self.assertTrue((repo / "data" / "hsbg" / "games" / "2026-12-14.md").exists())
         self.assertIn("0 new, 1 total", capture.sync(self.cfg, repo)[0])
 
+    def test_watch_runs_while_open_then_final_pass(self):
+        p = self.write_log("Hearthstone_2026_12_14_16_00_00", game("16:10:34.447", 3), age=10)
+        states = iter([True, True, False])
+        capture.watch(self.cfg, running=lambda: next(states), sleep=lambda s: None)
+        self.assertEqual(len(self.games("2026-12-14")), 1)
+        # the final pass after quitting archives the log even though it was just written
+        self.assertTrue((self.tmp / "arch" / "raw" / "Hearthstone_2026_12_14_16_00_00.Power.log.gz").exists())
+
+    def test_watch_exits_when_hearthstone_closed(self):
+        capture.watch(self.cfg, running=lambda: False, sleep=lambda s: self.fail("slept"))
+
     def test_plist_uses_archive_not_desktop(self):
         body = capture.install(dict(self.cfg, archive_dir="~/hsbg-archive"), dry_run=True)
         self.assertIn("hsbg-archive/bin/capture.py", body)
         self.assertNotIn("Desktop", body)
+        self.assertIn("<key>WatchPaths</key>", body)
+        self.assertNotIn("StartInterval", body)
+        self.assertIn("<string>watch</string>", body)
 
 
 if __name__ == "__main__":

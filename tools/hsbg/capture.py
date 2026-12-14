@@ -5,12 +5,16 @@ Hearthstone starts a new Logs/Hearthstone_<date>/Power.log each time it launches
 only the last few, so games are lost unless something copies them. This tool does that.
 
   python3 tools/hsbg/capture.py install   # once: set up the launchd job (macOS)
-  python3 tools/hsbg/capture.py run       # what the job runs: archive + parse new logs
+  python3 tools/hsbg/capture.py watch     # what the job runs: capture while Hearthstone is open
+  python3 tools/hsbg/capture.py run       # one capture pass
   python3 tools/hsbg/capture.py status    # what has been captured, and the job's state
   python3 tools/hsbg/capture.py sync      # copy captured games into data/hsbg/games/
   python3 tools/hsbg/capture.py uninstall
 
-The job runs every [hsbg].every_sec. Each run re-reads any log that changed and writes every
+Nothing runs while you're not playing. launchd watches the Logs folder, and Hearthstone adds a
+folder there each time it launches, which starts `watch`. `watch` does a capture pass every
+[hsbg].poll_sec while Hearthstone is running, one last pass after you quit, then exits.
+Each pass re-reads any log that changed and writes every
 game that is over (you won, died or conceded) to <archive>/games/<date>.json, so a game shows
 up within one interval of ending, even while Hearthstone stays open. Once a log has been quiet
 for idle_sec, a gzipped copy goes to <archive>/raw/. Re-running is safe: games are keyed
@@ -42,7 +46,7 @@ import powerlog  # noqa: E402  (copied next to this file by `install`)
 
 LABEL = "com.overnight-agent.hsbg-capture"
 DEFAULTS = {"logs_dir": "/Applications/Hearthstone/Logs", "archive_dir": "~/hsbg-archive",
-            "player": "Tourist", "every_sec": 600, "idle_sec": 300}
+            "player": "Tourist", "poll_sec": 60, "idle_sec": 300}
 FOLDER = re.compile(r"Hearthstone_(\d{4})_(\d{2})_(\d{2})_(\d{2})_(\d{2})_(\d{2})")
 
 
@@ -93,7 +97,28 @@ def merge(path: Path, games: list[dict]) -> int:
     return new
 
 
-def run(cfg: dict, now: float | None = None) -> list[str]:
+def hearthstone_running() -> bool:
+    r = subprocess.run(["pgrep", "-f", "Hearthstone.app/Contents/MacOS"], capture_output=True)
+    return r.returncode == 0
+
+
+def watch(cfg: dict, running=hearthstone_running, sleep=time.sleep) -> None:
+    """Capture while Hearthstone is open, once more after it quits, then exit."""
+    import fcntl
+    arch = Path(os.path.expanduser(cfg["archive_dir"]))
+    arch.mkdir(parents=True, exist_ok=True)
+    lock = (arch / "watch.lock").open("w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return                                         # another watch is already running
+    while running():
+        run(cfg)
+        sleep(float(cfg["poll_sec"]))
+    run(cfg, closed=True)                              # Hearthstone quit: logs are final
+
+
+def run(cfg: dict, now: float | None = None, closed: bool = False) -> list[str]:
     now = now or time.time()
     logs_dir = Path(os.path.expanduser(cfg["logs_dir"]))
     arch = Path(os.path.expanduser(cfg["archive_dir"]))
@@ -106,7 +131,7 @@ def run(cfg: dict, now: float | None = None) -> list[str]:
         name = log.parent.name if log.parent != logs_dir else f"Power_{int(st.st_mtime)}"
         if state.get(name) == sig:
             continue                                   # unchanged since last capture
-        idle = now - st.st_mtime >= float(cfg["idle_sec"])
+        idle = closed or now - st.st_mtime >= float(cfg["idle_sec"])
         start = session_start(log)
         # Save only games that are over (you won, died or conceded, or a new game began).
         # A game still being played is picked up on a later run.
@@ -121,7 +146,7 @@ def run(cfg: dict, now: float | None = None) -> list[str]:
         new = sum(merge(arch / "games" / f"{d}.json", gs) for d, gs in by_day.items())
         if idle:
             # Hearthstone is closed or idle: keep a compressed copy of the whole log and mark
-            # it done. While you're playing, the log keeps growing, so it's re-read next run.
+            # it done. While you're playing, the log keeps growing, so it's re-read next pass.
             raw.parent.mkdir(parents=True, exist_ok=True)
             with log.open("rb") as src, gzip.open(raw, "wb") as dst:
                 shutil.copyfileobj(src, dst)
@@ -159,14 +184,14 @@ def sync(cfg: dict, repo: Path) -> list[str]:
 def plist(cfg: dict, py: str, script: Path, cfg_json: Path, log: Path) -> str:
     esc = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     args = "".join(f"<string>{esc(a)}</string>" for a in
-                   (py, script, "run", "--cfg-json", cfg_json))
+                   (py, script, "watch", "--cfg-json", cfg_json))
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>{LABEL}</string>
   <key>ProgramArguments</key><array>{args}</array>
   <key>WorkingDirectory</key><string>{esc(script.parent)}</string>
-  <key>StartInterval</key><integer>{int(cfg["every_sec"])}</integer>
+  <key>WatchPaths</key><array><string>{esc(os.path.expanduser(cfg["logs_dir"]))}</string></array>
   <key>RunAtLoad</key><true/>
   <key>StandardOutPath</key><string>{esc(log)}</string>
   <key>StandardErrorPath</key><string>{esc(log)}</string>
@@ -186,7 +211,7 @@ def install(cfg: dict, dry_run=False) -> str:
         shutil.copy(HERE / f, bin_dir / f)
     (bin_dir / "config.json").write_text(json.dumps(cfg, indent=1))
     if platform.system() != "Darwin":
-        return (f"Not macOS. Add to `crontab -e`:\n*/{max(1, int(cfg['every_sec']) // 60)} * * * * "
+        return (f"Not macOS. Add to `crontab -e`:\n*/10 * * * * "
                 f"{py} {bin_dir / 'capture.py'} run --cfg-json {bin_dir / 'config.json'}")
     p = Path.home() / f"Library/LaunchAgents/{LABEL}.plist"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -194,7 +219,8 @@ def install(cfg: dict, dry_run=False) -> str:
     uid = os.getuid()
     subprocess.run(["launchctl", "bootout", f"gui/{uid}/{LABEL}"], capture_output=True)
     r = subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", str(p)], capture_output=True, text=True)
-    msg = f"Installed {p}; runs every {int(cfg['every_sec']) // 60} min. Games go to {arch}/games/."
+    msg = (f"Installed {p}; starts when Hearthstone launches and exits when you quit it. "
+           f"Games go to {arch}/games/.")
     return msg + (f"\nlaunchctl said: {r.stderr.strip()}" if r.returncode else "")
 
 
@@ -224,14 +250,16 @@ def status(cfg: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["run", "sync", "install", "uninstall", "status"])
+    ap.add_argument("cmd", choices=["watch", "run", "sync", "install", "uninstall", "status"])
     ap.add_argument("--config", type=Path, default=HERE.parent.parent / "config.toml")
     ap.add_argument("--cfg-json", type=Path, help="(used by the launchd job)")
     ap.add_argument("--repo", type=Path, default=HERE.parent.parent)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     cfg = dict(DEFAULTS, **json.loads(a.cfg_json.read_text())) if a.cfg_json else load_cfg(a.config)
-    if a.cmd == "run":
+    if a.cmd == "watch":
+        watch(cfg)
+    elif a.cmd == "run":
         print("\n".join(run(cfg)) or "nothing new")
     elif a.cmd == "sync":
         print("\n".join(sync(cfg, a.repo)) or "no captured games yet")
