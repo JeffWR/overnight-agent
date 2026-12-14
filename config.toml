@@ -40,3 +40,37 @@ weights = { input = 1.0, output = 1.0, cache_creation = 1.0, cache_read = 0.1 }
 epsilon = 0.15                 # chance of trying a non-best model for a role (exploration)
 min_samples = 3                # passes a model needs before the tuner trusts its stats
 max_lessons = 12               # lessons kept per skill (oldest dropped)
+
+[hub]
+# Web dashboard for the automation system (python3 agent.py hub). Notion is the single
+# source of truth: agents write there, this builds a static page from a snapshot of it.
+timezone = "America/Los_Angeles"
+snapshot = "hub/data/snapshot.json"   # written by --fetch, read by the build (gitignored)
+output = "hub/site/index.html"        # one self-contained file: no server, no JS libraries
+notion_url = "https://app.notion.com/p/4363dc9b94b981a58c6ac075acc752e8"   # Command Center
+artifact_url = "https://claude.ai/artifact/WVYqDo6bbZyvoRneaFfhfZ"   # published copy (claude.ai, private)
+weeks_back = 12                       # weeks in the volume chart
+token_env = "NOTION_TOKEN"            # Notion internal-integration secret, read from the env
+
+# Notion data sources (collection ids). Property names are listed in hub/build.py.
+[hub.sources]
+sessions = "4323dc9b-94b9-81f0-914c-000b062f6e8d"    # Training Log (Strava sync writes it)
+weeks = "4333dc9b-94b9-8113-8173-000bd656f855"       # Weekly Plan (weekly coach writes it)
+issues = "4333dc9b-94b9-81d9-b91a-000b3621d3c4"      # Injuries & Issues
+posts = "4323dc9b-94b9-81c6-97c0-000bc0d9fac4"       # Content Pipeline
+reminders = "4363dc9b-94b9-8157-b323-000b49f944c4"   # Reminders & Tasks
+agents = "4363dc9b-94b9-81f4-8590-000be7cfedf1"      # Agents
+
+[[hub.races]]
+name = "Surf City Half Marathon"
+date = "2027-02-07"
+[[hub.races]]
+name = "OC Marathon"
+date = "2027-05-02"
+[[hub.races]]
+name = "IRONMAN 70.3 Santa Cruz"
+date = "2027-09-12"
+goal = "sub-5h"
+[[hub.races]]
+name = "Long Beach Marathon"
+date = "2027-10-03"

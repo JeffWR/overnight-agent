@@ -10,6 +10,7 @@
   python3 agent.py tune                           # learn from past runs, show changes
   python3 agent.py schedule --at 23:30 --share 50 # install the nightly job
   python3 agent.py skills                         # list installed skills
+  python3 agent.py hub --fetch                    # rebuild the web dashboard from Notion
 """
 from __future__ import annotations
 
@@ -172,6 +173,26 @@ def cmd_schedule(args, cfg):
         print("Add this line with `crontab -e` (cron is not tied to any session):\n" + line)
 
 
+def cmd_hub(args, cfg):
+    from hub import build, notion
+    hub = cfg["hub"]
+    snap_path = ROOT / hub["snapshot"]
+    if args.fetch:
+        notion.save(notion.fetch_snapshot(cfg), snap_path)
+        print(f"snapshot: {snap_path}")
+    if not snap_path.exists():
+        raise SystemExit(f"No snapshot at {snap_path}. Run with --fetch (needs {hub['token_env']}).")
+    from datetime import date
+    today = date.fromisoformat(args.date) if args.date else None
+    out = ROOT / hub["output"]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(build.build(json.loads(snap_path.read_text()), hub, today))
+    print(f"dashboard: {out}")
+    if args.open:
+        import webbrowser
+        webbrowser.open(out.as_uri())
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--config", default=str(ROOT / "config.toml"))
@@ -203,6 +224,11 @@ def main(argv=None):
     s = sub.add_parser("schedule"); s.add_argument("--at", default="23:30")
     s.add_argument("--share", type=float, default=50); s.add_argument("--dry-run", action="store_true")
     s.set_defaults(fn=cmd_schedule)
+    h = sub.add_parser("hub", help="build the web dashboard (hub/site/index.html) from a Notion snapshot")
+    h.add_argument("--fetch", action="store_true", help="pull a fresh snapshot from Notion first")
+    h.add_argument("--date", help="build as of this date (YYYY-MM-DD), default today")
+    h.add_argument("--open", action="store_true", help="open the page in the browser")
+    h.set_defaults(fn=cmd_hub)
 
     args = p.parse_args(argv)
     args.fn(args, load_config(Path(args.config)))
