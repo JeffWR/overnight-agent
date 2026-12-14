@@ -60,8 +60,18 @@ def parse_review(text: str) -> dict:
             "next_step": "", "parse_error": True}
 
 
+def _scope(skill, task: str):
+    """Which lessons apply to this task (skill.toml lessons_scope, e.g. the REPO line)."""
+    pat = skill.spec.get("lessons_scope")
+    if not pat:
+        return None
+    m = re.search(pat, task, re.M)
+    return m.group(1) if m else "-"
+
+
 def call_role(skill, role, meter, cfg, ws, tuner=None, model=None, **ctx):
     spec = skill.role(role)
+    ctx.update(skill.hook("context", ws, default={}) or {})   # skill-computed prompt parts
     model = model or (tuner.pick_model(skill, role) if tuner else spec.get("models", ["sonnet"])[0])
     res = run_claude(skill.prompt(role, **ctx), cwd=str(ws), model=model, cfg=cfg,
                      max_turns=spec.get("max_turns", 10),
@@ -114,8 +124,14 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
     best, stall, errors, stop = 0.0, 0, 0, "max_passes"
     comp_cost = tuner.get(skill.name, "compress_cost", 0.0)
     ctx = dict(task=task, pass_no=0, deliverable=skill.spec.get("deliverable", ""), notes="",
-               progress="", review="", lessons=tuner.lessons(skill.name), checks="[]",
+               progress="", review="", lessons=tuner.lessons(skill.name, _scope(skill, task)),
+               checks="[]",
                rules=rules)
+    # PREPARE: work a skill can do in code (clone, install, map the repo) costs no tokens
+    if hasattr(skill.module(), "prepare"):
+        t0 = time.time()
+        note = skill.hook("prepare", ws, task, default="prepare failed: the build step does setup")
+        log.write(kind="prepare", note=str(note)[:300], sec=round(time.time() - t0))
     passes = 0
     for n in range(1, a["max_passes"] + 1):
         meter.refresh()
@@ -159,9 +175,19 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
         # CHECK: free code checks, then a paid reviewer with a fresh pair of eyes
         checks = skill.run_checks(ws)
         ctx.update(checks=json.dumps(checks), notes=(ws / "NOTES.md").read_text())
-        chk, c_check, tok_check = call_role(skill, "check", meter, cfg, ws, **ctx)
-        review = parse_review(chk.text)
         checks_ok = all(c["ok"] for c in checks)
+        if not checks_ok and skill.role("check").get("skip_if_checks_fail"):
+            # Free checks already say it isn't done: don't pay a reviewer to say so too.
+            chk, c_check, tok_check = None, 0.0, 0.0
+            failing = [f"{c['check']}: {c['msg']}" for c in checks if not c["ok"]]
+            review = {"score": review["score"], "done": False, "issues": failing,
+                      "next_step": "Fix the failing automatic checks: " + "; ".join(failing)}
+        else:
+            chk, c_check, tok_check = call_role(skill, "check", meter, cfg, ws, **ctx)
+            review = parse_review(chk.text)
+        if build.error == "max_turns":
+            review["issues"] = ["last build hit its turn limit: commit and push smaller slices, "
+                                "and keep command output short"] + review["issues"]
         (ws / "review.json").write_text(json.dumps(review, indent=1))
 
         # REPORT: code, not Claude. One line per pass.
@@ -177,7 +203,9 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
             comp, c_comp, tok_comp = call_role(skill, "compress", meter, cfg, ws, **ctx)
             comp_cost = c_comp
 
-        calls = {"build": usage_row(build), "check": usage_row(chk)}
+        calls = {"build": usage_row(build)}
+        if chk is not None:
+            calls["check"] = usage_row(chk)
         if comp is not None:
             calls["compress"] = usage_row(comp)
         cost = c_build + c_check + c_comp
@@ -191,7 +219,7 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
                               and meter.source in ("stream", "oauth", "statusline_cache")
                               and real_after >= real_before else None),
                   notes_chars=notes_chars, notes_limit=notes_limit, probe=meter.source,
-                  build_ok=build.ok, error=build.error or chk.error or None, issues=review["issues"],
+                  build_ok=build.ok, error=build.error or (chk.error if chk else None) or None, issues=review["issues"],
                   calls=calls)
         passes += 1
         work = c_build + c_check            # smoothed estimate of the next pass (compress apart)
@@ -210,15 +238,22 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
                 stop = "stalled"; break
 
     # FINAL: always leave a readable summary and lessons for next time (skipped when no pass
-    # ran: there is nothing to summarise, and the call would only spend budget)
+    # ran: there is nothing to summarise, and the call would only spend budget). A skill can
+    # write it in code (final_in_code hook) when the run finished cleanly.
     if passes:
         ctx.update(stop_reason=stop, review=json.dumps(review, indent=1),
                    notes=(ws / "NOTES.md").read_text(), progress=(ws / "PROGRESS.md").read_text())
-        fin, c_fin, _ = call_role(skill, "final", meter, cfg, ws, **ctx)
-        lessons = re.findall(r"^LESSON:\s*(.+)$", fin.text, re.M)
-        tuner.add_lessons(skill.name, lessons + review["issues"][:2])
-        log.write(kind="final", skill=skill.name, stop=stop, cost=round(c_fin, 3), lessons=len(lessons),
-                  calls={"final": usage_row(fin)})
+        if skill.hook("final_in_code", ws, stop, review, default=False):
+            # Clean finish: the skill wrote the report from its own files, no Claude call.
+            log.write(kind="final", skill=skill.name, stop=stop, cost=0.0, lessons=0, in_code=True)
+        else:
+            fin, c_fin, _ = call_role(skill, "final", meter, cfg, ws, **ctx)
+            # Only the final step's LESSON lines are kept: reviewer issues are about one
+            # feature and were noise in every other build prompt.
+            lessons = re.findall(r"^LESSON:\s*(.+)$", fin.text, re.M)
+            tuner.add_lessons(skill.name, lessons, _scope(skill, task))
+            log.write(kind="final", skill=skill.name, stop=stop, cost=round(c_fin, 3),
+                      lessons=len(lessons), calls={"final": usage_row(fin)})
 
     summary = {"run_id": run_id, "workspace": str(ws), "stop": stop, "score": review["score"],
                "passes": passes,

@@ -126,6 +126,25 @@ Run `python3 agent.py usage` on your Mac to see which probe works for you. If it
 percentage, the budget is real; if not, the first run will tell you in `runs/*/log.jsonl`
 (`probe=stream` vs `probe=tokens`).
 
+## Where the tokens go (audit, 2026-12-14)
+
+Measured over 27 runs: about 90% of tokens are the build and check passes, and most of that
+is cache writes. Each tool output and file read is written into the prompt cache once. The
+prompt files, NOTES.md and lessons are under 2k tokens. So the savings come from fewer, quieter
+turns:
+
+- `prepare` hook (skills/code/checks.py): clone from a local mirror, reuse node_modules when
+  package-lock.json is unchanged, collect Jeff's last 30 hours of commits, and build a repo map.
+  All of this runs in Python and costs no tokens.
+- build.md: pipe noisy output through `tail`, read big files in parts, commit every slice.
+- check: Haiku with the diff already in its prompt, 6 turns. It is skipped when the free
+  checks fail (`skip_if_checks_fail`).
+- `final_in_code` hook: a clean "done" run writes MORNING.md from BRANCH.md with no Claude call.
+- Lessons are scoped per repo (`lessons_scope`), and reviewer issues are no longer saved as
+  lessons.
+- Each pass/final log record has `calls` with in/out/cache_write/cache_read per role:
+  `python3 tools/token_report.py` totals them.
+
 ## Safety
 
 Permissions are skipped, so Claude can run any command without asking. Limits in place:

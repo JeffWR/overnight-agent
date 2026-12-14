@@ -5,7 +5,12 @@ Adding a capability = adding a folder. No code in core/ names a specific skill.
 skills/<name>/
   skill.toml      roles, models, checks, deliverable
   *.md            prompt templates with {{placeholders}}
-  checks.py       optional: custom free code checks (def name(workspace: Path) -> (bool, str))
+  checks.py       optional: custom free code checks (def name(workspace: Path) -> (bool, str)),
+                  and optional hooks that let a skill do work in code instead of paying Claude:
+                    prepare(ws, task) -> str     before pass 1 (clone, install, map the repo)
+                    context(ws) -> dict          extra {{placeholders}} for every prompt
+                    final_in_code(ws, stop, review) -> bool
+                                                 write the final report itself; True = no Claude call
 """
 from __future__ import annotations
 
@@ -37,6 +42,29 @@ class Skill:
             # Standing orders from the CEO (ProjectHub HQ) apply to every role of every skill.
             text += "\n\n## Standing orders from Jeff (follow these)\n{{rules}}\n"
         return re.sub(r"\{\{(\w+)\}\}", lambda m: str(ctx.get(m.group(1), "")), text)
+
+    def module(self):
+        """The skill's checks.py as a module (loaded once), or None."""
+        if not hasattr(self, "_mod"):
+            self._mod = None
+            f = self.dir / "checks.py"
+            if f.exists():
+                spec = importlib.util.spec_from_file_location(f"{self.name}_checks", f)
+                self._mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(self._mod)
+        return self._mod
+
+    def hook(self, name: str, *args, default=None):
+        """Call an optional hook from checks.py. A missing or failing hook returns `default`,
+        so a broken hook only costs the savings, never the run."""
+        fn = getattr(self.module(), name, None)
+        if fn is None:
+            return default
+        try:
+            return fn(*args)
+        except Exception as e:      # noqa: BLE001 - hooks are best-effort by design
+            print(f"hook {self.name}.{name} failed: {e}", flush=True)
+            return default
 
     def run_checks(self, ws: Path) -> list[dict]:
         """Free, deterministic checks. Run before the (paid) reviewer sees the work."""
@@ -70,10 +98,7 @@ def _regex_count(skill, ws, c):
 
 
 def _python(skill, ws, c):
-    spec = importlib.util.spec_from_file_location(f"{skill.name}_checks", skill.dir / "checks.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return getattr(mod, c["func"])(ws)
+    return getattr(skill.module(), c["func"])(ws)
 
 
 _CHECKS = {"file_exists": _file_exists, "min_words": _min_words,

@@ -155,6 +155,87 @@ class MeterTests(unittest.TestCase):
         self.assertAlmostEqual(m.spent(), 0.5)
 
 
+def git(*args, cwd=None):
+    import subprocess
+    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True,
+                   env={**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                        "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"})
+
+
+class CodeSkillHooks(unittest.TestCase):
+    """The code skill does setup, diffs and clean-finish reports in Python (no tokens)."""
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        src = self.tmp / "src"
+        src.mkdir()
+        git("init", "-q", "-b", "main", cwd=src)
+        (src / "app.js").write_text("export function hello() {}\nexport const x = 1\n")
+        (src / "package-lock.json").write_text("{}")
+        git("add", ".", cwd=src)
+        git("commit", "-q", "-m", "first", cwd=src)
+        git("clone", "-q", "--bare", str(src), str(self.tmp / "origin.git"))
+        os.environ["CODE_SKILL_GIT_URL"] = str(self.tmp / "origin.git")
+        os.environ["PATH"] = "/nonexistent-npm:" + os.environ["PATH"]
+        from core import skills
+        self.skill = skills.load("code", ROOT / "skills")
+        self.ws = self.tmp / "workspace" / "run1"
+        self.ws.mkdir(parents=True)
+        (self.ws / "TASK.md").write_text("# Task\n\nREPO: me/app\nBASE: main\nBRANCH: overnight/f\n")
+
+    def tearDown(self):
+        os.environ.pop("CODE_SKILL_GIT_URL", None)
+
+    def test_prepare_context_and_final_in_code(self):
+        note = self.skill.hook("prepare", self.ws, "", default="failed")
+        self.assertIn("origin/main", note)
+        repo = self.ws / "repo"
+        self.assertIn("app.js (0.0 KB): hello, x", (self.ws / "REPOMAP.md").read_text())
+        self.assertNotIn("package-lock", (self.ws / "REPOMAP.md").read_text())
+        self.assertIn("first", (self.ws / "RECENT.md").read_text())
+        self.assertTrue((self.ws.parent / "_cache" / "me__app" / "mirror.git").exists())
+        # work on the branch, push it, and the reviewer's diff shows exactly that change
+        (repo / "app.js").write_text("export function hello() { return 1 }\n")
+        git("commit", "-qam", "feature", cwd=repo)
+        git("push", "-q", "-u", "origin", "overnight/f", cwd=repo)
+        ctx = self.skill.hook("context", self.ws, default={})
+        self.assertIn("return 1", ctx["diff"])
+        self.assertEqual(ctx["start"], "origin/main")
+        # clean finish: MORNING.md is written without a Claude call
+        (self.ws / "BRANCH.md").write_text("# F\nWorks. Try /f.\n")
+        self.assertTrue(self.skill.hook("final_in_code", self.ws, "done", {"score": 8, "issues": []}))
+        self.assertTrue((self.ws / "MORNING.md").read_text().startswith("KEEP overnight/f "))
+        self.assertFalse(self.skill.hook("final_in_code", self.ws, "budget", {"score": 8}))
+        # a second run reuses the mirror and lands on the existing branch
+        ws2 = self.ws.parent / "run2"
+        ws2.mkdir()
+        (ws2 / "TASK.md").write_text((self.ws / "TASK.md").read_text())
+        self.assertIn("already exists", self.skill.hook("prepare", ws2, "", default=""))
+
+    def test_lessons_are_scoped_per_repo(self):
+        from core.tuner import Tuner
+        cfg = tomllib.loads((ROOT / "config.toml").read_text())
+        t = Tuner(cfg, self.tmp)
+        t.add_lessons("code", ["svelte-check needs --threshold error"], "me/app")
+        t.add_lessons("code", ["strava tokens expire"], "me/other")
+        self.assertIn("svelte-check", t.lessons("code", "me/app"))
+        self.assertNotIn("strava", t.lessons("code", "me/app"))
+        self.assertEqual(loop._scope(self.skill, "REPO: me/app\nBASE: x"), "me/app")
+
+    def test_failing_checks_skip_the_paid_review(self):
+        cfg = make_env(self.tmp)
+        (self.tmp / "skills").unlink()
+        (self.tmp / "skills").symlink_to(ROOT / "skills")
+        s = loop.run("REPO: me/app\nBASE: main\nBRANCH: overnight/f", "code", cfg, share=30,
+                     root=self.tmp)
+        recs = [json.loads(l) for l in
+                (self.tmp / "runs" / s["run_id"] / "log.jsonl").read_text().splitlines()]
+        passes = [r for r in recs if r["kind"] == "pass"]
+        self.assertTrue(passes)
+        self.assertNotIn("check", passes[0]["calls"])        # BRANCH.md missing -> no reviewer
+        self.assertTrue(any("BRANCH.md" in i for i in passes[0]["issues"]))
+        self.assertEqual(s["stop"], "stalled")
+
+
 class StreamParsing(unittest.TestCase):
     def test_usage_survives_a_missing_result_event(self):
         from core.claude import parse_stream

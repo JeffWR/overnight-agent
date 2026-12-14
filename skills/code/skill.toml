@@ -2,6 +2,7 @@ name = "code"
 description = "Build a feature in a GitHub repo and push it to its own branch for review (BRANCH.md)."
 deliverable = "BRANCH.md"
 done_score = 8
+lessons_scope = '^REPO:\s*(\S+)'   # lessons learned on one repo are only shown for that repo
 
 # The task text must contain three lines:
 #   REPO: owner/name      BASE: branch to start from      BRANCH: overnight/<feature>
@@ -18,10 +19,11 @@ disallowed_tools = ["Bash(rm -rf /:*)", "Bash(sudo:*)", "Bash(git push --force:*
 
 [roles.check]
 prompt = "check.md"
-models = ["sonnet"]
-max_turns = 12
+models = ["haiku"]             # the diff is in its prompt, so it reads little; haiku costs ~0.6x
+max_turns = 6
+skip_if_checks_fail = true     # free checks already failing: no paid review this pass
 allowed_tools = ["Read", "Glob", "Grep", "Bash(git -C repo log:*)", "Bash(git -C repo diff:*)",
-                 "Bash(git -C repo status:*)"]
+                 "Bash(git -C repo status:*)", "Bash(git -C repo show:*)"]
 
 [roles.compress]
 prompt = "compress.md"

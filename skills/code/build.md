@@ -14,17 +14,36 @@ Lessons from earlier runs: {{lessons}}
 ## Working memory (NOTES.md)
 {{notes}}
 
+## Already done for you (by code, before this pass)
+{{setup}}
+./repo is cloned, on BRANCH, and node_modules is installed when that line says so: don't
+clone again or re-run `npm ci` unless you change package.json.
+
+Commits in the last 30 hours (Jeff's day): {{recent}}
+
+Repo map (tracked files, size, top-level names). Use it instead of listing or opening files
+to find your way; open only the files you change or need to copy patterns from:
+{{repomap}}
+
+## Keep it cheap (every tool output is paid for, every turn)
+- Pipe noisy commands: `npm run build 2>&1 | tail -30`, `npx svelte-check --threshold error
+  2>&1 | tail -30`, `npm ci --silent`. Never print a whole log, lockfile or node_modules path.
+- Read big files in parts (Read with offset/limit, or Grep for the lines you need), not whole.
+- Don't re-read a file you just wrote or re-run a check that just passed.
+- Commit and push after every slice that builds (every ~15 tool calls), not only at the end:
+  a pass that hits its turn limit keeps what was pushed and loses everything else.
+
 ## Git rules (hard)
-- Take REPO, BASE and BRANCH from the task. If ./repo is missing:
+- Take REPO, BASE and BRANCH from the task. Only if ./repo is missing (setup failed):
   `git clone https://github.com/<REPO>.git repo`, then in repo pick the starting point:
   if `git merge-base --is-ancestor origin/<BASE> origin/main` succeeds (BASE was merged),
   start from `origin/main`; otherwise from `origin/<BASE>` and then `git merge origin/main`
   so Jeff's latest main is included. `git checkout <BRANCH>` instead if it already exists on origin.
 
 ## First pass only: check what Jeff did today
-Jeff works on this repo by day too. Before writing code, run in repo:
-`git fetch --all --prune` and `git log --all --since=30.hours --format='%h %an %ad %s' --date=short`,
-and look at what those commits changed (`git show --stat <sha>`). Then decide and record in NOTES.md:
+Jeff works on this repo by day too. His last 30 hours of commits are listed above; for any that
+look related, look at what they changed (`git -C repo show --stat <sha> | head -40`).
+Then decide and record in NOTES.md:
 - the feature already exists (in main or one of his branches): write BRANCH.md whose first line
   is `SKIP: covered by <branch or sha>` with a short note, push nothing, and stop;
 - he built part of it or changed the structure (routes, tables, file layout, naming): build on

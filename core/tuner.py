@@ -9,7 +9,9 @@ What it learns, all from runs/*/log.jsonl:
   reserve            what final reports actually cost, so the last report always fits
   compress_every     how fast NOTES.md grows, so compression runs only as often as needed
   window_tokens      tokens per 5-hour window, calibrated from real % readings
-  lessons            reviewer issues and final-report lessons, deduplicated and capped
+  lessons            final-report lessons, deduplicated and capped. A skill can scope them
+                     (skill.toml lessons_scope = a regex on the task, e.g. the REPO line) so a
+                     ProjectHub build never reads lessons learned on another repo.
 """
 from __future__ import annotations
 
@@ -51,23 +53,37 @@ class Tuner:
     def get(self, skill: str, key: str, default):
         return self.skill_state(skill).get(key, default)
 
-    def lessons(self, skill: str) -> str:
+    def lessons(self, skill: str, scope: str | None = None) -> str:
         p = self.state_dir / "lessons" / f"{skill}.md"
-        return p.read_text() if p.exists() else "(none yet)"
+        if not p.exists():
+            return "(none yet)"
+        lines = p.read_text().splitlines()
+        if scope is not None:
+            tag = f"- [{scope}] "
+            lines = ["- " + l[len(tag):] for l in lines if l.startswith(tag)]
+        return "\n".join(lines) + "\n" if lines else "(none yet)"
 
     # ------------------------------------------------------------ writing
-    def add_lessons(self, skill: str, new: list[str]):
+    def add_lessons(self, skill: str, new: list[str], scope: str | None = None):
         p = self.state_dir / "lessons" / f"{skill}.md"
         p.parent.mkdir(parents=True, exist_ok=True)
         have = [l[2:].strip() for l in (p.read_text().splitlines() if p.exists() else [])
                 if l.startswith("- ")]
+        tag = f"[{scope}] " if scope is not None else ""
         seen = {_norm(l) for l in have}
         for l in new:
+            l = tag + l.strip() if l else ""
             if l and _norm(l) not in seen:
-                have.append(l.strip())
+                have.append(l)
                 seen.add(_norm(l))
-        have = have[-self.cfg["tuning"]["max_lessons"]:]
-        p.write_text("".join(f"- {l}\n" for l in have))
+        cap = self.cfg["tuning"]["max_lessons"]      # per scope, oldest dropped first
+        keep, count = [], {}
+        for l in reversed(have):
+            key = l[:l.index("] ") + 1] if l.startswith("[") and "] " in l else ""
+            count[key] = count.get(key, 0) + 1
+            if count[key] <= cap:
+                keep.append(l)
+        p.write_text("".join(f"- {l}\n" for l in reversed(keep)))
 
     def update(self) -> list[str]:
         """Recompute everything from all logs. Returns human-readable changes."""
@@ -80,7 +96,7 @@ class Tuner:
                     passes.setdefault(rec["skill"], []).append(rec)
                     if rec.get("real_delta") and rec.get("tokens"):
                         calib.append((rec["tokens"], rec["real_delta"]))
-                elif rec["kind"] == "final" and rec["cost"] <= 25:
+                elif rec["kind"] == "final" and rec["cost"] <= 25 and not rec.get("in_code"):
                     # Learned 2026-12-14: a final logged at 97 points was the whole window
                     # (first reading of a run), not its cost. A summary call never costs 25.
                     finals.setdefault(rec["skill"], []).append(rec["cost"])
