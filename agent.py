@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from core import detach, hub, loop, skills  # noqa: E402
+from core import detach, hub, loop, skills, strava  # noqa: E402
 from core.budget import Meter  # noqa: E402
 from core.tuner import Tuner  # noqa: E402
 
@@ -281,6 +281,38 @@ def _hub_install(cfg, args):
         print("Add this line with `crontab -e`:\n" + line)
 
 
+# ---------------------------------------------------------------- strava
+def cmd_strava(args, cfg):
+    conf = strava.load_conf()
+    if not conf:
+        raise SystemExit(
+            f"No Strava config found at {strava.CONF}.\n"
+            "Create it with client_id, client_secret and refresh_token.\n"
+            "Get them at https://www.strava.com/settings/api (create an app, authorise it).")
+    client = strava.StravaClient(conf)
+    if args.action == "auth":
+        try:
+            client._ensure_token()
+        except strava.StravaError as e:
+            raise SystemExit(f"Strava auth failed: {e}")
+        strava.save_conf(client.conf)
+        print(f"Authenticated. Token expires at {int(client._expires_at)}. Saved to {strava.CONF}.")
+    elif args.action == "pull":
+        days = args.days
+        print(f"Pulling activities for the last {days} days...", flush=True)
+        try:
+            activities = client.pull_activities(days=days)
+        except strava.StravaError as e:
+            raise SystemExit(f"Strava pull failed: {e}")
+        strava.save_conf(client.conf)   # cache refreshed token
+        out = ROOT / "data" / "strava" / "activities.jsonl"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("w") as f:
+            for a in activities:
+                f.write(json.dumps(a) + "\n")
+        print(f"Wrote {len(activities)} activities to {out}.")
+
+
 # ---------------------------------------------------------------- other
 def cmd_usage(args, cfg):
     tuner = Tuner(cfg, ROOT)
@@ -414,6 +446,10 @@ def main(argv=None):
     h.add_argument("--nohup", action="store_true", help="tick: start runs with setsid, not launchd")
     h.add_argument("--dry-run", action="store_true")
     h.set_defaults(fn=cmd_hub)
+    sv = sub.add_parser("strava", help="pull Strava activities (~/.config/overnight-agent/strava.json)")
+    sv.add_argument("action", choices=["auth", "pull"])
+    sv.add_argument("--days", type=int, default=60, help="pull: days of history (default 60)")
+    sv.set_defaults(fn=cmd_strava)
 
     args = p.parse_args(argv)
     cfg = load_config(Path(args.config))
