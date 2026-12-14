@@ -13,6 +13,8 @@
   python3 agent.py hq connect --url .. --key .. --token ..   # link to project-hubs.com/hq
   python3 agent.py hq install                    # check the HQ for orders every 10 min
   python3 agent.py hq tick | status              # one check-in now / what the link sees
+  python3 agent.py brief                         # write today's morning brief (and post to HQ)
+  python3 agent.py brief --schedule --at 06:30   # run the brief daily at 6:30 AM via launchd
 """
 from __future__ import annotations
 
@@ -370,6 +372,79 @@ def cmd_schedule(args, cfg):
         print("Add this line with `crontab -e` (cron is not tied to any session):\n" + line)
 
 
+LABEL_BRIEF = "com.overnight-agent.brief"
+
+
+def cmd_brief(args, cfg):
+    import datetime
+    from tools.brief_inputs import gather
+
+    today = datetime.date.fromisoformat(args.date) if args.date else datetime.date.today()
+
+    if args.schedule:
+        _brief_schedule(cfg, args)
+        return
+
+    link = _hub_link()
+    print(f"Gathering inputs for {today} …", flush=True)
+    try:
+        inputs = gather(root=ROOT, hub_link=link, today=today)
+    except Exception as e:
+        print(f"warning: brief inputs partially failed: {e}")
+        inputs = {"date": str(today), "calendar": {"events": [], "error": str(e)},
+                  "training": {"recent_activities": []}, "hq": {}, "overnight_runs": []}
+
+    inputs_json = __import__("json").dumps(inputs, indent=2)
+    task = (f"Write the morning brief for {today}. "
+            "Read brief_inputs.json (already in this workspace) for all inputs.")
+
+    if args.dry_run:
+        print(inputs_json)
+        return
+
+    s = loop.run(task, "brief", cfg, share=args.share, unit=args.unit,
+                 max_hours=args.hours, setup_files={"brief_inputs.json": inputs_json})
+    ws = __import__("pathlib").Path(s["workspace"])
+    brief_path = ws / "brief.md"
+    if brief_path.exists():
+        print(f"\n--- brief.md ---\n{brief_path.read_text()}\n---")
+
+    if link and not args.no_post and brief_path.exists():
+        title = f"Daily brief {today}"
+        try:
+            link.post_brief(title, brief_path.read_text())
+            print(f"Posted to HQ as '{title}'.")
+        except hub.HubError as e:
+            print(f"Could not post to HQ: {e}")
+
+    print(__import__("json").dumps(s, indent=2))
+
+
+def _brief_schedule(cfg, args):
+    hh, mm = (int(x) for x in args.at.split(":"))
+    cmd = [sys.executable, str(ROOT / "agent.py"), "brief"]
+    log = ROOT / cfg["agent"]["runs_dir"] / "brief.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    if platform.system() == "Darwin":
+        plist = Path.home() / f"Library/LaunchAgents/{LABEL_BRIEF}.plist"
+        body = detach.launchd_plist(
+            ROOT, LABEL_BRIEF, cmd, log, detach.detached_env(cfg),
+            "<key>StartCalendarInterval</key>\n  <dict><key>Hour</key><integer>"
+            f"{hh}</integer><key>Minute</key><integer>{mm}</integer></dict>")
+        if args.dry_run:
+            print(body); return
+        plist.parent.mkdir(parents=True, exist_ok=True)
+        plist.write_text(body)
+        err = detach.launchctl_load(plist, LABEL_BRIEF)
+        print(f"wrote and loaded {plist}" + (f"\nlaunchctl said: {err}" if err else "") +
+              f"\nMorning brief runs daily at {hh:02d}:{mm:02d} under launchd.\n"
+              f"Undo: launchctl bootout gui/{os.getuid()}/{LABEL_BRIEF} && rm {plist}")
+    else:
+        line = (f"{mm} {hh} * * * cd {ROOT} && {detach.DETACHED_ENV}=1 "
+                f"{sys.executable} {ROOT / 'agent.py'} brief >> {log} 2>&1")
+        print("Add this line with `crontab -e`:\n" + line)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--config", default=str(ROOT / "config.toml"))
@@ -414,6 +489,13 @@ def main(argv=None):
     h.add_argument("--nohup", action="store_true", help="tick: start runs with setsid, not launchd")
     h.add_argument("--dry-run", action="store_true")
     h.set_defaults(fn=cmd_hub)
+    br = sub.add_parser("brief", help="write (and optionally post) the morning brief")
+    br.add_argument("--date", help="YYYY-MM-DD (default: today)")
+    br.add_argument("--no-post", action="store_true", help="skip posting to HQ")
+    br.add_argument("--dry-run", action="store_true", help="print gathered inputs, skip Claude call")
+    br.add_argument("--schedule", action="store_true", help="install a launchd/cron job at --at time")
+    br.add_argument("--at", default="06:30", help="schedule time HH:MM (default: 06:30)")
+    budget_flags(br); br.set_defaults(fn=cmd_brief)
 
     args = p.parse_args(argv)
     cfg = load_config(Path(args.config))

@@ -75,6 +75,13 @@ class Hub:
                                       "p_status": status, "p_summary": summary, "p_body": body,
                                       "p_spent": spent, "p_stop": stop})
 
+    def post_brief(self, title: str, body: str):
+        """Post a free-standing report (no order) to HQ — used by the morning brief."""
+        if len(body) > BODY_MAX:
+            body = body[:BODY_MAX] + "\n\n[cut: full brief is on the computer]"
+        self._rpc("hq_agent_post_brief", {"p_token": self.token,
+                                          "p_title": title, "p_body": body})
+
 
 # ------------------------------------------------------------------ pure helpers
 def rules_text(rules: list[dict], agent_id: str | None = None) -> str:

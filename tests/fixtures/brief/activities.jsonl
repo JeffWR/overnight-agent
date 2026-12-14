@@ -1,0 +1,4 @@
+{"id": 1001, "type": "Run", "name": "Easy Tuesday run", "start_date": "2026-12-14T07:30:00Z", "distance": 8200, "moving_time": 2520, "average_heartrate": 138, "suffer_score": 45}
+{"id": 1000, "type": "Swim", "name": "Pool session", "start_date": "2026-12-13T06:00:00Z", "distance": 3000, "moving_time": 3600, "average_heartrate": 145, "suffer_score": 55}
+{"id": 999, "type": "Ride", "name": "Long ride", "start_date": "2026-12-07T09:00:00Z", "distance": 120000, "moving_time": 14400, "average_heartrate": 150, "weighted_average_watts": 185}
+{"id": 998, "type": "Run", "name": "Old run", "start_date": "2026-12-01T07:00:00Z", "distance": 10000, "moving_time": 3000, "average_heartrate": 140}
