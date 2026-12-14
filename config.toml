@@ -50,3 +50,4 @@ archive_dir = "~/hsbg-archive"                # raw logs + parsed games; NOT und
 player = "Tourist"                            # your BattleTag name, before the #
 poll_sec = 60                                 # while Hearthstone runs, check this often
 idle_sec = 300                                # a log untouched this long = no game in progress
+raw_keep_months = 6                           # keep compressed raw logs this many months (games are kept forever)

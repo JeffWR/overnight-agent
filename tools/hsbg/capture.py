@@ -14,11 +14,13 @@ only the last few, so games are lost unless something copies them. This tool doe
 Nothing runs while you're not playing. launchd watches the Logs folder, and Hearthstone adds a
 folder there each time it launches, which starts `watch`. `watch` does a capture pass every
 [hsbg].poll_sec while Hearthstone is running, one last pass after you quit, then exits.
-Each pass re-reads any log that changed and writes every
-game that is over (you won, died or conceded) to <archive>/games/<date>.json, so a game shows
-up within one interval of ending, even while Hearthstone stays open. Once a log has been quiet
-for idle_sec, a gzipped copy goes to <archive>/raw/. Re-running is safe: games are keyed
-by date + start time, so nothing is duplicated.
+Each pass re-reads any log that changed and adds every
+game that is over (you won, died or conceded) to <archive>/games-<year>.jsonl: one compact line
+per game, one file per year. Once a log is final (Hearthstone quit, or quiet for idle_sec), its
+GameState lines (all the parser needs, about a tenth of the log) are appended to
+<archive>/raw-<YYYY-MM>.log.gz, one file per month; months older than raw_keep_months are
+deleted. Re-running is safe: games are keyed by date + start time, and the raw file only
+gets the part of a log it hasn't seen.
 
 macOS privacy: a launchd job can't read ~/Desktop, ~/Documents or ~/Downloads. So `install`
 copies this script and powerlog.py to <archive>/bin/ and the job runs from there; it only
@@ -46,7 +48,7 @@ import powerlog  # noqa: E402  (copied next to this file by `install`)
 
 LABEL = "com.overnight-agent.hsbg-capture"
 DEFAULTS = {"logs_dir": "/Applications/Hearthstone/Logs", "archive_dir": "~/hsbg-archive",
-            "player": "Tourist", "poll_sec": 60, "idle_sec": 300}
+            "player": "Tourist", "poll_sec": 60, "idle_sec": 300, "raw_keep_months": 6}
 FOLDER = re.compile(r"Hearthstone_(\d{4})_(\d{2})_(\d{2})_(\d{2})_(\d{2})_(\d{2})")
 
 
@@ -86,15 +88,82 @@ def key(g: dict) -> str:
     return f"{g.get('date', '')} {g['start']}"
 
 
+def read_games(path: Path) -> dict:
+    """games-<year>.jsonl: one compact JSON game per line, keyed by date + start time."""
+    if not path.exists():
+        return {}
+    return {key(g): g for g in map(json.loads, path.read_text().splitlines()) if g}
+
+
 def merge(path: Path, games: list[dict]) -> int:
-    """Add games to a day file, replacing same-key records. Returns how many were new."""
-    have = json.loads(path.read_text()) if path.exists() else []
-    by = {key(g): g for g in have}
+    """Add games to a year file, replacing same-key records. Returns how many were new."""
+    by = read_games(path)
     new = sum(1 for g in games if key(g) not in by)
     by.update({key(g): g for g in games})
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(sorted(by.values(), key=key), indent=1))
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text("".join(json.dumps(by[k], separators=(",", ":")) + "\n" for k in sorted(by)))
+    tmp.replace(path)
     return new
+
+
+def year_file(d: str) -> str:
+    return f"games-{d[:4]}.jsonl"
+
+
+def append_raw(arch: Path, log: Path, start: datetime, offset: int) -> int:
+    """Append the not-yet-archived part of a log to raw-<YYYY-MM>.log.gz, keeping only the
+    GameState lines the parser reads (about a tenth of the file). gzip allows appending."""
+    raw = arch / f"raw-{start:%Y-%m}.log.gz"
+    with log.open("rb") as src, gzip.open(raw, "ab") as dst:
+        src.seek(offset)
+        if offset == 0:
+            dst.write(f"=== {log.parent.name}\n".encode())
+        for line in src:
+            if b"GameState.DebugPrint" in line:
+                dst.write(line)
+        return src.tell()
+
+
+def prune(arch: Path, cfg: dict) -> list[str]:
+    """Delete monthly raw files older than raw_keep_months, and keep capture.log short."""
+    out, keep = [], int(cfg.get("raw_keep_months", 6))
+    today = date.today()
+    cutoff = (today.year * 12 + today.month - 1) - keep
+    for f in arch.glob("raw-*.log.gz"):
+        m = re.match(r"raw-(\d{4})-(\d{2})", f.name)
+        if m and int(m.group(1)) * 12 + int(m.group(2)) - 1 < cutoff:
+            f.unlink()
+            out.append(f"pruned {f.name}")
+    logf = arch / "capture.log"
+    if logf.exists():
+        lines = logf.read_text().splitlines()
+        if len(lines) > 500:
+            logf.write_text("\n".join(lines[-300:]) + "\n")
+    return out
+
+
+def migrate(arch: Path) -> None:
+    """Fold the first version's per-day games/*.json and per-session raw/*.gz into the new
+    year and month files, then remove the old ones."""
+    for f in sorted((arch / "games").glob("*.json")):
+        gs = json.loads(f.read_text())
+        for g in gs:
+            g.setdefault("date", f.stem)
+        merge(arch / year_file(f.stem), gs)
+        f.unlink()
+    for f in sorted((arch / "raw").glob("*.Power.log.gz")):
+        m = FOLDER.search(f.name)
+        month = f"{m.group(1)}-{m.group(2)}" if m else datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m")
+        with gzip.open(f, "rb") as src, gzip.open(arch / f"raw-{month}.log.gz", "ab") as dst:
+            dst.write(f"=== {f.name.split('.')[0]}\n".encode())
+            for line in src:
+                if b"GameState.DebugPrint" in line:
+                    dst.write(line)
+        f.unlink()
+    for d in ("games", "raw"):
+        if (arch / d).is_dir() and not any((arch / d).iterdir()):
+            (arch / d).rmdir()
 
 
 def hearthstone_running() -> bool:
@@ -107,21 +176,23 @@ def watch(cfg: dict, running=hearthstone_running, sleep=time.sleep) -> None:
     import fcntl
     arch = Path(os.path.expanduser(cfg["archive_dir"]))
     arch.mkdir(parents=True, exist_ok=True)
-    lock = (arch / "watch.lock").open("w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        return                                         # another watch is already running
-    while running():
-        run(cfg)
-        sleep(float(cfg["poll_sec"]))
-    run(cfg, closed=True)                              # Hearthstone quit: logs are final
+    with (arch / "watch.lock").open("w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return                                     # another watch is already running
+        while running():
+            run(cfg)
+            sleep(float(cfg["poll_sec"]))
+        run(cfg, closed=True)                          # Hearthstone quit: logs are final
 
 
 def run(cfg: dict, now: float | None = None, closed: bool = False) -> list[str]:
     now = now or time.time()
     logs_dir = Path(os.path.expanduser(cfg["logs_dir"]))
     arch = Path(os.path.expanduser(cfg["archive_dir"]))
+    arch.mkdir(parents=True, exist_ok=True)
+    migrate(arch)
     state_p = arch / "state.json"
     state = json.loads(state_p.read_text()) if state_p.exists() else {}
     out = []
@@ -129,30 +200,28 @@ def run(cfg: dict, now: float | None = None, closed: bool = False) -> list[str]:
         st = log.stat()
         sig = f"{st.st_size}:{int(st.st_mtime)}"
         name = log.parent.name if log.parent != logs_dir else f"Power_{int(st.st_mtime)}"
-        if state.get(name) == sig:
+        rec = state.get(name)
+        rec = rec if isinstance(rec, dict) else {"sig": rec, "offset": st.st_size if rec else 0}
+        if rec.get("sig") == sig:
             continue                                   # unchanged since last capture
         idle = closed or now - st.st_mtime >= float(cfg["idle_sec"])
         start = session_start(log)
-        # Save only games that are over (you won, died or conceded, or a new game began).
-        # A game still being played is picked up on a later run.
+        # Save only games that are over (you won, died or conceded). A game still being
+        # played is picked up on a later pass.
         games = [g for g in powerlog.parse(str(log), cfg["player"])
                  if g.get("ended") and g.get("placement")]
-        raw = arch / "raw" / f"{name}.Power.log.gz"
-        by_day: dict[str, list] = {}
+        by_year: dict[str, list] = {}
         for g in games:
             g["date"] = game_date(start, g["start"]).isoformat()
-            g["source"] = raw.name
-            by_day.setdefault(g["date"], []).append(g)
-        new = sum(merge(arch / "games" / f"{d}.json", gs) for d, gs in by_day.items())
+            by_year.setdefault(year_file(g["date"]), []).append(g)
+        new = sum(merge(arch / f, gs) for f, gs in by_year.items())
         if idle:
-            # Hearthstone is closed or idle: keep a compressed copy of the whole log and mark
-            # it done. While you're playing, the log keeps growing, so it's re-read next pass.
-            raw.parent.mkdir(parents=True, exist_ok=True)
-            with log.open("rb") as src, gzip.open(raw, "wb") as dst:
-                shutil.copyfileobj(src, dst)
-            state[name] = sig
+            # Hearthstone is closed or idle: append the new part of the log to this month's
+            # raw file and mark it done. While you're playing, it's re-read next pass.
+            rec = {"sig": sig, "offset": append_raw(arch, log, start, int(rec.get("offset") or 0))}
+            state[name] = rec
         out.append(f"{name}: {len(games)} finished games, {new} new")
-    arch.mkdir(parents=True, exist_ok=True)
+    out += prune(arch, cfg)
     state_p.write_text(json.dumps(state, indent=1))
     stamp = datetime.fromtimestamp(now).isoformat(timespec="seconds")
     with (arch / "capture.log").open("a") as fh:
@@ -162,22 +231,16 @@ def run(cfg: dict, now: float | None = None, closed: bool = False) -> list[str]:
 
 
 def sync(cfg: dict, repo: Path) -> list[str]:
-    """Copy captured games into the repo's data/hsbg/games/ and refresh the readable .md."""
+    """Merge captured games into the repo's data/hsbg/games/games-<year>.jsonl."""
     arch = Path(os.path.expanduser(cfg["archive_dir"]))
+    migrate(arch)
     out = []
-    for f in sorted((arch / "games").glob("*.json")):
+    for f in sorted(arch.glob("games-*.jsonl")):
         dest = repo / "data" / "hsbg" / "games" / f.name
-        before = len(json.loads(dest.read_text())) if dest.exists() else 0
-        games = json.loads(f.read_text())
-        if dest.exists():     # older day files have no "date"; tag them so keys line up
-            old = json.loads(dest.read_text())
-            for g in old:
-                g.setdefault("date", f.stem)
-            dest.write_text(json.dumps(old, indent=1))
-        merge(dest, games)
-        merged = json.loads(dest.read_text())
-        powerlog.write(merged, dest.with_suffix(""))
-        out.append(f"{f.name}: {len(merged) - before} new, {len(merged)} total")
+        before = len(read_games(dest))
+        merge(dest, list(read_games(f).values()))
+        total = len(read_games(dest))
+        out.append(f"{f.name}: {total - before} new, {total} total")
     return out
 
 
@@ -220,7 +283,7 @@ def install(cfg: dict, dry_run=False) -> str:
     subprocess.run(["launchctl", "bootout", f"gui/{uid}/{LABEL}"], capture_output=True)
     r = subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", str(p)], capture_output=True, text=True)
     msg = (f"Installed {p}; starts when Hearthstone launches and exits when you quit it. "
-           f"Games go to {arch}/games/.")
+           f"Games go to {arch}/games-<year>.jsonl.")
     return msg + (f"\nlaunchctl said: {r.stderr.strip()}" if r.returncode else "")
 
 
@@ -235,9 +298,13 @@ def uninstall() -> str:
 def status(cfg: dict) -> str:
     arch = Path(os.path.expanduser(cfg["archive_dir"]))
     L = [f"archive: {arch}"]
-    for f in sorted((arch / "games").glob("*.json")):
-        gs = json.loads(f.read_text())
-        L.append(f"  {f.stem}: {len(gs)} games, places " + " ".join(str(g['placement']) for g in gs))
+    for f in sorted(arch.glob("*.jsonl")) + sorted(arch.glob("raw-*.log.gz")):
+        L.append(f"  {f.name}: {f.stat().st_size / 1e6:.2f} MB")
+    for f in sorted(arch.glob("games-*.jsonl")):
+        days: dict[str, list] = {}
+        for g in read_games(f).values():
+            days.setdefault(g["date"], []).append(str(g["placement"]))
+        L += [f"  {d}: {len(p)} games, places {' '.join(p)}" for d, p in sorted(days.items())]
     logf = arch / "capture.log"
     if logf.exists():
         L.append("last runs:\n  " + "\n  ".join(logf.read_text().splitlines()[-5:]))
