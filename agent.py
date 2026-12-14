@@ -120,6 +120,13 @@ def _queue_run(args, cfg, q):
             if hid and link:
                 _hub_try(link.report, hid, "failed", summary=f"Run crashed: {str(e)[:200]}")
             continue
+        if not s.get("passes"):
+            # Nothing ran (budget or window full before the first pass): keep it for later.
+            t.update(status="pending", last_try=s)
+            QUEUE.write_text(json.dumps(q, indent=2))
+            if hid and link:
+                _hub_try(link.report, hid, "queued", summary=f"Not started: {s['stop']}")
+            continue
         t.update(status="done" if s["stop"] == "done" else "partial", result=s)
         left -= s["spent"]
         QUEUE.write_text(json.dumps(q, indent=2))

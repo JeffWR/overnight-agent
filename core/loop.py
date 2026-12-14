@@ -68,9 +68,13 @@ def call_role(skill, role, meter, cfg, ws, tuner=None, model=None, **ctx):
                      allowed_tools=spec.get("allowed_tools"),
                      disallowed_tools=spec.get("disallowed_tools"),
                      max_usd=spec.get("max_usd") if cfg["budget"]["unit"] == "usd" else None)
-    before = meter.spent()
+    before, blind = meter.spent(), not meter.segments
     tokens = meter.observe(res)
     meter.refresh()          # real reading right after the call, so its cost is measured, not guessed
+    if blind and meter.segments and meter.per_window:
+        # Learned 2026-12-14: with no reading before this call, the first reading is the whole
+        # window (everyone's use), not this call's cost. Charge the call its token estimate.
+        return res, meter._tok_pct(tokens), tokens
     return res, max(0.0, meter.spent() - before), tokens
 
 
@@ -112,6 +116,7 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
     ctx = dict(task=task, pass_no=0, deliverable=skill.spec.get("deliverable", ""), notes="",
                progress="", review="", lessons=tuner.lessons(skill.name), checks="[]",
                rules=rules)
+    passes = 0
     for n in range(1, a["max_passes"] + 1):
         meter.refresh()
         if time.time() > deadline:
@@ -119,20 +124,26 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
         upcoming = pass_cost + (comp_cost if n % compress_every == 0 else 0)
         if meter.remaining() - reserve < upcoming:
             reset = meter.resets_at()
-            if meter.per_window and b.get("wait_for_reset") and reset and reset < deadline - 1800:
+            # Learned 2026-12-14: a 1.5-hour task limit made every task stop instead of waiting
+            # for the reset, so 7 of 8 features never started. Wait if the reset is within 5.5 h.
+            if meter.per_window and b.get("wait_for_reset") and reset and reset - time.time() < 5.5 * 3600:
                 # This window's share is used up; the next window brings a fresh share.
                 log.write(kind="wait", reason="window_share_used",
                           spent_this_window=round(meter.spent_this_window(), 2),
                           until=datetime.fromtimestamp(reset).isoformat(timespec="minutes"))
-                time.sleep(max(0, reset - time.time()) + 120)
+                slept = max(0, reset - time.time()) + 120
+                time.sleep(slept)
+                deadline += slept          # waiting for a reset doesn't use up the task's hours
                 meter.refresh()
                 continue
             stop = "budget"; break
         if unit == "window_pct" and meter.window_full():
             reset = meter.resets_at()
-            if b.get("wait_for_reset") and reset and reset < deadline:
+            if b.get("wait_for_reset") and reset and reset - time.time() < 5.5 * 3600:
                 log.write(kind="wait", until=datetime.fromtimestamp(reset).isoformat(timespec="minutes"))
-                time.sleep(max(0, reset - time.time()) + 60)
+                slept = max(0, reset - time.time()) + 60
+                time.sleep(slept)
+                deadline += slept
                 meter.rejected = False
                 continue
             stop = "window_full"; break
@@ -178,6 +189,7 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
                               and real_after >= real_before else None),
                   notes_chars=notes_chars, notes_limit=notes_limit, probe=meter.source,
                   build_ok=build.ok, error=build.error or chk.error or None, issues=review["issues"])
+        passes += 1
         work = c_build + c_check            # smoothed estimate of the next pass (compress apart)
         pass_cost = 0.5 * pass_cost + 0.5 * work if pass_cost else work
 
@@ -193,15 +205,18 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
             if stall >= a["stall_passes"]:
                 stop = "stalled"; break
 
-    # FINAL: always leave a readable summary and lessons for next time
-    ctx.update(stop_reason=stop, review=json.dumps(review, indent=1),
-               notes=(ws / "NOTES.md").read_text(), progress=(ws / "PROGRESS.md").read_text())
-    fin, c_fin, _ = call_role(skill, "final", meter, cfg, ws, **ctx)
-    lessons = re.findall(r"^LESSON:\s*(.+)$", fin.text, re.M)
-    tuner.add_lessons(skill.name, lessons + review["issues"][:2])
-    log.write(kind="final", skill=skill.name, stop=stop, cost=round(c_fin, 3), lessons=len(lessons))
+    # FINAL: always leave a readable summary and lessons for next time (skipped when no pass
+    # ran: there is nothing to summarise, and the call would only spend budget)
+    if passes:
+        ctx.update(stop_reason=stop, review=json.dumps(review, indent=1),
+                   notes=(ws / "NOTES.md").read_text(), progress=(ws / "PROGRESS.md").read_text())
+        fin, c_fin, _ = call_role(skill, "final", meter, cfg, ws, **ctx)
+        lessons = re.findall(r"^LESSON:\s*(.+)$", fin.text, re.M)
+        tuner.add_lessons(skill.name, lessons + review["issues"][:2])
+        log.write(kind="final", skill=skill.name, stop=stop, cost=round(c_fin, 3), lessons=len(lessons))
 
     summary = {"run_id": run_id, "workspace": str(ws), "stop": stop, "score": review["score"],
+               "passes": passes,
                **meter.snapshot()}
     (root / a["runs_dir"] / run_id / "summary.json").write_text(json.dumps(summary, indent=2))
     for c in tuner.update():
