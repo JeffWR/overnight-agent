@@ -92,14 +92,6 @@ class StravaClientTests(unittest.TestCase):
     def tearDown(self):
         self.fake.close()
 
-    def _client(self, **extra):
-        conf = {"client_id": "123", "client_secret": "sec", "refresh_token": "rt", **extra}
-        c = strava.StravaClient(conf, timeout=5)
-        c.conf["__token_url_override"] = self.fake.url + "/oauth/token"
-        c.conf["__api_base_override"] = self.fake.url + "/api/v3"
-        # Monkey-patch TOKEN_URL and API_BASE on the module for this test
-        return c
-
     def _patched_client(self, **extra):
         conf = {"client_id": "123", "client_secret": "sec", "refresh_token": "rt", **extra}
         c = strava.StravaClient(conf, timeout=5)
