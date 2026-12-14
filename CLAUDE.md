@@ -26,3 +26,11 @@ session ended around 1 AM the agent died with it, even though `caffeinate` kept 
 - Behaviour lives in config.toml and skills/<name>/, not hard-coded in core/.
 - Run `python3 -m unittest discover -s tests` before pushing; tests use tests/fake_claude.py,
   never real Claude calls.
+
+## ProjectHub HQ link
+
+- The website project-hubs.com/hq (repo JeffWR/ProjectHub, schema in supabase-hq.sql) is
+  where Jeff gives orders, rules and budget. `core/hub.py` + `agent.py hub ...` is this side.
+- `hub tick` must stay short and exit; it starts real work only through `detach.start`.
+- Never put a Supabase service key on the computer; the device token + the two hq_agent_*
+  functions are the whole interface. Tests use the fake server in tests/test_hub.py.

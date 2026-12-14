@@ -75,7 +75,8 @@ def call_role(skill, role, meter, cfg, ws, tuner=None, model=None, **ctx):
 
 
 def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
-        unit: str | None = None, max_hours: float | None = None, root: Path = ROOT) -> dict:
+        unit: str | None = None, max_hours: float | None = None, root: Path = ROOT,
+        rules: str = "") -> dict:
     a, b = cfg["agent"], cfg["budget"]
     unit = unit or b["unit"]
     share = float(share if share is not None else b["share"])
@@ -109,7 +110,8 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
     best, stall, errors, stop = 0.0, 0, 0, "max_passes"
     comp_cost = tuner.get(skill.name, "compress_cost", 0.0)
     ctx = dict(task=task, pass_no=0, deliverable=skill.spec.get("deliverable", ""), notes="",
-               progress="", review="", lessons=tuner.lessons(skill.name), checks="[]")
+               progress="", review="", lessons=tuner.lessons(skill.name), checks="[]",
+               rules=rules)
     for n in range(1, a["max_passes"] + 1):
         meter.refresh()
         if time.time() > deadline:

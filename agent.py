@@ -10,6 +10,9 @@
   python3 agent.py tune                           # learn from past runs, show changes
   python3 agent.py schedule --at 23:30 --share 50 # install the nightly job
   python3 agent.py skills                         # list installed skills
+  python3 agent.py hub connect --url .. --key .. --token ..   # link to project-hubs.com/hq
+  python3 agent.py hub install                    # check the HQ for orders every 10 min
+  python3 agent.py hub tick | status              # one check-in now / what the link sees
 """
 from __future__ import annotations
 
@@ -25,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from core import detach, loop, skills  # noqa: E402
+from core import detach, hub, loop, skills  # noqa: E402
 from core.budget import Meter  # noqa: E402
 from core.tuner import Tuner  # noqa: E402
 
@@ -74,6 +77,8 @@ def _queue_run(args, cfg, q):
     # One shared budget across the night's tasks, in queue order.
     share = float(args.share if args.share is not None else cfg["budget"]["share"])
     left = share
+    link = _hub_link()
+    cache = _hub_cache()
     for t in q:
         if t["status"] != "pending":
             continue
@@ -83,12 +88,158 @@ def _queue_run(args, cfg, q):
         if left <= cfg["budget"]["reserve"]:
             print(f"budget used up ({share - left:.1f} of {share}); stopping queue")
             break
+        hid = t.get("hub_id")
+        if hid and link:
+            try:                       # skip orders cancelled on the website since they were claimed
+                fresh = link.pull({"running": t.get("title", t["task"][:60])}, claim=False)
+                cache = _hub_cache(fresh)
+                if hid in fresh.get("cancelled", []):
+                    t["status"] = "cancelled"
+                    QUEUE.write_text(json.dumps(q, indent=2))
+                    link.report(hid, "failed", summary="Cancelled before it started.")
+                    continue
+                link.report(hid, "running")
+            except hub.HubError as e:
+                print(f"hub: {e}")
         t["status"] = "running"
         QUEUE.write_text(json.dumps(q, indent=2))
-        s = loop.run(t["task"], t["skill"], cfg, share=left, unit=args.unit, max_hours=args.hours)
+        cap = min(left, float(t["share"])) if t.get("share") else left
+        rules = hub.rules_text(cache.get("rules", []), t.get("agent_id")) if hid else ""
+        try:
+            s = loop.run(t["task"], t["skill"], cfg, share=cap, unit=args.unit,
+                         max_hours=args.hours, rules=rules)
+        except Exception as e:
+            t.update(status="failed", error=str(e)[:500])
+            QUEUE.write_text(json.dumps(q, indent=2))
+            if hid and link:
+                _hub_try(link.report, hid, "failed", summary=f"Run crashed: {str(e)[:200]}")
+            continue
         t.update(status="done" if s["stop"] == "done" else "partial", result=s)
         left -= s["spent"]
         QUEUE.write_text(json.dumps(q, indent=2))
+        if hid and link:
+            deliverable = skills.load(t["skill"], ROOT / "skills").spec.get("deliverable", "")
+            summary, body = hub.report_body(Path(s["workspace"]), deliverable)
+            _hub_try(link.report, hid, t["status"], summary=summary, body=body,
+                     spent=round(float(s["spent"]), 2), stop=s["stop"])
+
+
+# ---------------------------------------------------------------- hub (project-hubs.com/hq)
+HUB_CACHE = ROOT / "state" / "hub.json"
+LABEL_HUB = "com.overnight-agent.hub"
+
+
+def _hub_link():
+    conf = hub.load_conf()
+    return hub.Hub(conf) if conf else None
+
+
+def _hub_cache(fresh: dict | None = None) -> dict:
+    """Last rules/budget seen from the HQ, so runs follow them even if the site is unreachable."""
+    if fresh is not None:
+        HUB_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        keep = {k: fresh.get(k) for k in ("rules", "share", "ceiling", "paused", "device")}
+        HUB_CACHE.write_text(json.dumps(keep, indent=2))
+        return keep
+    try:
+        return json.loads(HUB_CACHE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _hub_try(fn, *a, **kw):
+    try:
+        return fn(*a, **kw)
+    except hub.HubError as e:
+        print(f"hub: {e}")
+
+
+def _apply_hub_limits(cfg):
+    c = _hub_cache()
+    if c.get("ceiling"):
+        cfg["budget"]["ceiling"] = min(float(cfg["budget"]["ceiling"]), float(c["ceiling"]))
+
+
+def cmd_hub(args, cfg):
+    if args.action == "connect":
+        if not (args.url and args.key and args.token):
+            raise SystemExit("hub connect needs --url, --key and --token (copy the line from the HQ page)")
+        hub.save_conf(args.url, args.key, args.token)
+        r = hub.Hub(hub.load_conf()).pull({"version": "overnight-agent", "connected": True}, claim=False)
+        _hub_cache(r)
+        print(f"Connected as \"{r.get('device')}\". Saved to {hub.CONF} (only you can read it).\n"
+              "Next: `python3 agent.py hub install` so this computer checks for orders every 10 min.")
+        return
+    link = _hub_link()
+    if not link:
+        raise SystemExit("Not connected. On project-hubs.com/hq press \"Connect a computer\" and run the line it shows.")
+    if args.action == "status":
+        r = link.pull({}, claim=False)
+        _hub_cache(r)
+        print(f"Connected as {r.get('device')}. paused={r.get('paused')} share={r.get('share')}% "
+              f"ceiling={r.get('ceiling')}%  rules={len(r.get('rules', []))}")
+        print(hub.rules_text(r.get("rules", [])) or "(no rules yet)")
+    elif args.action == "tick":
+        _hub_tick(link, cfg, args)
+    elif args.action == "install":
+        _hub_install(cfg, args)
+
+
+def _hub_tick(link, cfg, args):
+    running = detach.current(ROOT, cfg)
+    if running:                                     # busy: just check in, claim nothing
+        _hub_cache(link.pull({"running": running["what"]}, claim=False))
+        print(f"busy ({running['what']}); checked in")
+        return
+    r = link.pull({"running": None}, claim=True)
+    _hub_cache(r)
+    orders = r.get("orders", [])
+    if r.get("paused") or not orders:
+        print("paused on the HQ" if r.get("paused") else "no orders due")
+        return
+    q = _queue() + hub.to_queue(orders)
+    QUEUE.write_text(json.dumps(q, indent=2))
+    print(f"claimed {len(orders)} order(s): " + "; ".join(o["title"] for o in orders))
+    agent_args = ["--config", str(Path(args.config).resolve()), "queue", "run",
+                  "--share", str(r.get("share") or cfg["budget"]["share"])]
+    try:
+        out = detach.start(ROOT, cfg, agent_args, use_nohup=args.nohup)
+        print(f"started via {out['how']}; log {out['log']}")
+    except SystemExit as e:                         # could not start: hand the orders back
+        for o in orders:
+            _hub_try(link.report, o["id"], "queued", summary=f"Computer could not start: {e}")
+        raise
+
+
+def _hub_install(cfg, args):
+    cmd = [sys.executable, str(ROOT / "agent.py"), "hub", "tick"]
+    log = ROOT / cfg["agent"]["runs_dir"] / "hub.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    every = int(args.every) * 60
+    if platform.system() == "Darwin":
+        if detach._tcc_protected(ROOT):
+            print(f"warning: {ROOT} is in ~/Desktop, ~/Documents or ~/Downloads. launchd jobs can't "
+                  "read those (macOS privacy) and would hang. Move the repo, e.g. to ~/overnight-agent, "
+                  "then run this again.")
+            if not args.dry_run:
+                return
+        plist = Path.home() / f"Library/LaunchAgents/{LABEL_HUB}.plist"
+        body = detach.launchd_plist(ROOT, LABEL_HUB, cmd, log, detach.detached_env(cfg),
+                                    f"<key>StartInterval</key><integer>{every}</integer>\n"
+                                    "  <key>RunAtLoad</key><true/>")
+        if args.dry_run:
+            print(body); return
+        plist.parent.mkdir(parents=True, exist_ok=True)
+        plist.write_text(body)
+        err = detach.launchctl_load(plist, LABEL_HUB)
+        print(f"wrote and loaded {plist}" + (f"\nlaunchctl said: {err}" if err else "") +
+              f"\nChecks project-hubs.com/hq every {args.every} min. Each check is a few seconds, "
+              "then it exits (nothing idles in the background).\n"
+              f"Undo: launchctl bootout gui/{os.getuid()}/{LABEL_HUB} && rm {plist}")
+    else:
+        line = (f"*/{args.every} * * * * cd {ROOT} && {detach.DETACHED_ENV}=1 "
+                f"{' '.join(cmd)} --nohup >> {log} 2>&1")
+        print("Add this line with `crontab -e`:\n" + line)
 
 
 # ---------------------------------------------------------------- other
@@ -203,9 +354,18 @@ def main(argv=None):
     s = sub.add_parser("schedule"); s.add_argument("--at", default="23:30")
     s.add_argument("--share", type=float, default=50); s.add_argument("--dry-run", action="store_true")
     s.set_defaults(fn=cmd_schedule)
+    h = sub.add_parser("hub", help="link to the ProjectHub HQ website (project-hubs.com/hq)")
+    h.add_argument("action", choices=["connect", "tick", "status", "install"])
+    h.add_argument("--url"); h.add_argument("--key"); h.add_argument("--token")
+    h.add_argument("--every", type=int, default=10, help="install: minutes between check-ins")
+    h.add_argument("--nohup", action="store_true", help="tick: start runs with setsid, not launchd")
+    h.add_argument("--dry-run", action="store_true")
+    h.set_defaults(fn=cmd_hub)
 
     args = p.parse_args(argv)
-    args.fn(args, load_config(Path(args.config)))
+    cfg = load_config(Path(args.config))
+    _apply_hub_limits(cfg)          # the HQ's ceiling can only lower the config's, never raise it
+    args.fn(args, cfg)
 
 
 if __name__ == "__main__":

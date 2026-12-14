@@ -56,6 +56,33 @@ with `OVERNIGHT_DETACHED=1`. The check is tested: `tests/test_agent.py::DetachTe
 manual test that killed the launching shell's whole process group and confirmed the run
 carried on.
 
+## Command it from the website (ProjectHub HQ)
+
+[project-hubs.com/hq](https://project-hubs.com/hq) is the CEO desk: write orders, standing
+rules, focus and insights, set the token budget, pause every agent, and read finishing
+reports. This computer is a worker that checks in with it.
+
+1. On the HQ page press **Connect a computer**. It shows one line, once; run it here:
+   `python3 agent.py hub connect --url ... --key ... --token phd_...`
+   (saved to `~/.config/overnight-agent/hub.json`, readable only by you).
+2. `python3 agent.py hub install` checks the HQ every 10 minutes under launchd. Each check
+   takes a few seconds and exits. When orders are due and nothing is running, it claims
+   them and starts a detached `queue run` with the HQ's budget share.
+3. `python3 agent.py hub status` shows what the link sees; `hub tick` checks in once now.
+
+What flows where:
+
+- Orders become queue entries (`hub_id` set). Their status (picked up, working, done,
+  partly done, failed) and the finishing report (MORNING.md + the deliverable) go back to
+  the HQ. Orders cancelled on the website before they start are skipped.
+- Active rules, focus and insights are added to every prompt of every role as
+  "Standing orders from Jeff" (`core/skills.py`). Rules can target one agent.
+- The HQ's ceiling can only lower `budget.ceiling`, never raise it. The pause switch makes
+  the computer claim nothing.
+- The computer holds only a device token. It can call two database functions
+  (`hq_agent_pull`, `hq_agent_report`) and nothing else; disconnect it on the HQ page to
+  revoke it.
+
 ## How it works (one paragraph each)
 
 **Loop** (`core/loop.py`). Each pass: free code checks → **build** call (does the next step,
