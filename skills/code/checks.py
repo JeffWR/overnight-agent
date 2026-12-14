@@ -14,7 +14,14 @@ def _branch(ws: Path) -> str:
     return m.group(1) if m else ""
 
 
+def _skipped(ws: Path) -> bool:
+    p = ws / "BRANCH.md"
+    return p.exists() and p.read_text(errors="ignore").lstrip().upper().startswith("SKIP")
+
+
 def only_on_branch(ws: Path):
+    if _skipped(ws):
+        return True, "skipped: Jeff already covered this"
     want, have = _branch(ws), _git(ws, "rev-parse", "--abbrev-ref", "HEAD")
     if not (ws / "repo").exists():
         return False, "repo/ not cloned yet"
@@ -22,6 +29,8 @@ def only_on_branch(ws: Path):
 
 
 def pushed(ws: Path):
+    if _skipped(ws):
+        return True, "skipped: nothing to push"
     if not (ws / "repo").exists():
         return False, "repo/ not cloned yet"
     dirty = _git(ws, "status", "--porcelain")

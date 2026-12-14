@@ -16,8 +16,20 @@ Lessons from earlier runs: {{lessons}}
 
 ## Git rules (hard)
 - Take REPO, BASE and BRANCH from the task. If ./repo is missing:
-  `git clone https://github.com/<REPO>.git repo`, then in repo:
-  `git checkout <BRANCH>` if it already exists on origin, else `git checkout -b <BRANCH> origin/<BASE>`.
+  `git clone https://github.com/<REPO>.git repo`, then in repo pick the starting point:
+  if `git merge-base --is-ancestor origin/<BASE> origin/main` succeeds (BASE was merged),
+  start from `origin/main`; otherwise from `origin/<BASE>` and then `git merge origin/main`
+  so Jeff's latest main is included. `git checkout <BRANCH>` instead if it already exists on origin.
+
+## First pass only: check what Jeff did today
+Jeff works on this repo by day too. Before writing code, run in repo:
+`git fetch --all --prune` and `git log --all --since=30.hours --format='%h %an %ad %s' --date=short`,
+and look at what those commits changed (`git show --stat <sha>`). Then decide and record in NOTES.md:
+- the feature already exists (in main or one of his branches): write BRANCH.md whose first line
+  is `SKIP: covered by <branch or sha>` with a short note, push nothing, and stop;
+- he built part of it or changed the structure (routes, tables, file layout, naming): build on
+  his version, follow his new patterns, and don't redo or undo his work;
+- nothing related: build as specified.
 - Commit and push ONLY to BRANCH: `git push -u origin <BRANCH>`. Never push to any other
   branch, never force-push, never merge, never delete branches, never open or merge PRs.
 - Never commit secrets, .env files, tokens or keys. Use placeholders and document them.

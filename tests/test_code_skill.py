@@ -41,6 +41,13 @@ class CodeSkillChecks(unittest.TestCase):
         res = {c["check"]: c["ok"] for c in sk.run_checks(ws)}
         self.assertFalse(res["working on the task's branch"])
 
+    def test_skip_passes_checks(self):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "TASK.md").write_text("BRANCH: overnight/x\n")
+        (tmp / "repo").mkdir()
+        (tmp / "BRANCH.md").write_text("SKIP: covered by main@abc123\n")
+        self.assertTrue(all(c["ok"] for c in skills.load("code", ROOT / "skills").run_checks(tmp)))
+
 
 if __name__ == "__main__":
     unittest.main()
