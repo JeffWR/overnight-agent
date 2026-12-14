@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battlegrounds cards and heroes</title>
+<meta name="claude:search" content="A Hearthstone Battlegrounds dashboard with art for every card in the current pool and every hero. Filter cards by tier, tribe, keyword and role, compare placement lift and play counts on charts, browse heroes as a tier list, and review a 10-game session with placements and rating changes. Looks like a tavern-themed card database and stats site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5ecd9,#1a100b);--ink:light-dark(#2a1810,#f1e4cc);--soft:light-dark(#6e5240,#bba48a);--line:light-dark(#dccbaa,#3d2a1e);--card:light-dark(#fffaf0,#24170f);--band:light-dark(#5a2a17,#3a1b0f);--bandink:#fbefd5;--acc:#d9361f;--gold:#c99a2e;--good:light-dark(#1f6f4a,#5cc28e);--bad:light-dark(#b2301b,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,50px);font-weight:900}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:6px}
+h3{font-size:19px;margin-bottom:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:var(--band);color:var(--bandink);padding:34px 0 30px}
+header p{color:#e8d3b0;max-width:68ch;margin:10px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 24px}
+.kpi b{display:block;font:900 clamp(28px,4vw,40px)/1 Cinzel,serif;color:#fff}
+.kpi span{font-size:14px;color:#e3c9a0}
+.kpi b.a{color:#ffb199}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
+.g{position:relative;text-align:center;font-size:13px;color:#e8d3b0;cursor:default}
+.g .face{aspect-ratio:1;border-radius:50%;border:3px solid #8a5a3a;background-color:#2b170e;background-repeat:no-repeat;box-shadow:0 4px 14px #0006}
+.g.w .face{border-color:var(--gold)}.g.l .face{border-color:#6b6b6b;filter:grayscale(.7)}
+.g .pl{position:absolute;top:-6px;right:-4px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:800 15px/30px "Alegreya Sans";box-shadow:0 2px 6px #0007}
+.g.w .pl{background:var(--gold);color:#2a1810}
+.g .nm{margin-top:6px;line-height:1.15;color:#fbefd5;font-weight:700}
+.g .mm{font-weight:800}.up{color:#9be3b4}.dn{color:#ffb199}
+@media(max-width:760px){.strip{grid-template-columns:repeat(5,minmax(0,1fr))}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:800;padding:10px 14px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--line)}
+@media(max-width:900px){nav{position:static}}
+section{padding:40px 0 10px}
+.sub{color:var(--soft);margin:0 0 18px;max-width:75ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=search],select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+input[type=search]{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{min-height:40px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:var(--bandink)}
+.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lab{font-size:14px;color:var(--soft);font-weight:700;margin-right:4px}
+.count{color:var(--soft);font-size:15px;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;padding:0;text-align:left;display:block;width:100%}
+.tile .art{aspect-ratio:3/4;background-color:#3b2416;background-repeat:no-repeat}
+.tile .tr{position:absolute;top:6px;left:6px;background:#2a1810e6;color:var(--gold);font:900 13px/1 Cinzel;padding:5px 7px;border-radius:7px}
+.tile .lf{position:absolute;top:6px;right:6px;font-weight:800;font-size:13px;padding:2px 7px;border-radius:7px;background:#fffaf0;color:#2a1810}
+.tile .lf.p{background:#1f6f4a;color:#fff}.tile .lf.n{background:#b2301b;color:#fff}
+.tile .bd{padding:7px 9px 9px}
+.tile .nm{font-weight:800;line-height:1.15;font-size:15px}
+.tile .mt{font-size:13px;color:var(--soft);line-height:1.25;margin-top:2px}
+.ah{display:flex;justify-content:space-between;font:900 14px/1 Cinzel;margin-top:5px}
+.ah i{font-style:normal;color:var(--gold)}.ah u{text-decoration:none;color:var(--acc)}
+.more{display:block;margin:16px auto 0;min-height:44px;padding:8px 22px;border-radius:999px;border:0;background:var(--band);color:var(--bandink);font-weight:800;cursor:pointer}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel .sub{margin-bottom:8px;font-size:15px}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--soft);font:13px "Alegreya Sans",sans-serif}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px}
+.bar .tk{height:16px;background:var(--line);border-radius:4px;position:relative}
+.bar .fl{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--band)}
+.bar .fl.p{background:var(--good)}.bar .fl.n{background:var(--bad)}
+.bar .mid{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--soft);left:50%}
+.bar b{text-align:right;font-weight:800}
+.bar .who{display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mini{width:26px;height:26px;border-radius:50%;flex:none;background-repeat:no-repeat;background-color:#3b2416}
+.tl{display:grid;gap:10px}
+.tier{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tier>b{font:900 34px/1 Cinzel;display:grid;place-items:center;height:62px;border-radius:10px;color:#fff}
+.heads{display:flex;flex-wrap:wrap;gap:10px}
+.hd{width:76px;text-align:center;font-size:12.5px;line-height:1.15;cursor:pointer;background:none;border:0;padding:0;color:var(--ink)}
+.hd .face{width:64px;height:64px;margin:0 auto 4px;border-radius:50%;background-repeat:no-repeat;background-color:#3b2416;border:2px solid var(--line)}
+.hd.me .face{border:3px solid var(--acc)}
+.hd small{display:block;color:var(--soft);font-weight:700}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #000a}
+dialog::backdrop{background:#120a06b0}
+.dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;padding:20px}
+@media(max-width:520px){.dl{grid-template-columns:1fr}.dl .art{max-width:200px}}
+.dl .art{aspect-ratio:3/4;border-radius:10px;background-repeat:no-repeat;background-color:#3b2416}
+.dl .art.sq{aspect-ratio:1;border-radius:50%}
+.dl h3{font-size:24px;margin:0 0 6px}
+.dl .tx{font-size:17px;margin:8px 0;padding:10px 12px;background:var(--bg);border-radius:10px}
+.dl ul{margin:8px 0;padding-left:20px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.facts div{background:var(--bg);border-radius:10px;padding:8px}
+.facts b{display:block;font:900 20px/1.1 Cinzel}.facts span{font-size:13px;color:var(--soft)}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--line);font-size:22px;cursor:pointer}
+.mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+footer{padding:40px 0 50px;color:var(--soft);font-size:14px}
+footer a{color:inherit}
+.tip{position:fixed;pointer-events:none;background:#2a1810;color:#fbefd5;padding:6px 9px;border-radius:8px;font-size:14px;z-index:20;display:none;max-width:240px}
+@media(prefers-reduced-motion:no-preference){.tile{transition:transform .12s}.tile:hover{transform:translateY(-3px)}}
+</style></head><body>
+<header><div class="wrap">
+<h1 id="head">Battlegrounds cards and heroes</h1>
+<p id="lede">Loading 331 cards, 118 heroes and your last 10 games…</p>
+<div class="kpis" id="kpis"></div>
+<div class="strip" id="strip"></div>
+</div></header>
+<nav><div class="wrap"><a href="#games">Your games</a><a href="#cards">Card gallery</a><a href="#cardstats">Card stats</a><a href="#heroes">Heroes</a><a href="#herostats">Hero stats</a></div></nav>
+<main class="wrap">
+<section id="games">
+<h2>Your session, game by game</h2>
+<p class="sub">Ten games on Dec 12. Rating change per game, and the cards you bought most with how they perform across all players. Lift is placement gained versus other cards of the same tier played on the same turn, so + is better.</p>
+<div class="charts" style="margin-top:0">
+<div class="panel"><h3>Rating after each game</h3><p class="sub">Game 10's change wasn't recorded.</p><svg id="mmr" height="220"></svg></div>
+<div class="panel"><h3>Placement by hero</h3><div class="bars" id="gbars"></div></div>
+</div>
+<h3 style="margin-top:28px">Cards you bought most</h3>
+<div class="mine" id="mine"></div>
+</section>
+
+<section id="cards">
+<h2>Every card in the pool</h2>
+<p class="sub">331 cards: 253 minions and 78 spells. Tap a card for its text, stats and ranks.</p>
+<div class="controls">
+<input type="search" id="q" placeholder="Search name or text" aria-label="Search cards">
+<select id="kind" aria-label="Card type"><option value="">Minions and spells</option><option value="minion">Minions</option><option value="spell">Spells</option></select>
+<select id="kw" aria-label="Keyword"><option value="">Any keyword</option></select>
+<select id="tag" aria-label="Role"><option value="">Any role</option></select>
+<select id="sort" aria-label="Sort"><option value="lift">Sort by lift</option><option value="avg">Sort by avg place</option><option value="played">Sort by times played</option><option value="tier">Sort by tier</option><option value="name">Sort by name</option></select>
+</div>
+<div class="chips" id="tiers"></div>
+<div class="chips" id="tribes"></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+<button class="more" id="more">Show more</button>
+</section>
+
+<section id="cardstats">
+<h2>What the numbers say about these cards</h2>
+<p class="sub">Charts follow the filters above.</p>
+<div class="charts">
+<div class="panel" style="grid-column:1/-1"><h3>Popularity vs result</h3><p class="sub">Each dot is a card, coloured by tier. Higher means a better average finish; further right means played more.</p><svg id="scatter" height="360"></svg></div>
+<div class="panel"><h3>Average lift by tribe</h3><div class="bars" id="tribebars"></div></div>
+<div class="panel"><h3>Best and worst lift</h3><div class="bars" id="topbars"></div></div>
+<div class="panel"><h3>Cards per tier</h3><div class="bars" id="tierbars"></div></div>
+</div>
+</section>
+
+<section id="heroes">
+<h2>Hero tier list</h2>
+<p class="sub">All 118 heroes ranked by average placement (the number under each, adjusted toward the mean for heroes with few games). Heroes you played are ringed. Tap one for its hero power and best tribes.</p>
+<div class="controls"><input type="search" id="hq" placeholder="Search heroes" aria-label="Search heroes"></div>
+<div class="tl" id="tl"></div>
+</section>
+
+<section id="herostats">
+<h2>Hero stats</h2>
+<div class="charts">
+<div class="panel" style="grid-column:1/-1"><h3>Pick rate vs average place</h3><p class="sub">Higher is better. Labels mark the heroes you played.</p><svg id="hscatter" height="360"></svg></div>
+<div class="panel"><h3 id="hbt">Top 15 by top-4 rate</h3><select id="hsort" aria-label="Hero ranking" style="margin-bottom:12px"><option value="top4_pct">Top-4 rate</option><option value="win_pct">Win rate</option><option value="pick_rate">Pick rate</option><option value="skill_gap">Skill gap (top 25% vs all)</option></select><div class="bars" id="hbars"></div></div>
+<div class="panel"><h3>Early vs late fights</h3><p class="sub">Combat win rate, turns 4 to 7 against turns 10 to 13. Ten strongest late heroes.</p><div class="bars" id="hlate"></div></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Data: Firestone stats (last patch, all ranks, pulled Dec 13), card text from HearthstoneJSON, your games from Power.log. Card art © Blizzard Entertainment via <a href="https://hearthstonejson.com">HearthstoneJSON</a>.</div></footer>
+<dialog id="dlg"><button class="x" id="dx" aria-label="Close">×</button><div id="dbody"></div></dialog>
+<div class="tip" id="tip"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s[0]+s.slice(1).toLowerCase():'';
+const f2=(v,d=2)=>v==null?'–':(+v).toFixed(d);
+const sg=v=>v==null?'–':(v>0?'+':'')+(+v).toFixed(2);
+const TC=['#e9c46a','#e0a33a','#d97a2b','#c8532a','#a83a2c','#7d2a3a','#4b1f45'];
+let D,SP={},st={tier:new Set(),tribe:'',q:'',kind:'',kw:'',tag:'',sort:'lift',n:60};
+let CB={},HB={};
+const tip=$('#tip');
+function art(kind,id,w){const s=SP[kind];if(!s||s.idx[id]==null)return '';const i=s.idx[id],c=i%s.cols,r=Math.floor(i/s.cols);
+ return `background-image:url(${s.file});background-size:${s.cols*100}% ${s.rows*100}%;background-position:${s.cols>1?c/(s.cols-1)*100:0}% ${s.rows>1?r/(s.rows-1)*100:0}%`;}
+function tile(c,extra=''){const L=c.lift;const lc=L==null?'':L>0.005?'p':L<-0.005?'n':'';
+ return `<button class="tile" data-id="${esc(c.id)}"><div class="art" style="${art('cards',c.id)}"></div><span class="tr">T${c.tier}</span>${L==null?'':`<span class="lf ${lc}">${sg(L)}</span>`}${extra}<div class="bd"><div class="nm">${esc(c.name)}</div><div class="mt">${c.kind=='spell'?'Spell · '+c.cost+' gold':esc(c.tribes.map(cap).join(' / ')||'No tribe')}</div>${c.kind=='minion'?`<div class="ah"><i>${c.attack}</i><span style="color:var(--soft);font-size:12px">avg ${f2(c.avg_place)}</span><u>${c.health}</u></div>`:`<div class="mt">avg place ${f2(c.avg_place)}</div>`}</div></button>`;}
+function filtered(skip){const q=st.q.toLowerCase();return D.cards.filter(c=>(skip=='tier'||!st.tier.size||st.tier.has(c.tier))&&(skip=='tribe'||!st.tribe||c.tribes.includes(st.tribe))&&(!st.kind||c.kind==st.kind)&&(!st.kw||c.keywords.includes(st.kw))&&(!st.tag||c.tags.includes(st.tag))&&(!q||c.name.toLowerCase().includes(q)||c.text.toLowerCase().includes(q)));}
+const sorters={lift:(a,b)=>(b.lift??-9)-(a.lift??-9),avg:(a,b)=>(a.avg_place??9)-(b.avg_place??9),played:(a,b)=>b.played-a.played,tier:(a,b)=>a.tier-b.tier||a.name.localeCompare(b.name),name:(a,b)=>a.name.localeCompare(b.name)};
+function renderCards(){const L=filtered().sort(sorters[st.sort]);$('#count').textContent=`${L.length} card${L.length==1?'':'s'}`;
+ $('#grid').innerHTML=L.slice(0,st.n).map(c=>tile(c)).join('');$('#more').style.display=L.length>st.n?'':'none';$('#more').textContent=`Show all ${L.length}`;
+ renderCardStats(L);}
+function bars(el,rows,{min,max,center}={}){const vs=rows.map(r=>r.v);min=min??Math.min(0,...vs);max=max??Math.max(...vs);const span=(max-min)||1;
+ el.innerHTML=rows.map(r=>{let l,w,cl='';if(center!=null){const z=(center-min)/span*100,p=(r.v-min)/span*100;l=Math.min(z,p);w=Math.abs(p-z);cl=r.v>=center?'p':'n';if(r.flip)cl=cl=='p'?'n':'p';}else{l=0;w=(r.v-min)/span*100;}
+ return `<div class="bar"${r.id?` data-id="${esc(r.id)}" style="cursor:pointer"`:''}><span class="who">${r.icon||''}${esc(r.k)}</span><span class="tk">${center!=null?'<span class="mid" style="left:'+(center-min)/span*100+'%"></span>':''}<span class="fl ${cl}" style="left:${l}%;width:${Math.max(w,.8)}%;${r.c?'background:'+r.c:''}"></span></span><b>${esc(r.t??r.v)}</b></div>`}).join('');}
+function renderCardStats(L){const tr=filtered('tribe').filter(c=>c.lift!=null);const T={};tr.forEach(c=>c.tribes.forEach(t=>{(T[t]=T[t]||[]).push(c.lift)}));
+ const tb=Object.entries(T).filter(([,a])=>a.length>=2).map(([k,a])=>({k:cap(k),v:a.reduce((x,y)=>x+y,0)/a.length})).sort((a,b)=>b.v-a.v);tb.forEach(r=>r.t=sg(r.v));
+ const m=Math.max(.05,...tb.map(r=>Math.abs(r.v)));bars($('#tribebars'),tb.length?tb:[{k:'No minions',v:0,t:''}],{min:-m,max:m,center:0});
+ const lf=L.filter(c=>c.lift!=null&&c.played>=500).sort((a,b)=>b.lift-a.lift);const top=[...lf.slice(0,6),...(lf.length>12?lf.slice(-6):lf.slice(6))];
+ const m2=Math.max(.05,...top.map(c=>Math.abs(c.lift)));bars($('#topbars'),top.length?top.map(c=>({k:c.name,v:c.lift,t:sg(c.lift),id:c.id,icon:`<span class="mini" style="${art('cards',c.id)}"></span>`})):[{k:'No cards with lift',v:0,t:''}],{min:-m2,max:m2,center:0});
+ const tc=[1,2,3,4,5,6,7].map(t=>({k:'Tier '+t,v:L.filter(c=>c.tier==t).length,c:TC[t-1]}));bars($('#tierbars'),tc,{min:0});
+ drawScatter($('#scatter'),L.filter(c=>c.avg_place!=null&&c.played>0),c=>c.played,c=>c.avg_place,c=>TC[c.tier-1],c=>c.name,true,'Times played (log scale)','Avg place');}
+function drawScatter(svg,pts,fx,fy,fc,fl,logx,xl,yl,label){const W=svg.clientWidth||600,H=+svg.getAttribute('height'),P={l:44,r:12,t:24,b:36};
+ if(!pts.length){svg.innerHTML=`<text x="10" y="30">No data for this filter</text>`;svg._pts=[];return;}
+ const xs=pts.map(fx).map(v=>logx?Math.log10(v):v),ys=pts.map(fy);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);if(x1==x0){x0-=1;x1+=1}if(y1==y0){y0-=.5;y1+=.5}
+ const px=v=>P.l+(v-x0)/(x1-x0)*(W-P.l-P.r),py=v=>P.t+(v-y0)/(y1-y0)*(H-P.t-P.b);
+ let g='';const yt=5;for(let i=0;i<=yt;i++){const v=y0+(y1-y0)*i/yt;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${py(v)}" y2="${py(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${py(v)+4}" text-anchor="end">${v.toFixed(2)}</text>`;}
+ if(logx){for(let e=Math.ceil(x0);e<=Math.floor(x1);e++)g+=`<text x="${px(e)}" y="${H-18}" text-anchor="middle">${(10**e).toLocaleString()}</text>`;}
+ else{for(let i=0;i<=4;i++){const v=x0+(x1-x0)*i/4;g+=`<text x="${px(v)}" y="${H-18}" text-anchor="middle">${v<1?(v*100).toFixed(0)+'%':v.toFixed(0)}</text>`;}}
+ g+=`<text x="${(W+P.l)/2}" y="${H-2}" text-anchor="middle">${esc(xl)}</text><text x="${P.l}" y="12">${esc(yl)} (lower is better)</text>`;
+ svg._pts=pts.map((p,i)=>({x:px(xs[i]),y:py(ys[i]),p}));
+ g+=svg._pts.map(o=>`<circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="5" fill="${fc(o.p)}" fill-opacity=".85" stroke="var(--card)"/>`).join('');
+ if(label)g+=svg._pts.filter(o=>label(o.p)).map(o=>`<circle cx="${o.x}" cy="${o.y}" r="8" fill="none" stroke="var(--acc)" stroke-width="2.5"/><text x="${o.x+(o.x>W-120?-11:11)}" y="${o.y+4}" text-anchor="${o.x>W-120?'end':'start'}" style="fill:var(--ink);font-weight:800">${esc(fl(o.p))}</text>`).join('');
+ svg.innerHTML=g;svg._fl=fl;svg._yl=yl;}
+function nearest(svg,e){const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=400;for(const o of svg._pts||[]){const d=(o.x-x)**2+(o.y-y)**2;if(d<bd){bd=d;b=o}}return b;}
+function hookScatter(svg,txt,open){svg.addEventListener('mousemove',e=>{const o=nearest(svg,e);if(!o){tip.style.display='none';return}tip.textContent=txt(o.p);tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-250)+'px';tip.style.top=(e.clientY+14)+'px'});
+ svg.addEventListener('mouseleave',()=>tip.style.display='none');svg.addEventListener('click',e=>{const o=nearest(svg,e);if(o)open(o.p.id)});}
+function cardDlg(id){const c=CB[id];if(!c)return;const mine=D.mine.find(m=>m.id==id);
+ $('#dbody').innerHTML=`<div class="dl"><div class="art" style="${art('cards',c.id)}"></div><div><h3>${esc(c.name)}</h3><div style="color:var(--soft)">Tier ${c.tier} ${c.kind=='spell'?'spell · '+c.cost+' gold':'minion · '+c.attack+'/'+c.health+' · '+esc(c.tribes.map(cap).join(' / ')||'no tribe')}</div><div class="tx">${esc(c.text)}</div>
+ <div class="facts"><div><b>${f2(c.avg_place)}</b><span>avg place</span></div><div><b>${sg(c.lift)}</b><span>lift${c.rank_in_tier?' · rank '+esc(c.rank_in_tier):''}</span></div><div><b>${(c.played||0).toLocaleString()}</b><span>times played</span></div>${c.lift_early!=null?`<div><b>${sg(c.lift_early)}</b><span>lift turns 1–5</span></div><div><b>${sg(c.lift_late)}</b><span>lift late game</span></div>`:''}${mine?`<div><b>${mine.n}×</b><span>you bought it</span></div>`:''}</div>
+ ${c.labels.length?'<ul>'+c.labels.map(l=>`<li>${esc(l)}</li>`).join('')+'</ul>':''}<div style="font-size:14px;color:var(--soft)">${esc([...c.keywords,...c.tags.map(t=>t.replace(/_/g,' '))].join(' · '))}${c.curve&&c.curve!='filler'?' · '+esc(c.curve.replace(/_/g,' ')):''}</div></div></div>`;$('#dlg').showModal();}
+function heroDlg(id){const h=HB[id];if(!h)return;const tr=Object.entries(h.tribes).filter(([,v])=>v!=null).sort((a,b)=>a[1]-b[1]);const mine=D.games.filter(g=>g.id==id);
+ $('#dbody').innerHTML=`<div class="dl"><div class="art sq" style="${art('heroes',h.id)}"></div><div><h3>${esc(h.name)}</h3><div style="color:var(--soft)">${h.armor} armor · ${esc(h.hp)}</div><div class="tx">${esc(h.hp_text)}</div>
+ <div class="facts"><div><b>${f2(h.avg_place)}</b><span>avg place</span></div><div><b>${f2(h.top4_pct,0)}%</b><span>top 4</span></div><div><b>${f2(h.win_pct,0)}%</b><span>wins</span></div><div><b>${f2(h.pick_rate*100,0)}%</b><span>pick rate</span></div><div><b>${(h.games||0).toLocaleString()}</b><span>games</span></div><div><b>${sg(h.skill_gap)}</b><span>skill gap</span></div></div>
+ ${mine.length?`<p><b>You:</b> ${mine.map(g=>'game '+g.n+', place '+g.place).join('; ')}</p>`:''}${tr.length?'<h3 style="font-size:16px;margin-top:10px">Tribes, best first</h3><p class="sub" style="font-size:14px;margin:0 0 6px">Change in avg place when the tribe is in the lobby. Negative is better.</p><div class="bars" id="dtr"></div>':''}</div></div>`;
+ if(tr.length){const m=Math.max(.05,...tr.map(t=>Math.abs(t[1])));bars($('#dtr'),tr.slice(0,6).map(([k,v])=>({k:cap(k),v:-v,t:sg(v),flip:false})),{min:-m,max:m,center:0});}
+ $('#dlg').showModal();}
+function renderHeroes(){const q=$('#hq').value.toLowerCase();const H=[...D.heroes].sort((a,b)=>a.avg_place_shrunk-b.avg_place_shrunk);const mine=new Set(D.games.map(g=>g.id));
+ const cut=[['S',12,'#d9361f'],['A',28,'#c06a2b'],['B',38,'#9c7a2e'],['C',28,'#6f6a5a'],['D',99,'#4a4a4a']];let i=0;
+ $('#tl').innerHTML=cut.map(([n,k,c])=>{const part=H.slice(i,i+k);i+=k;const show=part.filter(h=>!q||h.name.toLowerCase().includes(q));if(!part.length)return'';
+ return `<div class="tier"><b style="background:${c}">${n}</b><div class="heads">${show.map(h=>`<button class="hd${mine.has(h.id)?' me':''}" data-h="${esc(h.id)}"><div class="face" style="${art('heroes',h.id)}"></div>${esc(h.name)}<small>${f2(h.avg_place_shrunk)}</small></button>`).join('')||'<span style="color:var(--soft)">No match</span>'}</div></div>`}).join('');}
+function renderHeroStats(){const mine=new Set(D.games.map(g=>g.id));const H=D.heroes.filter(h=>h.avg_place!=null);
+ drawScatter($('#hscatter'),H,h=>h.pick_rate,h=>h.avg_place,h=>mine.has(h.id)?'#d9361f':'#9c7a5a',h=>h.name,false,'Pick rate (offered heroes picked)','Avg place',h=>mine.has(h.id));
+ const k=$('#hsort').value,lab=$('#hsort').selectedOptions[0].textContent;$('#hbt').textContent='Top 15 by '+lab.toLowerCase();
+ const R=[...H].filter(h=>h[k]!=null).sort((a,b)=>b[k]-a[k]).slice(0,15);
+ bars($('#hbars'),R.map(h=>({k:h.name,v:h[k],t:k=='pick_rate'?(h[k]*100).toFixed(0)+'%':k=='skill_gap'?sg(h[k]):h[k].toFixed(0)+'%',id:h.id,icon:`<span class="mini" style="${art('heroes',h.id)}"></span>`})),{min:0});
+ const L=[...H].filter(h=>h.combat_wr_t10_13!=null).sort((a,b)=>b.combat_wr_t10_13-a.combat_wr_t10_13).slice(0,10);
+ bars($('#hlate'),L.map(h=>({k:h.name,v:h.combat_wr_t10_13,t:f2(h.combat_wr_t4_7,0)+'→'+f2(h.combat_wr_t10_13,0),id:h.id,icon:`<span class="mini" style="${art('heroes',h.id)}"></span>`})),{min:30,max:70});}
+function renderGames(){const G=D.games;const avg=G.reduce((s,g)=>s+g.place,0)/G.length,top4=G.filter(g=>g.place<=4).length/G.length,wins=G.filter(g=>g.place==1).length;
+ const net=G.reduce((s,g)=>s+(g.mmr||0),0);
+ $('#head').textContent=`Average place ${avg.toFixed(1)} over your last ${G.length} games`;
+ $('#lede').textContent=`${wins} wins and ${Math.round(top4*100)}% top 4 on Dec 12, against a lobby average of 4.5. Below: every card in the current pool and all ${D.heroes.length} heroes, with how they actually perform across Firestone's tracked games.`;
+ $('#kpis').innerHTML=[[avg.toFixed(1),'avg place'],[Math.round(top4*100)+'%','top 4'],[wins,'first places'],[(net>0?'+':'')+net.toLocaleString(),'rating, games 1–9',1],[(D.mmr_start+net).toLocaleString(),'rating now']].map(([v,l,a])=>`<div class="kpi"><b${a?' class="a"':''}>${v}</b><span>${l}</span></div>`).join('');
+ $('#strip').innerHTML=G.map(g=>`<div class="g ${g.place==1?'w':g.place>4?'l':''}" title="Game ${g.n}: ${esc(g.hero)}, place ${g.place}"><div class="face" style="${art('heroes',g.id)}"></div><span class="pl">${g.place}</span><div class="nm">${esc(g.hero.split(',')[0])}</div><div class="mm ${g.mmr>0?'up':g.mmr<0?'dn':''}">${g.mmr==null?'–':(g.mmr>0?'+':'')+g.mmr}</div></div>`).join('');
+ bars($('#gbars'),G.map(g=>({k:`${g.n}. ${g.hero.split(',')[0]}`,v:9-g.place,t:['','1st','2nd','3rd','4th','5th','6th','7th','8th'][g.place],c:g.place==1?'var(--gold)':g.place>4?'var(--bad)':'',icon:`<span class="mini" style="${art('heroes',g.id)}"></span>`})),{min:0,max:8});
+ drawMMR();
+ $('#mine').innerHTML=D.mine.slice(0,12).map(m=>CB[m.id]?tile(CB[m.id],`<span class="tr" style="top:auto;bottom:auto;left:auto;right:6px;top:36px;background:var(--acc);color:#fff">${m.n}×</span>`):'').join('');}
+function drawMMR(){const svg=$('#mmr'),W=svg.clientWidth||500,H=220,P={l:48,r:10,t:16,b:28};let r=D.mmr_start;const pts=[{n:0,v:r}];D.games.forEach(g=>{if(g.mmr!=null){r+=g.mmr;pts.push({n:g.n,v:r})}});
+ const y0=Math.floor(Math.min(...pts.map(p=>p.v))/250)*250,y1=Math.ceil(Math.max(...pts.map(p=>p.v))/250)*250,px=n=>P.l+n/(D.games.length)*(W-P.l-P.r),py=v=>H-P.b-(v-y0)/(y1-y0)*(H-P.t-P.b);
+ let g='';for(let v=y0;v<=y1;v+=250)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${py(v)}" y2="${py(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${py(v)+4}" text-anchor="end">${v.toLocaleString()}</text>`;
+ g+=pts.map(p=>`<text x="${px(p.n)}" y="${H-8}" text-anchor="middle">${p.n||'start'}</text>`).join('');
+ g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${pts.map(p=>px(p.n)+','+py(p.v)).join(' ')}"/>`+pts.map(p=>`<circle cx="${px(p.n)}" cy="${py(p.v)}" r="4.5" fill="var(--acc)"/>`).join('');
+ const last=pts[pts.length-1];g+=`<text x="${px(last.n)-8}" y="${py(last.v)-10}" text-anchor="end" style="fill:var(--ink);font-weight:800">${last.v.toLocaleString()}</text>`;svg.innerHTML=g;}
+function setupFilters(){const C=D.cards;
+ $('#tiers').innerHTML='<span class="lab">Tier</span>'+[1,2,3,4,5,6,7].map(t=>`<button class="chip" data-t="${t}" aria-pressed="false">${t}</button>`).join('');
+ const tribes=[...new Set(C.flatMap(c=>c.tribes))].filter(t=>t!='ALL').sort();$('#tribes').innerHTML='<span class="lab">Tribe</span>'+['',...tribes].map(t=>`<button class="chip" data-tb="${t}" aria-pressed="${t==''}">${t?cap(t):'All'}</button>`).join('');
+ const kws=[...new Set(C.flatMap(c=>c.keywords))].sort(),tags=[...new Set(C.flatMap(c=>c.tags))].sort();
+ $('#kw').innerHTML+=kws.map(k=>`<option>${esc(k)}</option>`).join('');$('#tag').innerHTML+=tags.map(k=>`<option value="${esc(k)}">${esc(cap(k.replace(/_/g,' ')))}</option>`).join('');
+ $('#tiers').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=+b.dataset.t;st.tier.has(t)?st.tier.delete(t):st.tier.add(t);b.setAttribute('aria-pressed',st.tier.has(t));st.n=60;renderCards()});
+ $('#tribes').addEventListener('click',e=>{const b=e.target.closest('[data-tb]');if(!b)return;st.tribe=b.dataset.tb;document.querySelectorAll('[data-tb]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.n=60;renderCards()});
+ for(const [id,k] of [['#q','q'],['#kind','kind'],['#kw','kw'],['#tag','tag'],['#sort','sort']])$(id).addEventListener('input',e=>{st[k]=e.target.value;st.n=60;renderCards()});
+ $('#more').addEventListener('click',()=>{st.n=9999;renderCards()});}
+document.addEventListener('click',e=>{const t=e.target.closest('.tile[data-id],.bar[data-id]');if(t){if(CB[t.dataset.id])cardDlg(t.dataset.id);else heroDlg(t.dataset.id);return}const h=e.target.closest('[data-h]');if(h)heroDlg(h.dataset.h);});
+$('#dx').addEventListener('click',()=>$('#dlg').close());$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$('#hq').addEventListener('input',renderHeroes);$('#hsort').addEventListener('input',renderHeroStats);
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;SP=d.sprites||{};d.cards.forEach(c=>CB[c.id]=c);d.heroes.forEach(h=>HB[h.id]=h);
+ setupFilters();renderGames();renderCards();renderHeroes();renderHeroStats();
+ hookScatter($('#scatter'),c=>`${c.name} · tier ${c.tier} · avg ${f2(c.avg_place)} · played ${c.played.toLocaleString()}`,cardDlg);
+ hookScatter($('#hscatter'),h=>`${h.name} · avg ${f2(h.avg_place)} · picked ${f2(h.pick_rate*100,0)}%`,heroDlg);
+ let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{renderCardStats(filtered());renderHeroStats();drawMMR()},120)});ro.observe(document.body);
+}).catch(e=>{$('#lede').textContent='Could not load the data: '+e.message});
+}
+</script>
+</body></html>
