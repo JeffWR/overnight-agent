@@ -10,9 +10,10 @@ only the last few, so games are lost unless something copies them. This tool doe
   python3 tools/hsbg/capture.py sync      # copy captured games into data/hsbg/games/
   python3 tools/hsbg/capture.py uninstall
 
-The job runs every [hsbg].every_sec. It skips a log that changed in the last idle_sec (a game
-may be in progress), gzips each new or grown log to <archive>/raw/, and writes every finished
-game (one with a placement) to <archive>/games/<date>.json. Re-running is safe: games are keyed
+The job runs every [hsbg].every_sec. Each run re-reads any log that changed and writes every
+game that is over (you won, died or conceded) to <archive>/games/<date>.json, so a game shows
+up within one interval of ending, even while Hearthstone stays open. Once a log has been quiet
+for idle_sec, a gzipped copy goes to <archive>/raw/. Re-running is safe: games are keyed
 by date + start time, so nothing is duplicated.
 
 macOS privacy: a launchd job can't read ~/Desktop, ~/Documents or ~/Downloads. So `install`
@@ -105,22 +106,26 @@ def run(cfg: dict, now: float | None = None) -> list[str]:
         name = log.parent.name if log.parent != logs_dir else f"Power_{int(st.st_mtime)}"
         if state.get(name) == sig:
             continue                                   # unchanged since last capture
-        if now - st.st_mtime < float(cfg["idle_sec"]):
-            out.append(f"{name}: still being written, will check next run")
-            continue
-        raw = arch / "raw" / f"{name}.Power.log.gz"
-        raw.parent.mkdir(parents=True, exist_ok=True)
-        with log.open("rb") as src, gzip.open(raw, "wb") as dst:
-            shutil.copyfileobj(src, dst)
+        idle = now - st.st_mtime >= float(cfg["idle_sec"])
         start = session_start(log)
-        games = [g for g in powerlog.parse(str(log), cfg["player"]) if g.get("placement")]
+        # Save only games that are over (you won, died or conceded, or a new game began).
+        # A game still being played is picked up on a later run.
+        games = [g for g in powerlog.parse(str(log), cfg["player"])
+                 if g.get("ended") and g.get("placement")]
+        raw = arch / "raw" / f"{name}.Power.log.gz"
         by_day: dict[str, list] = {}
         for g in games:
             g["date"] = game_date(start, g["start"]).isoformat()
             g["source"] = raw.name
             by_day.setdefault(g["date"], []).append(g)
         new = sum(merge(arch / "games" / f"{d}.json", gs) for d, gs in by_day.items())
-        state[name] = sig
+        if idle:
+            # Hearthstone is closed or idle: keep a compressed copy of the whole log and mark
+            # it done. While you're playing, the log keeps growing, so it's re-read next run.
+            raw.parent.mkdir(parents=True, exist_ok=True)
+            with log.open("rb") as src, gzip.open(raw, "wb") as dst:
+                shutil.copyfileobj(src, dst)
+            state[name] = sig
         out.append(f"{name}: {len(games)} finished games, {new} new")
     arch.mkdir(parents=True, exist_ok=True)
     state_p.write_text(json.dumps(state, indent=1))

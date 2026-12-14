@@ -36,6 +36,8 @@ def parse(path: str, me: str = "Tourist"):
                 continue
             ts = line[2:14]
             if "CREATE_GAME" in line:
+                if g is not None:
+                    g["ended"] = True          # a new game started, so the last one is over
                 g = {"start": ts, "rounds": {}, "hero": None, "placement": None, "me_id": None}
                 games.append(g)
                 rnd = 0
@@ -50,6 +52,9 @@ def parse(path: str, me: str = "Tourist"):
             t = TAG.search(line)
             if t:
                 ent, tag, val = t.group("ent"), t.group("tag"), t.group("val")
+                if ent == "GameEntity" and tag == "STATE" and val == "COMPLETE":
+                    g["ended"] = True
+                    continue
                 if ent == "GameEntity" and tag == "TURN":
                     rnd = (int(val) + 1) // 2
                     g["rounds"].setdefault(rnd, _round(rnd, ts))
@@ -59,6 +64,8 @@ def parse(path: str, me: str = "Tourist"):
                         g["rounds"].setdefault(rnd, _round(rnd, ts))["tier"] = int(val)
                     elif tag == "PLAYER_LEADERBOARD_PLACE":
                         g["placement"] = int(val)
+                    elif tag == "PLAYSTATE" and val in ("WON", "LOST", "CONCEDED"):
+                        g["ended"] = True      # you finished (won, died or conceded)
                     continue
                 e = ENT.search(ent)
                 if e and e.group("player") == me_id and tag == "PLAYER_LEADERBOARD_PLACE" \

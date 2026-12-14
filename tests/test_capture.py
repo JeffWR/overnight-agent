@@ -14,14 +14,14 @@ import capture  # noqa: E402
 P = "D {t}.0000000 GameState.DebugPrintPower() - "
 
 
-def game(t0, place, me="Tourist#1"):
+def game(t0, place, me="Tourist#1", over=True):
     return "\n".join([
         P.format(t=t0) + "CREATE_GAME",
         P.format(t=t0) + f"PlayerID=8, PlayerName={me}",
         P.format(t=t0) + "TAG_CHANGE Entity=GameEntity tag=TURN value=1 ",
         P.format(t=t0) + f"TAG_CHANGE Entity={me} tag=PLAYER_TECH_LEVEL value=2 ",
         P.format(t=t0) + f"TAG_CHANGE Entity={me} tag=PLAYER_LEADERBOARD_PLACE value={place} ",
-    ]) + "\n"
+    ] + ([P.format(t=t0) + f"TAG_CHANGE Entity={me} tag=PLAYSTATE value=LOST "] if over else [])) + "\n"
 
 
 class CaptureTest(unittest.TestCase):
@@ -50,10 +50,19 @@ class CaptureTest(unittest.TestCase):
         self.assertEqual(capture.run(self.cfg), [])            # unchanged log: skipped
         self.assertTrue((self.tmp / "arch" / "raw" / "Hearthstone_2026_12_14_16_00_00.Power.log.gz").exists())
 
-    def test_skips_log_being_written(self):
-        self.write_log("Hearthstone_2026_12_14_16_00_00", game("16:10:34.447", 3), age=10)
-        self.assertIn("still being written", capture.run(self.cfg)[0])
-        self.assertFalse((self.tmp / "arch" / "games").exists())
+    def test_live_log_saves_only_finished_games(self):
+        p = self.write_log("Hearthstone_2026_12_14_16_00_00",
+                           game("16:10:34.447", 3) + game("16:40:00.000", 5, over=False), age=10)
+        self.assertIn("1 finished games, 1 new", capture.run(self.cfg)[0])
+        self.assertFalse((self.tmp / "arch" / "raw").exists())        # no copy while playing
+        p.write_text(p.read_text() + P.format(t="17:00:00.000") +
+                     "TAG_CHANGE Entity=Tourist#1 tag=PLAYSTATE value=WON \n")
+        self.assertIn("2 finished games, 1 new", capture.run(self.cfg)[0])  # re-read while live
+
+    def test_new_game_ends_previous(self):
+        self.write_log("Hearthstone_2026_12_14_16_00_00",
+                       game("16:10:34.447", 3, over=False) + game("16:40:00.000", 5, over=False))
+        self.assertIn("1 finished games, 1 new", capture.run(self.cfg)[0])
 
     def test_after_midnight_goes_to_next_day(self):
         self.write_log("Hearthstone_2026_12_14_23_30_00", game("23:45:00.000", 2) + game("00:20:00.000", 4))
