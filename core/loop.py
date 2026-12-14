@@ -18,7 +18,7 @@ from pathlib import Path
 
 from . import skills as skills_mod
 from .budget import Meter
-from .claude import run_claude
+from .claude import run_claude, usage_row
 from .tuner import Tuner
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,7 +34,7 @@ class RunLog:
         with self.path.open("a") as f:
             f.write(json.dumps(rec) + "\n")
         print(f"[{rec['at']}] {rec['kind']}: " + ", ".join(
-            f"{k}={v}" for k, v in rec.items() if k not in ("at", "kind", "issues")), flush=True)
+            f"{k}={v}" for k, v in rec.items() if k not in ("at", "kind", "issues", "calls")), flush=True)
 
 
 def _slug(text: str) -> str:
@@ -172,11 +172,14 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
                     f"{'ok' if checks_ok else 'failing'}, next: {review['next_step']}\n")
 
         # COMPRESS: keep working memory small so every fresh call stays cheap
-        c_comp, tok_comp = 0.0, 0.0
+        comp, c_comp, tok_comp = None, 0.0, 0.0
         if n % compress_every == 0 or notes_chars > notes_limit:
-            _, c_comp, tok_comp = call_role(skill, "compress", meter, cfg, ws, **ctx)
+            comp, c_comp, tok_comp = call_role(skill, "compress", meter, cfg, ws, **ctx)
             comp_cost = c_comp
 
+        calls = {"build": usage_row(build), "check": usage_row(chk)}
+        if comp is not None:
+            calls["compress"] = usage_row(comp)
         cost = c_build + c_check + c_comp
         real_after = meter.window_now()
         log.write(kind="pass", skill=skill.name, n=n, model=build.model, score=review["score"],
@@ -188,7 +191,8 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
                               and meter.source in ("stream", "oauth", "statusline_cache")
                               and real_after >= real_before else None),
                   notes_chars=notes_chars, notes_limit=notes_limit, probe=meter.source,
-                  build_ok=build.ok, error=build.error or chk.error or None, issues=review["issues"])
+                  build_ok=build.ok, error=build.error or chk.error or None, issues=review["issues"],
+                  calls=calls)
         passes += 1
         work = c_build + c_check            # smoothed estimate of the next pass (compress apart)
         pass_cost = 0.5 * pass_cost + 0.5 * work if pass_cost else work
@@ -213,7 +217,8 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
         fin, c_fin, _ = call_role(skill, "final", meter, cfg, ws, **ctx)
         lessons = re.findall(r"^LESSON:\s*(.+)$", fin.text, re.M)
         tuner.add_lessons(skill.name, lessons + review["issues"][:2])
-        log.write(kind="final", skill=skill.name, stop=stop, cost=round(c_fin, 3), lessons=len(lessons))
+        log.write(kind="final", skill=skill.name, stop=stop, cost=round(c_fin, 3), lessons=len(lessons),
+                  calls={"final": usage_row(fin)})
 
     summary = {"run_id": run_id, "workspace": str(ws), "stop": stop, "score": review["score"],
                "passes": passes,

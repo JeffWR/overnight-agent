@@ -52,6 +52,7 @@ def _epoch(v):
 def parse_stream(lines, model: str) -> CallResult:
     """Parse `claude -p --output-format stream-json` output line by line."""
     res = CallResult(ok=False, text="", model=model)
+    partial: dict = {}     # per-message usage, in case the call dies before its result event
     for line in lines:
         line = line.strip()
         if not line:
@@ -61,7 +62,11 @@ def parse_stream(lines, model: str) -> CallResult:
         except json.JSONDecodeError:
             continue
         kind = ev.get("type")
-        if kind == "rate_limit_event":
+        if kind == "assistant":
+            msg = ev.get("message") or {}
+            if msg.get("usage"):
+                partial[msg.get("id") or len(partial)] = msg["usage"]   # one entry per message
+        elif kind == "rate_limit_event":
             info = ev.get("rate_limit_info") or {}
             util = info.get("utilization")
             res.readings.append(RateReading(
@@ -79,7 +84,27 @@ def parse_stream(lines, model: str) -> CallResult:
             res.turns = int(ev.get("num_turns") or 0)
             if not res.ok:
                 res.error = ev.get("terminal_reason") or ev.get("subtype") or "error"
+    if not res.usage and partial:
+        # Learned 2026-12-14: a pass that timed out cost 30 window points but logged ~0 tokens,
+        # because only the result event was read. Sum what the per-message events reported.
+        keys = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+        res.usage = {k: sum(int(u.get(k) or 0) for u in partial.values()) for k in keys}
+        res.usage["partial"] = True
     return res
+
+
+def usage_row(res: CallResult) -> dict:
+    """Compact per-call record for run logs: where the tokens went."""
+    u = res.usage or {}
+    row = {"model": res.model, "in": u.get("input_tokens", 0), "out": u.get("output_tokens", 0),
+           "cache_write": u.get("cache_creation_input_tokens", 0),
+           "cache_read": u.get("cache_read_input_tokens", 0),
+           "turns": res.turns, "sec": round(res.seconds), "usd": round(res.cost_usd, 4)}
+    if u.get("partial"):
+        row["partial"] = True
+    if res.error:
+        row["error"] = res.error[:80]
+    return row
 
 
 def run_claude(prompt: str, *, cwd: str, model: str, cfg: dict, max_turns: int = 10,
@@ -110,8 +135,13 @@ def run_claude(prompt: str, *, cwd: str, model: str, cfg: dict, max_turns: int =
     try:
         proc = subprocess.run(cmd, input=prompt, cwd=cwd, env=env, capture_output=True,
                               text=True, timeout=agent.get("call_timeout_sec", 1800))
-    except subprocess.TimeoutExpired:
-        return CallResult(ok=False, text="", model=model, seconds=time.time() - t0, error="timeout")
+    except subprocess.TimeoutExpired as e:
+        out = e.stdout or ""
+        if isinstance(out, bytes):
+            out = out.decode("utf-8", "replace")
+        res = parse_stream(out.splitlines(), model)   # keep the usage it reported before the kill
+        res.ok, res.seconds, res.error = False, time.time() - t0, "timeout"
+        return res
     except FileNotFoundError:
         return CallResult(ok=False, text="", model=model, error=f"claude not found: {cmd[0]}")
     res = parse_stream(proc.stdout.splitlines(), model)

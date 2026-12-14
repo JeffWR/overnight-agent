@@ -87,6 +87,11 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(s["source"], "stream")
         self.assertTrue((Path(s["workspace"]) / "MORNING.md").exists())
         self.assertLess(s["spent"], 50)
+        recs = [json.loads(l) for l in (self.tmp / "runs" / s["run_id"] / "log.jsonl").open()]
+        p1 = next(r for r in recs if r["kind"] == "pass")
+        self.assertEqual(p1["calls"]["build"]["cache_read"], 1000)    # per-role token breakdown
+        self.assertEqual(p1["calls"]["check"]["out"], 400)
+        self.assertIn("final", recs[-1]["calls"])
 
     def test_stops_near_share_using_real_percentage(self):
         cfg = make_env(self.tmp, FAKE_STEP=2, FAKE_WORDS=60)  # slow progress, 2% per call
@@ -148,6 +153,19 @@ class MeterTests(unittest.TestCase):
         r.cost_usd = 0.25
         m.observe(r); m.observe(r)
         self.assertAlmostEqual(m.spent(), 0.5)
+
+
+class StreamParsing(unittest.TestCase):
+    def test_usage_survives_a_missing_result_event(self):
+        from core.claude import parse_stream
+        u = {"input_tokens": 5, "output_tokens": 7, "cache_creation_input_tokens": 100,
+             "cache_read_input_tokens": 1000}
+        lines = [json.dumps({"type": "assistant", "message": {"id": i, "usage": u}})
+                 for i in ("a", "a", "b")]               # "a" repeats: one entry per message
+        r = parse_stream(lines, "sonnet")
+        self.assertFalse(r.ok)
+        self.assertEqual(r.usage["cache_creation_input_tokens"], 200)
+        self.assertTrue(r.usage["partial"])
 
 
 class ReviewParsing(unittest.TestCase):
