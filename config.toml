@@ -40,3 +40,12 @@ weights = { input = 1.0, output = 1.0, cache_creation = 1.0, cache_read = 0.1 }
 epsilon = 0.15                 # chance of trying a non-best model for a role (exploration)
 min_samples = 3                # passes a model needs before the tuner trusts its stats
 max_lessons = 12               # lessons kept per skill (oldest dropped)
+
+[hsbg]
+# Battlegrounds game capture (tools/hsbg/capture.py). The capture job runs under launchd and
+# only touches unprotected folders: it reads the game's logs and writes to archive_dir.
+logs_dir = "/Applications/Hearthstone/Logs"   # Hearthstone_<date>/Power.log folders live here
+archive_dir = "~/hsbg-archive"                # raw logs + parsed games; NOT under ~/Desktop (TCC)
+player = "Tourist"                            # your BattleTag name, before the #
+every_sec = 600                               # how often launchd runs the capture
+idle_sec = 300                                # a log untouched this long = no game in progress

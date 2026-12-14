@@ -1,0 +1,90 @@
+"""Offline tests for tools/hsbg/capture.py with a tiny synthetic Power.log."""
+import json
+import os
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools" / "hsbg"))
+import capture  # noqa: E402
+
+P = "D {t}.0000000 GameState.DebugPrintPower() - "
+
+
+def game(t0, place, me="Tourist#1"):
+    return "\n".join([
+        P.format(t=t0) + "CREATE_GAME",
+        P.format(t=t0) + f"PlayerID=8, PlayerName={me}",
+        P.format(t=t0) + "TAG_CHANGE Entity=GameEntity tag=TURN value=1 ",
+        P.format(t=t0) + f"TAG_CHANGE Entity={me} tag=PLAYER_TECH_LEVEL value=2 ",
+        P.format(t=t0) + f"TAG_CHANGE Entity={me} tag=PLAYER_LEADERBOARD_PLACE value={place} ",
+    ]) + "\n"
+
+
+class CaptureTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.logs = self.tmp / "Logs"
+        self.cfg = dict(capture.DEFAULTS, logs_dir=str(self.logs),
+                        archive_dir=str(self.tmp / "arch"), idle_sec=300)
+
+    def write_log(self, folder, text, age=600):
+        p = self.logs / folder / "Power.log"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+        t = time.time() - age
+        os.utime(p, (t, t))
+        return p
+
+    def games(self, day):
+        return json.loads((self.tmp / "arch" / "games" / f"{day}.json").read_text())
+
+    def test_captures_finished_games_once(self):
+        self.write_log("Hearthstone_2026_12_14_16_00_00", game("16:10:34.447", 3) + game("16:40:00.000", 1))
+        out = capture.run(self.cfg)
+        self.assertIn("2 finished games, 2 new", out[0])
+        self.assertEqual([g["placement"] for g in self.games("2026-12-14")], [3, 1])
+        self.assertEqual(capture.run(self.cfg), [])            # unchanged log: skipped
+        self.assertTrue((self.tmp / "arch" / "raw" / "Hearthstone_2026_12_14_16_00_00.Power.log.gz").exists())
+
+    def test_skips_log_being_written(self):
+        self.write_log("Hearthstone_2026_12_14_16_00_00", game("16:10:34.447", 3), age=10)
+        self.assertIn("still being written", capture.run(self.cfg)[0])
+        self.assertFalse((self.tmp / "arch" / "games").exists())
+
+    def test_after_midnight_goes_to_next_day(self):
+        self.write_log("Hearthstone_2026_12_14_23_30_00", game("23:45:00.000", 2) + game("00:20:00.000", 4))
+        capture.run(self.cfg)
+        self.assertEqual(len(self.games("2026-12-14")), 1)
+        self.assertEqual(self.games("2026-12-15")[0]["placement"], 4)
+
+    def test_grown_log_adds_only_new_games(self):
+        p = self.write_log("Hearthstone_2026_12_14_16_00_00", game("16:10:34.447", 3))
+        capture.run(self.cfg)
+        p.write_text(p.read_text() + game("17:00:00.000", 5))
+        t = time.time() - 600
+        os.utime(p, (t, t))
+        self.assertIn("2 finished games, 1 new", capture.run(self.cfg)[0])
+        self.assertEqual(len(self.games("2026-12-14")), 2)
+
+    def test_sync_into_repo(self):
+        self.write_log("Hearthstone_2026_12_14_16_00_00", game("16:10:34.447", 3))
+        capture.run(self.cfg)
+        repo = self.tmp / "repo"
+        (repo / "data" / "hsbg" / "games").mkdir(parents=True)
+        out = capture.sync(self.cfg, repo)
+        self.assertIn("1 new, 1 total", out[0])
+        self.assertTrue((repo / "data" / "hsbg" / "games" / "2026-12-14.md").exists())
+        self.assertIn("0 new, 1 total", capture.sync(self.cfg, repo)[0])
+
+    def test_plist_uses_archive_not_desktop(self):
+        body = capture.install(dict(self.cfg, archive_dir="~/hsbg-archive"), dry_run=True)
+        self.assertIn("hsbg-archive/bin/capture.py", body)
+        self.assertNotIn("Desktop", body)
+
+
+if __name__ == "__main__":
+    unittest.main()
