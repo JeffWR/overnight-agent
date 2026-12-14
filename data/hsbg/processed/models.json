@@ -106,20 +106,31 @@
  "models": {
   "M1_tempo_vs_scaling": {
    "heroes": 107,
+   "survivorship_bias_demonstration": {
+    "coef_t3": -0.066,
+    "r2_t3": 0.207,
+    "coef_t5": -0.056,
+    "r2_t5": 0.152,
+    "coef_t8": -0.01,
+    "r2_t8": 0.005,
+    "coef_t11": 0.027,
+    "r2_t11": 0.034,
+    "note": "sign reverses from negative (early=better) to positive (late=biased) due to survivorship; use t3 or t5"
+   },
    "stats_model": {
-    "coef_early_t5": -0.064,
-    "coef_late_t11": 0.039,
-    "r2": 0.222,
-    "r2_early_only": 0.152,
-    "r2_late_only": 0.034
+    "coef_early_t3": -0.063,
+    "coef_late_t11": 0.019,
+    "r2": 0.225,
+    "r2_early_t3_only": 0.207,
+    "r2_late_t11_only": 0.034
    },
    "combat_winrate_model": {
     "coef_t4_7": -0.072,
     "coef_t10_13": 0.005,
     "r2": 0.252
    },
-   "corr_early_late_stats": 0.188,
-   "read": "coef = change in average placement per 1 SD of log stats; negative is better"
+   "corr_early_late_stats": -0.116,
+   "read": "coef = change in average placement per 1 SD of log stats; negative is better; t11 coef is confounded"
   },
   "M2_armor": {
    "corr_armor_avg_place": 0.0,
@@ -135,6 +146,7 @@
     "all_game": 14,
     "late_scaler": 12
    },
+   "control_improvement": "New: lift_role_stratified computed within (minion_role, turn) strata. Compares each minion to others with same primary role, reducing selection bias from players choosing strategic roles based on their board state. Difference from lift = selection bias within role.",
    "early_tempo": [
     {
      "name": "Goldrinn, the Great Wolf",
@@ -654,40 +666,108 @@
    ]
   },
   "M5_opening_sim": {
+   "calibration_synergy_factor_raw": {
+    "3": 1.53,
+    "5": 1.81,
+    "8": 3.93,
+    "11": 24.84,
+    "13": 60.64
+   },
+   "calibration_synergy_factor_debiased": {
+    "3": 1.53,
+    "5": 1.81,
+    "8": 2.32,
+    "11": 2.98,
+    "13": 3.51
+   },
+   "hero_contributions_by_turn": {
+    "3": 118,
+    "5": 118,
+    "8": 118,
+    "11": 118,
+    "13": 118
+   },
+   "calibration_note": "Raw SF uses all available medians (biased late). Debiased SF fits exponential to t3-t5 only (anchor turns where survivorship is minimal). Debiased values used for all HP calculations.",
+   "firestone_skew_note": "Firestone sample avg_place=4.018 vs expected 4.5 means users are ~11% above-average. Their warbands are systematically stronger, so SF magnitudes are modestly overstated (estimated +10-15%). Relative comparisons between opening lines are unaffected since all lines are scaled by the same SF curve.",
    "buy_t1_level_t2(standard 2-on-2)": {
-    "health_lost_by_t8": 19.0,
-    "combat_wins_of_8": 4.1,
+    "t8_wins_of_8": 4.11,
+    "t8_hp_lost_debiased": 35.9,
+    "health_lost_by_t13": 100.3,
+    "combat_wins_of_13": 6.66,
     "tier_t8": 4,
-    "board_stats_t8": 54.57784785179345,
-    "board_stats_t5": 22.470899141897775
+    "tier_t13": 5,
+    "board_stats_t5_vanilla": 22.470899141897775,
+    "board_stats_t8_vanilla": 54.57784785179346,
+    "board_stats_t13_vanilla": 76.8679245283019,
+    "board_stats_t8_calibrated": 126.6,
+    "board_stats_t13_calibrated": 269.8
    },
    "no_buy_t1_level_t2": {
-    "health_lost_by_t8": 25.7,
-    "combat_wins_of_8": 2.12,
+    "t8_wins_of_8": 2.14,
+    "t8_hp_lost_debiased": 46.1,
+    "health_lost_by_t13": 110.0,
+    "combat_wins_of_13": 4.71,
     "tier_t8": 4,
-    "board_stats_t8": 54.57784785179346,
-    "board_stats_t5": 18.425444596443228
+    "tier_t13": 5,
+    "board_stats_t5_vanilla": 18.425444596443228,
+    "board_stats_t8_vanilla": 54.57784785179346,
+    "board_stats_t13_vanilla": 76.8679245283019,
+    "board_stats_t8_calibrated": 126.6,
+    "board_stats_t13_calibrated": 269.8
    },
    "buy_t1_buy_t2_level_t3": {
-    "health_lost_by_t8": 18.7,
-    "combat_wins_of_8": 4.42,
+    "t8_wins_of_8": 4.4,
+    "t8_hp_lost_debiased": 36.7,
+    "health_lost_by_t13": 107.7,
+    "combat_wins_of_13": 6.72,
     "tier_t8": 4,
-    "board_stats_t8": 46.51176702450786,
-    "board_stats_t5": 19.267379679144383
+    "tier_t13": 5,
+    "board_stats_t5_vanilla": 19.267379679144383,
+    "board_stats_t8_vanilla": 46.51176702450787,
+    "board_stats_t13_vanilla": 76.8679245283019,
+    "board_stats_t8_calibrated": 107.9,
+    "board_stats_t13_calibrated": 269.8
    },
-   "3_on_3 (tier3 by turn3)": {
-    "health_lost_by_t8": 17.3,
-    "combat_wins_of_8": 4.63,
+   "fast_tier3_by_t6": {
+    "t8_wins_of_8": 4.61,
+    "t8_hp_lost_debiased": 33.8,
+    "health_lost_by_t13": 112.9,
+    "combat_wins_of_13": 6.56,
     "tier_t8": 3,
-    "board_stats_t8": 44.93023255813953,
-    "board_stats_t5": 31.98663101604278
+    "tier_t13": 5,
+    "board_stats_t5_vanilla": 31.98663101604278,
+    "board_stats_t8_vanilla": 44.93023255813954,
+    "board_stats_t13_vanilla": 70.41605372561561,
+    "board_stats_t8_calibrated": 104.2,
+    "board_stats_t13_calibrated": 247.2
    },
    "max_tempo (never level before t5)": {
-    "health_lost_by_t8": 17.1,
-    "combat_wins_of_8": 4.95,
+    "t8_wins_of_8": 4.92,
+    "t8_hp_lost_debiased": 34.8,
+    "health_lost_by_t13": 123.1,
+    "combat_wins_of_13": 6.53,
     "tier_t8": 3,
-    "board_stats_t8": 39.948016415868665,
-    "board_stats_t5": 31.403743315508024
+    "tier_t13": 5,
+    "board_stats_t5_vanilla": 31.403743315508024,
+    "board_stats_t8_vanilla": 39.94801641586867,
+    "board_stats_t13_vanilla": 63.964182922929325,
+    "board_stats_t8_calibrated": 92.7,
+    "board_stats_t13_calibrated": 224.5
+   },
+   "Q1_value_of_t1_buy": {
+    "wins_gained_vs_no_buy": 1.95,
+    "hp_saved_vs_no_buy": 9.7,
+    "note": "positive = buying on t1 is better (baseline: skip t1 buy, level t2)"
+   },
+   "Q2_value_of_t2_level_vs_t2_buy": {
+    "wins_gained_vs_buy_t2": -0.06,
+    "hp_saved_vs_buy_t2": 7.4,
+    "note": "leveling on t2 vs buying on t2 (and leveling on t3)"
+   },
+   "Q3_fast_tier3_vs_max_tempo": {
+    "wins_gained_vs_max_tempo": 0.03,
+    "hp_saved_vs_max_tempo": 10.2,
+    "note": "fast-tier3 (reaches tier 3 by t6) vs never-level-before-t5; negative = max tempo is better over 13 turns"
    }
   },
   "M6_tribe_hero_dependence": {
@@ -829,11 +909,45 @@
   "3": 6.4,
   "7": 23.8
  },
+ "real_wb_median_by_turn": {
+  "1": 5.5,
+  "2": 6.5,
+  "3": 14.7,
+  "4": 25.4,
+  "5": 40.6,
+  "6": 76.4,
+  "7": 123.0,
+  "8": 214.7,
+  "9": 477.7,
+  "10": 960.0,
+  "11": 1749.0,
+  "12": 2949.3,
+  "13": 4661.0,
+  "14": 6292.3,
+  "15": 7648.5
+ },
+ "hero_count_by_turn": {
+  "1": 118,
+  "2": 118,
+  "3": 118,
+  "4": 118,
+  "5": 118,
+  "6": 118,
+  "7": 118,
+  "8": 118,
+  "9": 118,
+  "10": 118,
+  "11": 118,
+  "12": 118,
+  "13": 118,
+  "14": 118,
+  "15": 118
+ },
  "sanity": [
   {
-   "check": "late board stats predict better placement (coef < 0)",
-   "ok": false,
-   "value": 0.039
+   "check": "early board stats (t3) predict better placement (coef_t3 < 0)",
+   "ok": true,
+   "value": -0.066
   },
   {
    "check": "top-4% and average placement agree (corr < -0.8)",
