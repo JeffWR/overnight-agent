@@ -117,6 +117,10 @@ class StravaClient:
             params["before"] = int(before)
         return self._get("/athlete/activities", params)
 
+    def auth(self):
+        """Refresh and cache the OAuth token. Raises StravaError on failure."""
+        self._ensure_token()
+
     def pull_activities(self, days: int = 60) -> list:
         """Return all activities for the last *days* days (auto-paginates)."""
         after = int(time.time()) - days * 86400

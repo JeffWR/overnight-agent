@@ -171,6 +171,25 @@ class StravaClientTests(unittest.TestCase):
         finally:
             self._restore_urls()
 
+    def test_auth_public_method_refreshes_token(self):
+        c = self._patched_client()
+        try:
+            c.auth()
+            self.assertEqual(len(self.fake.refresh_calls), 1)
+            self.assertEqual(c._token, "fake_access_token")
+        finally:
+            self._restore_urls()
+
+    def test_auth_idempotent_when_valid(self):
+        future = int(time.time()) + 7200
+        c = self._patched_client(access_token="old_token", expires_at=future)
+        try:
+            c.auth()
+            self.assertEqual(len(self.fake.refresh_calls), 0)
+            self.assertEqual(c._token, "old_token")
+        finally:
+            self._restore_urls()
+
 
 class StravaConfTests(unittest.TestCase):
     def test_load_conf_missing_file(self):

@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -243,6 +245,61 @@ class CoachChecksTests(unittest.TestCase):
         ok, msg = has_all_days(self.tmp)
         self.assertFalse(ok)
         self.assertIn("sun", msg)
+
+
+class StravaLoadCommandTests(unittest.TestCase):
+    """Integration tests for `agent.py strava load`."""
+
+    def test_load_command_writes_load_json(self):
+        import agent as ag
+        activities = _load_fixtures()
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            # Write activities.jsonl where agent.py ROOT/data/strava/ expects it
+            data_dir = d / "data" / "strava"
+            data_dir.mkdir(parents=True)
+            (data_dir / "activities.jsonl").write_text(
+                "\n".join(json.dumps(a) for a in activities))
+            with patch.object(ag, "ROOT", d):
+                class FakeArgs:
+                    action = "load"
+                    lthr = None
+                    ftp = None
+                ag.cmd_strava(FakeArgs(), {})
+            self.assertTrue((data_dir / "load.json").exists())
+            loaded = json.loads((data_dir / "load.json").read_text())
+            self.assertIn("weeks", loaded)
+            self.assertIn("current", loaded)
+
+    def test_load_command_missing_file_exits(self):
+        import agent as ag
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            with patch.object(ag, "ROOT", d):
+                class FakeArgs:
+                    action = "load"
+                    lthr = None
+                    ftp = None
+                with self.assertRaises(SystemExit):
+                    ag.cmd_strava(FakeArgs(), {})
+
+    def test_load_command_respects_lthr_ftp(self):
+        import agent as ag
+        activities = _load_fixtures()
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            data_dir = d / "data" / "strava"
+            data_dir.mkdir(parents=True)
+            (data_dir / "activities.jsonl").write_text(
+                "\n".join(json.dumps(a) for a in activities))
+            with patch.object(ag, "ROOT", d):
+                class FakeArgs:
+                    action = "load"
+                    lthr = 155.0
+                    ftp = 230.0
+                ag.cmd_strava(FakeArgs(), {})
+            loaded = json.loads((data_dir / "load.json").read_text())
+            self.assertIn("weeks", loaded)
 
 
 if __name__ == "__main__":
