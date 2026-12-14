@@ -22,6 +22,7 @@ import os
 import platform
 import shutil
 import sys
+import time
 from core import tomlcompat as tomllib
 from pathlib import Path
 
@@ -85,9 +86,21 @@ def cmd_queue(args, cfg):
             detach.release(ROOT, cfg)
 
 
+def _until_ts(hhmm):
+    """Next occurrence of local HH:MM as a timestamp (today, or tomorrow if already past)."""
+    import datetime as dt
+    h, m = (int(x) for x in hhmm.split(":"))
+    now = dt.datetime.now()
+    t = now.replace(hour=h, minute=m, second=0, microsecond=0)
+    return (t if t > now else t + dt.timedelta(days=1)).timestamp()
+
+
 def _queue_run(args, cfg, q):
     # One shared budget across the night's tasks, in queue order.
     share = float(args.share if args.share is not None else cfg["budget"]["share"])
+    until = _until_ts(args.until) if getattr(args, "until", None) else None
+    if getattr(args, "no_wait", False):
+        cfg["budget"]["wait_for_reset"] = False   # stop at the cap; never continue into a new window
     left = share
     link = _hub_link()
     cache = _hub_cache()
@@ -100,6 +113,13 @@ def _queue_run(args, cfg, q):
         if left <= cfg["budget"]["reserve"]:
             print(f"budget used up ({share - left:.1f} of {share}); stopping queue")
             break
+        hours = args.hours
+        if until:
+            left_h = (until - time.time()) / 3600
+            if left_h < 0.25:
+                print(f"reached --until {args.until}; leaving the rest queued")
+                break
+            hours = min(hours or left_h, left_h)
         hid = t.get("hub_id")
         if hid and link:
             try:                       # skip orders cancelled on the website since they were claimed
@@ -119,7 +139,7 @@ def _queue_run(args, cfg, q):
         rules = hub.rules_text(cache.get("rules", []), t.get("agent_id")) if hid else ""
         try:
             s = loop.run(t["task"], t["skill"], cfg, share=cap, unit=args.unit,
-                         max_hours=args.hours, rules=rules)
+                         max_hours=hours, rules=rules)
         except Exception as e:
             t.update(status="failed", error=str(e)[:500])
             QUEUE.write_text(json.dumps(q, indent=2))
@@ -290,6 +310,10 @@ def cmd_start(args, cfg):
     for flag in ("share", "unit", "hours"):
         if getattr(args, flag) is not None:
             agent_args += [f"--{flag}", str(getattr(args, flag))]
+    if args.until and not args.task:
+        agent_args += ["--until", args.until]
+    if args.no_wait and not args.task:
+        agent_args += ["--no-wait"]
     if args.at:
         if args.task:
             raise SystemExit("--at works with the queue; queue the task first (`queue add`)")
@@ -365,11 +389,15 @@ def main(argv=None):
     q = sub.add_parser("queue"); q.add_argument("action", choices=["add", "list", "run", "import"])
     q.add_argument("task", nargs="?"); q.add_argument("--skill", default="research")
     q.add_argument("--not-before", help="run: wait until this local HH:MM before starting")
+    q.add_argument("--until", help="run: hard stop at this local HH:MM; the rest stays queued")
+    q.add_argument("--no-wait", action="store_true", help="run: stop at the cap, don't wait for a reset")
     budget_flags(q); fg_flag(q); q.set_defaults(fn=cmd_queue)
     st = sub.add_parser("start", help="run the queue (or one --task) detached from this session")
     st.add_argument("--task"); st.add_argument("--skill", default="research")
     st.add_argument("--nohup", action="store_true", help="use setsid/nohup instead of launchd")
     st.add_argument("--at", help="HH:MM: launch now, detached, and start the queue at this local time")
+    st.add_argument("--until", help="HH:MM: hard stop; tasks not started by then stay queued")
+    st.add_argument("--no-wait", action="store_true", help="stop at the share cap instead of waiting for the reset")
     budget_flags(st); st.set_defaults(fn=cmd_start)
     sub.add_parser("status").set_defaults(fn=cmd_status)
     sub.add_parser("stop").set_defaults(fn=cmd_stop)

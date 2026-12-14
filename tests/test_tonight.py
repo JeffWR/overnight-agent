@@ -69,6 +69,31 @@ class CapThenResume(unittest.TestCase):
             finals += [json.loads(l) for l in log.read_text().splitlines() if '"final"' in l]
         self.assertEqual(len(finals), 3)                             # no wasted summaries
 
+    def test_until_leaves_tasks_queued_and_no_wait_stops_at_cap(self):
+        import agent
+        from test_agent import make_env
+        tmp = Path(tempfile.mkdtemp())
+        cfg = make_env(tmp, FAKE_STEP=6, FAKE_WORDS=60)
+        cfg["budget"]["per_window"] = True
+        (tmp / "window.json").write_text(json.dumps({"pct": 70.0, "resets_at": time.time() + 3600}))
+        slept = []
+        orig = (loop.time.sleep, agent.QUEUE, loop.run)
+        loop.time.sleep = slept.append
+        agent.QUEUE = tmp / "queue.json"
+        agent.loop.run = lambda task, skill, cfg, **kw: orig[2](task, skill, cfg, root=tmp, **kw)
+        try:
+            q = [{"task": "T0", "skill": "research", "status": "pending"}]
+            args = type("A", (), {"share": 40, "unit": None, "hours": 1, "until": None, "no_wait": True})()
+            agent._queue_run(args, cfg, q)
+            self.assertEqual(slept, [])                       # --no-wait: never slept for a reset
+            past = (dt.datetime.now() + dt.timedelta(minutes=5)).strftime("%H:%M")
+            q2 = [{"task": "T1", "skill": "research", "status": "pending"}]
+            args.until = past                                 # < 15 min left: start nothing
+            agent._queue_run(args, cfg, q2)
+            self.assertEqual(q2[0]["status"], "pending")
+        finally:
+            loop.time.sleep, agent.QUEUE, agent.loop.run = orig
+
 
 if __name__ == "__main__":
     unittest.main()
