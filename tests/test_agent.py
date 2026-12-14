@@ -98,7 +98,15 @@ class MeterTests(unittest.TestCase):
     def cfg(self):
         c = tomllib.loads((ROOT / "config.toml").read_text())
         c["budget"]["probes"] = ["stream", "tokens"]
+        c["budget"]["per_window"] = False
         return c
+
+    def test_per_window_cap_is_absolute(self):
+        c = self.cfg()
+        c["budget"]["per_window"] = True
+        m = Meter(c, "window_pct", 80, window_tokens=1e12)
+        m.observe(self.call(60, 1000))      # others already used 60% of this window
+        self.assertAlmostEqual(m.remaining(), 20, places=3)
 
     def call(self, pct, resets_at, tokens=1000):
         return CallResult(ok=True, text="", model="x",

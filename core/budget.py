@@ -166,7 +166,11 @@ class Meter:
         self.tokens_at_last_reading = self.tokens
 
     def _ledger_base(self, key, base: float) -> float:
-        if not (self.per_window and self.ledger):
+        if self.per_window:
+            # Learned 2026-12-13: Jeff means "never push the window above share%", counting
+            # everyone's use (his own, this chat, the agent). So the base is always 0.
+            return 0.0
+        if not self.ledger:
             return base
         try:
             book = json.loads(self.ledger.read_text()) if self.ledger.exists() else {}
