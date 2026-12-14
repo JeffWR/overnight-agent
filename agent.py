@@ -61,6 +61,12 @@ def cmd_queue(args, cfg):
         q.append({"task": args.task, "skill": args.skill, "status": "pending"})
         QUEUE.write_text(json.dumps(q, indent=2))
         print(f"queued #{len(q)}: [{args.skill}] {args.task}")
+    elif args.action == "import":       # a JSON list of {"task", "skill"} (e.g. plans/*.json)
+        new = json.loads(Path(args.task).read_text())
+        q += [{"task": t["task"], "skill": t.get("skill", "research"), "status": "pending",
+               "title": t.get("title", t["task"][:60])} for t in new]
+        QUEUE.write_text(json.dumps(q, indent=2))
+        print(f"queued {len(new)} task(s); {sum(t['status'] == 'pending' for t in q)} pending")
     elif args.action == "list":
         for i, t in enumerate(q, 1):
             print(f"{i:>2}. {t['status']:<8} [{t['skill']}] {t['task']}")
@@ -339,7 +345,7 @@ def main(argv=None):
 
     r = sub.add_parser("run"); r.add_argument("task"); r.add_argument("--skill", default="research")
     budget_flags(r); fg_flag(r); r.set_defaults(fn=cmd_run)
-    q = sub.add_parser("queue"); q.add_argument("action", choices=["add", "list", "run"])
+    q = sub.add_parser("queue"); q.add_argument("action", choices=["add", "list", "run", "import"])
     q.add_argument("task", nargs="?"); q.add_argument("--skill", default="research")
     budget_flags(q); fg_flag(q); q.set_defaults(fn=cmd_queue)
     st = sub.add_parser("start", help="run the queue (or one --task) detached from this session")

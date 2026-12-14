@@ -1,0 +1,50 @@
+name = "code"
+description = "Build a feature in a GitHub repo and push it to its own branch for review (BRANCH.md)."
+deliverable = "BRANCH.md"
+done_score = 8
+
+# The task text must contain three lines:
+#   REPO: owner/name      BASE: branch to start from      BRANCH: overnight/<feature>
+# The agent clones into ./repo, works only on BRANCH and pushes after every pass, so a
+# half-finished night still leaves reviewable work. It never touches any other branch.
+
+[roles.build]
+prompt = "build.md"
+models = ["sonnet"]
+max_turns = 60
+disallowed_tools = ["Bash(rm -rf /:*)", "Bash(sudo:*)", "Bash(git push --force:*)",
+                    "Bash(git push -f:*)", "Bash(git push origin main:*)", "Bash(git push origin master:*)",
+                    "Bash(git push --delete:*)", "Bash(gh pr merge:*)", "Bash(gh repo delete:*)"]
+
+[roles.check]
+prompt = "check.md"
+models = ["sonnet"]
+max_turns = 12
+allowed_tools = ["Read", "Glob", "Grep", "Bash(git -C repo log:*)", "Bash(git -C repo diff:*)",
+                 "Bash(git -C repo status:*)"]
+
+[roles.compress]
+prompt = "compress.md"
+models = ["haiku"]
+max_turns = 4
+every = 4
+notes_max_chars = 6000
+
+[roles.final]
+prompt = "final.md"
+models = ["haiku"]
+max_turns = 6
+
+[[checks]]
+type = "file_exists"
+path = "BRANCH.md"
+
+[[checks]]
+type = "python"
+func = "pushed"
+label = "branch pushed, nothing unpushed"
+
+[[checks]]
+type = "python"
+func = "only_on_branch"
+label = "working on the task's branch"
