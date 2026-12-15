@@ -1,0 +1,47 @@
+name = "coach"
+description = "Ironman training coach: reads Strava load data + HQ focus, writes next week's plan (plan.md)."
+deliverable = "plan.md"
+done_score = 8
+
+[roles.build]
+prompt = "build.md"
+models = ["sonnet"]
+max_turns = 30
+disallowed_tools = ["Bash(rm -rf:*)", "Bash(git push:*)", "Bash(sudo:*)"]
+
+[roles.check]
+prompt = "check.md"
+models = ["sonnet"]
+max_turns = 6
+allowed_tools = ["Read", "Glob", "Grep"]
+
+[roles.compress]
+prompt = "compress.md"
+models = ["haiku"]
+max_turns = 4
+every = 3
+notes_max_chars = 6000
+
+[roles.final]
+prompt = "final.md"
+models = ["haiku"]
+max_turns = 4
+
+[[checks]]
+type = "file_exists"
+path = "plan.md"
+
+[[checks]]
+type = "min_words"
+path = "plan.md"
+value = 400
+
+[[checks]]
+type = "python"
+func = "has_sections"
+label = "plan.md has overview + weekly sessions + rationale"
+
+[[checks]]
+type = "python"
+func = "has_all_days"
+label = "plan covers all 7 days Mon-Sun"

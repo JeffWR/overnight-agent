@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from core import detach, hub, loop, skills  # noqa: E402
+from core import detach, hub, loop, skills, strava  # noqa: E402
 from core.budget import Meter  # noqa: E402
 from core.tuner import Tuner  # noqa: E402
 
@@ -281,6 +281,63 @@ def _hub_install(cfg, args):
         print("Add this line with `crontab -e`:\n" + line)
 
 
+# ---------------------------------------------------------------- strava
+def _strava_client():
+    """Load Strava config and return a StravaClient, or raise SystemExit."""
+    conf = strava.load_conf()
+    if not conf:
+        raise SystemExit(
+            f"No Strava config found at {strava.CONF}.\n"
+            "Create it with client_id, client_secret and refresh_token.\n"
+            "Get them at https://www.strava.com/settings/api (create an app, authorise it).")
+    return strava.StravaClient(conf)
+
+
+def cmd_strava(args, cfg):
+    if args.action == "auth":
+        client = _strava_client()
+        try:
+            client.auth()
+        except strava.StravaError as e:
+            raise SystemExit(f"Strava auth failed: {e}")
+        strava.save_conf(client.conf)
+        print(f"Authenticated. Token expires at {int(client._expires_at)}. Saved to {strava.CONF}.")
+    elif args.action == "pull":
+        client = _strava_client()
+        days = args.days
+        print(f"Pulling activities for the last {days} days...", flush=True)
+        try:
+            activities = client.pull_activities(days=days)
+        except strava.StravaError as e:
+            raise SystemExit(f"Strava pull failed: {e}")
+        strava.save_conf(client.conf)   # cache refreshed token
+        out = ROOT / "data" / "strava" / "activities.jsonl"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("w") as f:
+            for a in activities:
+                f.write(json.dumps(a) + "\n")
+        print(f"Wrote {len(activities)} activities to {out}.")
+    elif args.action == "load":
+        import importlib.util
+        _script = Path(__file__).resolve().parent / "tools" / "training_load.py"
+        spec = importlib.util.spec_from_file_location("training_load", _script)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        inp = ROOT / "data" / "strava" / "activities.jsonl"
+        if not inp.exists():
+            raise SystemExit(f"No activities file at {inp}. Run `python3 agent.py strava pull` first.")
+        out = ROOT / "data" / "strava" / "load.json"
+        lthr = args.lthr if args.lthr is not None else mod.DEFAULT_LTHR
+        ftp  = args.ftp  if args.ftp  is not None else mod.DEFAULT_FTP
+        result = mod.compute(inp, out, lthr=lthr, ftp=ftp)
+        for w in result["weeks"]:
+            print(mod._fmt_row(w))
+        cur = result.get("current") or {}
+        if cur:
+            print(f"\nCurrent PMC  CTL={cur['ctl']}  ATL={cur['atl']}  TSB={cur['tsb']}")
+        print(f"Wrote {out}.")
+
+
 # ---------------------------------------------------------------- other
 def cmd_usage(args, cfg):
     tuner = Tuner(cfg, ROOT)
@@ -414,6 +471,14 @@ def main(argv=None):
     h.add_argument("--nohup", action="store_true", help="tick: start runs with setsid, not launchd")
     h.add_argument("--dry-run", action="store_true")
     h.set_defaults(fn=cmd_hub)
+    sv = sub.add_parser("strava", help="pull Strava activities (~/.config/overnight-agent/strava.json)")
+    sv.add_argument("action", choices=["auth", "pull", "load"])
+    sv.add_argument("--days", type=int, default=60, help="pull: days of history (default 60)")
+    sv.add_argument("--lthr", type=float, default=None,
+                    help="load: lactate threshold HR (default: %(default)s, uses tool default)")
+    sv.add_argument("--ftp", type=float, default=None,
+                    help="load: functional threshold power in watts (default: %(default)s, uses tool default)")
+    sv.set_defaults(fn=cmd_strava)
 
     args = p.parse_args(argv)
     cfg = load_config(Path(args.config))
