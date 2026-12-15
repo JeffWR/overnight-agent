@@ -1,0 +1,37 @@
+name = "brief"
+description = "Morning brief: today's schedule, training, top priorities, and overnight agent work."
+deliverable = "brief.md"
+done_score = 8
+
+[roles.build]
+prompt = "build.md"
+models = ["sonnet"]
+max_turns = 20
+disallowed_tools = ["Bash(rm -rf:*)", "Bash(sudo:*)", "Bash(curl:*)", "Bash(wget:*)"]
+
+[roles.check]
+prompt = "check.md"
+models = ["sonnet"]
+max_turns = 8
+allowed_tools = ["Read", "Glob", "Grep"]
+
+[roles.compress]
+prompt = "compress.md"
+models = ["haiku"]
+max_turns = 4
+every = 4
+notes_max_chars = 4000
+
+[roles.final]
+prompt = "final.md"
+models = ["haiku"]
+max_turns = 6
+
+[[checks]]
+type = "file_exists"
+path = "brief.md"
+
+[[checks]]
+type = "python"
+func = "has_sections"
+label = "brief.md has all four required sections"
