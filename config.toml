@@ -40,3 +40,14 @@ weights = { input = 1.0, output = 1.0, cache_creation = 1.0, cache_read = 0.1 }
 epsilon = 0.15                 # chance of trying a non-best model for a role (exploration)
 min_samples = 3                # passes a model needs before the tuner trusts its stats
 max_lessons = 12               # lessons kept per skill (oldest dropped)
+
+[notion]
+# Notion integration: auth token in ~/.config/overnight-agent/notion.json
+# Replace placeholder IDs with real Notion database/page IDs (32-char hex, no dashes).
+# Find them in the Notion URL: notion.so/<workspace>/<id>?v=...
+report_parent = "REPLACE_WITH_NOTION_PAGE_ID"   # page that receives push-report pages
+
+[notion.databases]
+reminders_tasks = "REPLACE_WITH_DB_ID"   # Reminders & Tasks database
+agents          = "REPLACE_WITH_DB_ID"   # Agents database
+training_log    = "REPLACE_WITH_DB_ID"   # Training Log database

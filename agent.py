@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from core import detach, hub, loop, skills  # noqa: E402
+from core import detach, hub, loop, notion, skills  # noqa: E402
 from core.budget import Meter  # noqa: E402
 from core.tuner import Tuner  # noqa: E402
 
@@ -281,6 +281,61 @@ def _hub_install(cfg, args):
         print("Add this line with `crontab -e`:\n" + line)
 
 
+# ---------------------------------------------------------------- notion
+def _notion_client(cfg) -> "notion.NotionClient":
+    conf = notion.load_conf()
+    if not conf:
+        raise SystemExit(
+            f"Notion not configured. Create {notion.CONF} with {{\"token\": \"secret_...\"}} "
+            "(chmod 600). Get a token at notion.so/my-integrations.")
+    return notion.NotionClient(conf)
+
+
+def cmd_notion(args, cfg):
+    if args.action == "pull":
+        client = _notion_client(cfg)
+        databases = (cfg.get("notion") or {}).get("databases") or {}
+        if not databases:
+            raise SystemExit("No databases configured. Add [notion.databases] to config.toml.")
+        out_dir = ROOT / "data" / "notion"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for name, db_id in databases.items():
+            if db_id.startswith("REPLACE_"):
+                print(f"skip {name}: placeholder ID not set in config.toml")
+                continue
+            print(f"pulling {name} ({db_id[:8]}...)...", flush=True)
+            try:
+                pages = client.query_database(db_id)
+            except notion.NotionError as e:
+                print(f"  error: {e}")
+                continue
+            out = out_dir / f"{name}.jsonl"
+            with out.open("w") as f:
+                for page in pages:
+                    f.write(json.dumps(page) + "\n")
+            print(f"  wrote {len(pages)} pages to {out}")
+
+    elif args.action == "push-report":
+        client = _notion_client(cfg)
+        parent_id = (cfg.get("notion") or {}).get("report_parent") or ""
+        if not parent_id or parent_id.startswith("REPLACE_"):
+            raise SystemExit("report_parent not set in config.toml [notion].")
+        path = Path(args.file)
+        if not path.exists():
+            raise SystemExit(f"File not found: {args.file}")
+        text = path.read_text(errors="ignore")
+        title = path.stem
+        blocks = notion._text_blocks(text)
+        try:
+            page = client.create_page(parent_id, title, children=blocks[:100])
+            page_id = page.get("id", "?")
+            if len(blocks) > 100:
+                client.append_block_children(page_id, blocks[100:])
+            print(f"Created Notion page '{title}' (id {page_id}) under {parent_id[:8]}...")
+        except notion.NotionError as e:
+            raise SystemExit(f"push-report failed: {e}")
+
+
 # ---------------------------------------------------------------- other
 def cmd_usage(args, cfg):
     tuner = Tuner(cfg, ROOT)
@@ -414,6 +469,10 @@ def main(argv=None):
     h.add_argument("--nohup", action="store_true", help="tick: start runs with setsid, not launchd")
     h.add_argument("--dry-run", action="store_true")
     h.set_defaults(fn=cmd_hub)
+    nt = sub.add_parser("notion", help="sync Notion Command Center (token: ~/.config/overnight-agent/notion.json)")
+    nt.add_argument("action", choices=["pull", "push-report"])
+    nt.add_argument("file", nargs="?", help="push-report: path to the report file")
+    nt.set_defaults(fn=cmd_notion)
 
     args = p.parse_args(argv)
     cfg = load_config(Path(args.config))
