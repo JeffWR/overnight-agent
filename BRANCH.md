@@ -1,48 +1,74 @@
-# skills/brief: morning brief
+# overnight/integration: coach + brief + career skills merged
 
-Branch: `overnight/brief-skill`
-Compare: https://github.com/JeffWR/overnight-agent/compare/claude/project-thread-tq7d63...overnight/brief-skill
+Branch: `overnight/integration`
+Compare: https://github.com/JeffWR/overnight-agent/compare/claude/project-thread-tq7d63...overnight/integration
+
+## Merged branches
+
+| Branch | Commits | What it adds |
+|---|---|---|
+| `overnight/coach-skill` | 91d1964, d962225, e3bef63 | Strava pull, training-load calculator, Ironman coach skill |
+| `overnight/brief-skill` | 60dfd2c, 013fd38 | Morning brief skill (ICS calendar + Strava + HQ context) |
+| `overnight/career-skill` | 5482390 | Resume tailoring, cover note, interview questions |
+
+## Conflicts resolved
+
+**`agent.py` (~line 549):** both `coach-skill` and `brief-skill` added a new subcommand
+parser after the `hq` block.  `coach-skill` added `strava`; `brief-skill` added `brief`.
+Resolution: include both parsers in sequence (strava, then brief).
+
+No other conflicts.  `core/hub.py`, `core/loop.py`, `core/strava.py`, and all skill folders
+touched non-overlapping lines.
 
 ## What works
 
-- **`python3 agent.py brief`** — gathers inputs (calendar, Strava, HQ, overnight runs), runs the
-  brief skill (Claude writes `brief.md`), prints it, and posts it to HQ as "Daily brief YYYY-MM-DD".
-- **`python3 agent.py brief --dry-run`** — prints the gathered JSON without calling Claude.
-- **`python3 agent.py brief --schedule --at 06:30`** — installs a launchd job (macOS) or cron line
-  (Linux) to run the brief every morning at 06:30.
-- **`python3 agent.py brief --no-post`** — write the brief locally only, don't post to HQ.
-- **`python3 agent.py brief --date 2026-12-14`** — brief for a specific date.
-
-## How to try it
-
+### `python3 agent.py strava <action>`
+Pull Strava activities and compute training load:
 ```bash
-# 1. Add a calendar config (skip if you have no ICS feed):
-mkdir -p ~/.config/overnight-agent
-echo '{"url": "https://calendar.google.com/calendar/ical/...your.ics"}' \
-  > ~/.config/overnight-agent/calendar.json
-chmod 600 ~/.config/overnight-agent/calendar.json
-
-# 2. Run a dry-run to check inputs:
-python3 agent.py brief --dry-run
-
-# 3. Run the real brief (requires Claude Code and HQ connected):
-python3 agent.py brief --no-post   # local only first time
-python3 agent.py brief             # + posts to HQ
-
-# 4. Schedule it at 6:30 AM:
-python3 agent.py brief --schedule --at 06:30
+python3 agent.py strava auth             # save OAuth tokens to ~/.config/overnight-agent/strava.json
+python3 agent.py strava pull --days 60   # write data/strava/activities.jsonl
+python3 agent.py strava load             # print weekly TSS / PMC; write data/strava/load.json
+python3 agent.py strava load --lthr 155 --ftp 250
 ```
 
-## Jeff must do (before the brief can post)
+### `python3 agent.py run --skill coach "Research tapering for an Ironman"`
+Ironman coach skill: reads `data/strava/load.json` (if present), runs build → check loop,
+writes `MORNING.md` with training-load context.
 
-### SQL: add `hq_agent_post_brief` to the ProjectHub HQ database
+### `python3 agent.py brief`
+Morning brief: gathers ICS calendar, Strava, HQ orders, overnight run results, runs the
+brief skill, writes `brief.md`, and optionally posts it to HQ.
+```bash
+python3 agent.py brief --dry-run              # print inputs only, skip Claude
+python3 agent.py brief --no-post              # local brief only
+python3 agent.py brief --date 2026-12-14      # specific date
+python3 agent.py brief --schedule --at 06:30  # install daily launchd/cron job
+```
 
-The brief posts as a free-standing report (no order). Add this function to
-`supabase-hq.sql` in `JeffWR/ProjectHub` and run it in the Supabase SQL editor:
+### `python3 agent.py run --skill career "Tailor resume for <job posting URL>"`
+Career skill: researches the company, writes `resume.md` (tailored, honest reorder/reword),
+`cover.md` (3-para cover note), and `questions.md` (5 likely interview Qs with approach notes).
+Free checks: resume ≤700 words, all employers verified against base_resume.md, cover ≥80 words.
+
+Weekly job-search template: `docs/career-search.md`.
+
+## Checks run
+
+```
+python3 -m unittest discover -s tests
+```
+**116 tests, all pass.**  Covers:
+- Strava OAuth, pull, weekly-TSS, PMC (CTL/ATL/TSB), training-load JSON
+- Brief: ICS parsing (one-time/all-day/RRULE DAILY/WEEKLY), Strava fixture, hub.post_brief,
+  hub_context, full gather(), checks.py has_sections()
+- Career: word count, employer verification, cover length, 5-question requirement
+
+## Jeff must do
+
+### SQL for the brief feature
+Add `hq_agent_post_brief` to `JeffWR/ProjectHub` (`supabase-hq.sql`) and run once:
 
 ```sql
--- Table to hold free-standing agent reports (briefs, digests, etc.)
--- Run once; re-running is safe.
 create table if not exists agent_briefs (
   id          bigint generated always as identity primary key,
   device_id   uuid not null references agent_devices(id),
@@ -50,80 +76,50 @@ create table if not exists agent_briefs (
   body        text,
   created_at  timestamptz not null default now()
 );
-
--- RLS: only the owning user can read their own briefs.
 alter table agent_briefs enable row level security;
-
 drop policy if exists "owner reads briefs" on agent_briefs;
 create policy "owner reads briefs" on agent_briefs
   for select using (
     device_id in (select id from agent_devices where user_id = auth.uid())
   );
-
--- RPC called by the agent.  Verifies the device token, inserts the row.
 create or replace function hq_agent_post_brief(
-  p_token text,
-  p_title text,
-  p_body  text default null
-) returns void
-language plpgsql security definer as $$
-declare
-  v_device_id uuid;
+  p_token text, p_title text, p_body text default null
+) returns void language plpgsql security definer as $$
+declare v_device_id uuid;
 begin
-  select id into v_device_id
-  from agent_devices
-  where token = p_token
-  limit 1;
-
-  if v_device_id is null then
-    raise exception 'invalid token';
-  end if;
-
-  insert into agent_briefs (device_id, title, body)
-  values (v_device_id, p_title, p_body);
-end;
-$$;
+  select id into v_device_id from agent_devices where token = p_token limit 1;
+  if v_device_id is null then raise exception 'invalid token'; end if;
+  insert into agent_briefs (device_id, title, body) values (v_device_id, p_title, p_body);
+end; $$;
 ```
 
-> **Note on duplicate policy guard:** `drop policy if exists` before `create policy` makes
-> re-running this SQL idempotent — same pattern as the rest of `supabase-hq.sql`.
+### Config files needed at runtime (not committed)
 
-### calendar.json config
+| File | Purpose |
+|---|---|
+| `~/.config/overnight-agent/strava.json` | Strava OAuth tokens (created by `strava auth`) |
+| `~/.config/overnight-agent/calendar.json` | `{"url": "https://…ics"}` for ICS feed |
+| `~/.config/overnight-agent/hub.json` | HQ device token (created by `hq connect`) |
 
-Create `~/.config/overnight-agent/calendar.json` (chmod 600):
-```json
-{"url": "https://calendar.google.com/calendar/ical/YOUR_CALENDAR_ID/basic.ics"}
-```
-Any public or authenticated ICS URL works. macOS Calendar also exports ICS URLs.
+### Career skill: provide a base resume
 
-### Strava data
-
-If `data/strava/activities.jsonl` exists (written by `python3 agent.py strava pull` from the
-`overnight/coach-skill` branch), the brief will include recent training automatically.
-
-## Checks run
+Place your base resume at a path the skill can read (configure in the task prompt or
+`skills/career/skill.toml`).  Example task:
 
 ```
-python3 -m unittest discover -s tests
+agent.py run --skill career \
+  "Tailor ~/Documents/resume.md for https://example.com/job/12345"
 ```
-56 tests, all pass. 27 new tests cover:
-- ICS parsing: one-time events, all-day events spanning today, RRULE DAILY/WEEKLY with BYDAY
-- Edge cases: unfolded lines, empty ICS, events that do not fall on today
-- Strava: fixture loading, old-activity cutoff, summarise_activity(), missing file, malformed lines
-- Hub.post_brief() RPC call and body truncation
-- hub_context() with fake HQ server
-- Full gather() with and without data
-- checks.py has_sections() pass and fail paths
 
-## What's unfinished
+The `docs/career-search.md` template has a weekly "find 10 internships" workflow.
+Update the year (currently shows 'summer 2025 or rolling' example text — stale).
 
-- The brief skill runs through the full Claude loop (build → check → compress → final), which costs
-  budget. For a ~400-word brief this is 1–2 passes; it could be a single fast call if Jeff wants
-  to optimise cost later.
-- If Jeff's HQ does not yet have the `hq_agent_post_brief` function, posting will fail with a
-  hub.HubError; the brief is still written locally and the error is printed without crashing.
-- The ICS parser handles FREQ=DAILY and FREQ=WEEKLY with BYDAY. It does not handle MONTHLY,
-  YEARLY, complex EXDATE exclusions, or VTIMEZONE blocks (all DTSTART values are treated as
-  local time). Sufficient for a typical Google/Apple calendar.
-- `overnight_runs` reads from `runs/*/log.jsonl` (the agent's runs directory per config). If Jeff
-  keeps runs elsewhere, update `cfg["agent"]["runs_dir"]`.
+## What's not finished
+
+- Brief cost: runs the full build→check loop (1–2 passes, ~1–2% budget). A single fast
+  call would be cheaper; not worth optimising until usage is clearer.
+- Strava OAuth: `strava auth` opens a local callback server. The redirect URI must be
+  registered in your Strava API app settings (`http://localhost:8000/callback`).
+- ICS parser: handles `FREQ=DAILY` and `FREQ=WEEKLY` with `BYDAY`. Does not handle
+  `MONTHLY`, `YEARLY`, complex `EXDATE`, or `VTIMEZONE` (all times treated as local).
+- `docs/career-search.md` example text references 'summer 2025'; update to current year.
