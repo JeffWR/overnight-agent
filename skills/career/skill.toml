@@ -1,0 +1,71 @@
+name = "career"
+description = """Tailor a resume and write a cover note for a job posting.
+Task must include:
+  BASE_RESUME: path to base resume markdown file (or inline markdown after the colon)
+  JOB: URL or inline job description text
+Outputs: resume.md (tailored), cover.md (cover note), questions.md (5 interview Qs).
+"""
+deliverable = "resume.md"
+done_score = 8
+
+[roles.build]
+prompt = "build.md"
+models = ["sonnet", "haiku"]
+max_turns = 30
+disallowed_tools = ["Bash(rm -rf:*)", "Bash(git push:*)", "Bash(sudo:*)"]
+
+[roles.check]
+prompt = "check.md"
+models = ["sonnet"]
+max_turns = 4
+allowed_tools = ["Read", "Glob", "Grep"]
+
+[roles.compress]
+prompt = "compress.md"
+models = ["haiku"]
+max_turns = 4
+every = 3
+notes_max_chars = 5000
+
+[roles.final]
+prompt = "final.md"
+models = ["haiku"]
+max_turns = 4
+
+# Free checks (zero tokens)
+[[checks]]
+type = "file_exists"
+path = "resume.md"
+label = "resume.md exists"
+
+[[checks]]
+type = "file_exists"
+path = "cover.md"
+label = "cover.md exists"
+
+[[checks]]
+type = "file_exists"
+path = "questions.md"
+label = "questions.md exists"
+
+[[checks]]
+type = "min_words"
+path = "resume.md"
+value = 200
+label = "resume min words"
+
+[[checks]]
+type = "min_words"
+path = "cover.md"
+value = 80
+label = "cover min words"
+
+[[checks]]
+type = "python"
+func = "resume_length_ok"
+label = "resume fits one page (<=700 words)"
+
+[[checks]]
+type = "python"
+func = "no_invented_employers"
+label = "no invented employers"
