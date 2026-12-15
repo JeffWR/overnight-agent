@@ -1,0 +1,3 @@
+{"at": "2026-12-07T20:00:00", "kind": "start", "run_id": "20261207-200000-research-old-run", "skill": "research", "task": "Research old topic from last week", "unit": "window_pct", "share": 20.0, "reserve": 5, "pass_cost_est": 0.0, "window_at_start": 5.0, "probe": "stream"}
+{"at": "2026-12-07T20:08:00", "kind": "pass", "skill": "research", "n": 1, "model": "sonnet", "score": 8.0, "gain": 8.0, "done": true, "checks_ok": true, "cost": 2.0, "spent": 2.0, "tokens": 80000, "work_cost": 2.0, "compress_cost": null, "real_delta": 2.0, "notes_chars": 1200, "notes_limit": 6000, "probe": "stream", "build_ok": true, "error": null, "issues": []}
+{"at": "2026-12-07T20:10:00", "kind": "final", "skill": "research", "stop": "done", "cost": 0.2, "lessons": 0}

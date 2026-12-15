@@ -1,0 +1,16 @@
+{
+  "run_id": "20261207-200000-research-old-run",
+  "workspace": "workspace/20261207-200000-research-old-run",
+  "stop": "done",
+  "score": 8.0,
+  "passes": 1,
+  "unit": "window_pct",
+  "share": 20.0,
+  "spent": 2.0,
+  "window_now": 7.0,
+  "source": "stream",
+  "per_window": true,
+  "windows_seen": 1,
+  "tokens_weighted": 80000,
+  "cost_usd": 0.0
+}

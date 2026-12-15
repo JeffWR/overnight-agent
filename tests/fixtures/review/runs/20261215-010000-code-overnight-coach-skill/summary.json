@@ -1,0 +1,16 @@
+{
+  "run_id": "20261215-010000-code-overnight-coach-skill",
+  "workspace": "workspace/20261215-010000-code-overnight-coach-skill",
+  "stop": "done",
+  "score": 8.5,
+  "passes": 2,
+  "unit": "window_pct",
+  "share": 30.0,
+  "spent": 6.0,
+  "window_now": 21.8,
+  "source": "stream",
+  "per_window": true,
+  "windows_seen": 1,
+  "tokens_weighted": 242000,
+  "cost_usd": 0.0
+}

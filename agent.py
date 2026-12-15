@@ -13,6 +13,8 @@
   python3 agent.py hq connect --url .. --key .. --token ..   # link to project-hubs.com/hq
   python3 agent.py hq install                    # check the HQ for orders every 10 min
   python3 agent.py hq tick | status              # one check-in now / what the link sees
+  python3 agent.py review --week                  # write this week's CEO review (and post to HQ)
+  python3 agent.py review --schedule --at 18:00  # run the review every Sunday at 6 PM via launchd
 """
 from __future__ import annotations
 
@@ -370,6 +372,84 @@ def cmd_schedule(args, cfg):
         print("Add this line with `crontab -e` (cron is not tied to any session):\n" + line)
 
 
+# ---------------------------------------------------------------- review
+LABEL_REVIEW = "com.overnight-agent.review"
+
+
+def cmd_review(args, cfg):
+    from tools.review_inputs import gather
+    import datetime as dt
+
+    if getattr(args, "schedule", False):
+        _review_schedule(cfg, args)
+        return
+
+    days = 7 if getattr(args, "week", False) else int(getattr(args, "days", 7))
+    today = dt.date.today().isoformat()
+
+    try:
+        inputs = gather(ROOT, days=days)
+    except Exception as e:
+        print(f"warning: review inputs partially failed: {e}")
+        inputs = {"error": str(e)}
+
+    inputs_json = json.dumps(inputs, indent=2)
+    task = (f"Write the weekly CEO review for the {days} days ending {today}. "
+            "Read review_inputs.json (already in this workspace) for all run data.")
+
+    link = _hub_link()
+    s = loop.run(task, "review", cfg, share=args.share, unit=args.unit,
+                 max_hours=args.hours, setup_files={"review_inputs.json": inputs_json})
+
+    ws = ROOT / cfg["agent"]["workspace_dir"] / s["run_id"]
+    review_path = ws / "review.md"
+    if review_path.exists():
+        print(f"\n--- review.md ---\n{review_path.read_text()}\n---")
+
+    if link and not getattr(args, "no_post", False) and review_path.exists():
+        title = f"Weekly review {today}"
+        try:
+            link.report("weekly-review", "done", summary=title, body=review_path.read_text())
+            print(f"Posted to HQ as '{title}'.")
+        except hub.HubError as e:
+            print(f"hub post failed: {e}")
+
+
+def _review_schedule(cfg, args):
+    hh, mm = (int(x) for x in args.at.split(":"))
+    cmd = [sys.executable, str(ROOT / "agent.py"), "review", "--week"]
+    log = ROOT / cfg["agent"]["runs_dir"] / "review.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    if platform.system() == "Darwin":
+        if detach._tcc_protected(ROOT):
+            print(f"warning: {ROOT} is in ~/Desktop/~/Documents/~/Downloads. launchd jobs can't "
+                  "read those (macOS privacy). Move the repo, e.g. to ~/overnight-agent, then "
+                  "run this again.")
+            if not args.dry_run:
+                return
+        plist = Path.home() / f"Library/LaunchAgents/{LABEL_REVIEW}.plist"
+        # Sunday = 0 in launchd's Weekday key
+        cal = ("<key>StartCalendarInterval</key>\n"
+               "  <dict><key>Weekday</key><integer>0</integer>"
+               f"<key>Hour</key><integer>{hh}</integer>"
+               f"<key>Minute</key><integer>{mm}</integer></dict>")
+        body = detach.launchd_plist(ROOT, LABEL_REVIEW, cmd, log, detach.detached_env(cfg), cal)
+        if args.dry_run:
+            print(body); return
+        plist.parent.mkdir(parents=True, exist_ok=True)
+        plist.write_text(body)
+        err = detach.launchctl_load(plist, LABEL_REVIEW)
+        print(f"wrote and loaded {plist}" + (f"\nlaunchctl said: {err}" if err else "") +
+              f"\nWeekly review runs every Sunday at {hh:02d}:{mm:02d} under launchd.\n"
+              f"Undo: launchctl bootout gui/{os.getuid()}/{LABEL_REVIEW} && rm {plist}")
+    else:
+        # cron: 0 = Sunday
+        line = (f"{mm} {hh} * * 0 cd {ROOT} && {detach.DETACHED_ENV}=1 "
+                f"{' '.join(cmd)} >> {log} 2>&1")
+        print("Add this line with `crontab -e` (runs every Sunday at "
+              f"{hh:02d}:{mm:02d}):\n" + line)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--config", default=str(ROOT / "config.toml"))
@@ -414,6 +494,15 @@ def main(argv=None):
     h.add_argument("--nohup", action="store_true", help="tick: start runs with setsid, not launchd")
     h.add_argument("--dry-run", action="store_true")
     h.set_defaults(fn=cmd_hub)
+    rv = sub.add_parser("review", help="write the weekly CEO review (and optionally post to HQ)")
+    rv.add_argument("--week", action="store_true", default=True,
+                    help="gather the past 7 days of runs (default)")
+    rv.add_argument("--days", type=int, default=7, help="override the look-back window in days")
+    rv.add_argument("--no-post", action="store_true", help="skip posting the review to HQ")
+    rv.add_argument("--schedule", action="store_true", help="install a Sunday 6 PM launchd/cron job")
+    rv.add_argument("--at", default="18:00", help="schedule: local HH:MM (default 18:00)")
+    rv.add_argument("--dry-run", action="store_true", help="schedule: print the plist/crontab, don't install")
+    budget_flags(rv); rv.set_defaults(fn=cmd_review)
 
     args = p.parse_args(argv)
     cfg = load_config(Path(args.config))

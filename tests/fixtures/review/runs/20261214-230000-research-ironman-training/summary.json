@@ -1,0 +1,16 @@
+{
+  "run_id": "20261214-230000-research-ironman-training",
+  "workspace": "workspace/20261214-230000-research-ironman-training",
+  "stop": "done",
+  "score": 9.0,
+  "passes": 3,
+  "unit": "window_pct",
+  "share": 25.0,
+  "spent": 5.8,
+  "window_now": 15.8,
+  "source": "stream",
+  "per_window": true,
+  "windows_seen": 1,
+  "tokens_weighted": 235000,
+  "cost_usd": 0.0
+}

@@ -80,7 +80,7 @@ def call_role(skill, role, meter, cfg, ws, tuner=None, model=None, **ctx):
 
 def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
         unit: str | None = None, max_hours: float | None = None, root: Path = ROOT,
-        rules: str = "") -> dict:
+        rules: str = "", setup_files: dict | None = None) -> dict:
     a, b = cfg["agent"], cfg["budget"]
     unit = unit or b["unit"]
     share = float(share if share is not None else b["share"])
@@ -100,6 +100,8 @@ def run(task: str, skill_name: str, cfg: dict, share: float | None = None,
     ws.mkdir(parents=True)
     (ws / "TASK.md").write_text(f"# Task\n\n{task}\n")
     (ws / "NOTES.md").write_text("# Notes\n\n")
+    for fname, content in (setup_files or {}).items():
+        (ws / fname).write_text(content)
     (ws / "PROGRESS.md").write_text("# Progress\n\n")
     log = RunLog(root / a["runs_dir"] / run_id / "log.jsonl")
 

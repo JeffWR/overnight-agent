@@ -1,0 +1,16 @@
+{
+  "run_id": "20261215-020000-research-stalled",
+  "workspace": "workspace/20261215-020000-research-stalled",
+  "stop": "stalled",
+  "score": 3.5,
+  "passes": 3,
+  "unit": "window_pct",
+  "share": 20.0,
+  "spent": 6.0,
+  "window_now": 28.0,
+  "source": "stream",
+  "per_window": true,
+  "windows_seen": 1,
+  "tokens_weighted": 240000,
+  "cost_usd": 0.0
+}
