@@ -1,0 +1,47 @@
+name = "raceday"
+description = "Given a race profile + athlete numbers, write a complete race-day plan: pacing per leg, nutrition/hydration, transitions, taper week, what-if plans."
+deliverable = "raceday.md"
+done_score = 8
+
+[roles.build]
+prompt = "build.md"
+models = ["sonnet", "haiku"]
+max_turns = 20
+disallowed_tools = ["Bash(rm -rf:*)", "Bash(git push:*)", "Bash(sudo:*)"]
+
+[roles.check]
+prompt = "check.md"
+models = ["sonnet"]
+max_turns = 4
+allowed_tools = ["Read", "Glob", "Grep"]
+
+[roles.compress]
+prompt = "compress.md"
+models = ["haiku"]
+max_turns = 4
+every = 4
+notes_max_chars = 5000
+
+[roles.final]
+prompt = "final.md"
+models = ["haiku"]
+max_turns = 4
+
+[[checks]]
+type = "file_exists"
+path = "raceday.md"
+
+[[checks]]
+type = "min_words"
+path = "raceday.md"
+value = 800
+
+[[checks]]
+type = "python"
+func = "every_leg_has_target"
+label = "every leg has a pacing target"
+
+[[checks]]
+type = "python"
+func = "carbs_in_range"
+label = "carbs within 60-120 g/h"

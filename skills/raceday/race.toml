@@ -1,0 +1,48 @@
+# Race profile — edit before running the raceday skill.
+# Defaults are for an Ironman 70.3; scale distances for a full IM.
+
+[race]
+name       = "Ironman 70.3"
+date       = "TBD"
+location   = "TBD"
+start_time = "07:00"
+
+[race.swim]
+distance_m   = 1900          # 70.3 = 1900m; full IM = 3860m
+water_temp_c = 22
+wetsuit      = true
+course       = "open water, out-and-back rectangle"
+
+[race.bike]
+distance_km  = 90            # 70.3 = 90 km; full IM = 180 km
+elevation_m  = 1200          # moderate rolling hills
+surface      = "paved"
+course       = "out-and-back"
+
+[race.run]
+distance_km  = 21.1          # 70.3 = 21.1 km; full IM = 42.2 km
+elevation_m  = 150
+course       = "flat 2-loop"
+
+[race.weather]
+air_temp_c   = 24
+humidity_pct = 60
+wind_kph     = 15
+cloud_cover  = "partly cloudy"
+
+# Athlete profile.
+# Replace FTP/LTHR/CSS with your actual numbers from Strava or TrainingPeaks.
+# If data/strava/ exists in the repo the build step will prefer those values.
+#
+#   FTP  = 20-min power × 0.95 (or best 60-min power).
+#   LTHR = average HR in a 30-min all-out run time trial.
+#   CSS  = (400m TT pace - 200m TT pace) × 0.5, expressed as mm:ss per 100m.
+#   sweat_rate: from a heat session weigh-in; 1.0 L/h is a reasonable average.
+
+[athlete]
+weight_kg           = 70
+ftp_w               = 230     # cycling FTP in watts
+lthr_bpm            = 162     # run lactate threshold heart rate
+css_per100          = "1:45"  # swim critical swim speed mm:ss / 100m
+sweat_rate_l_h      = 1.0
+sodium_sweat_mg_l   = 800     # mg sodium per litre sweat (avg 700-1000)
