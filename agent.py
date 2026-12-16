@@ -416,7 +416,16 @@ def cmd_review(args, cfg):
 
 
 def _review_schedule(cfg, args):
-    hh, mm = (int(x) for x in args.at.split(":"))
+    try:
+        parts = args.at.split(":")
+        if len(parts) != 2:
+            raise ValueError
+        hh, mm = int(parts[0]), int(parts[1])
+        if not (0 <= hh <= 23 and 0 <= mm <= 59):
+            raise ValueError
+    except ValueError:
+        print(f"error: --at must be HH:MM (0–23:00–59), got: {args.at!r}")
+        return
     cmd = [sys.executable, str(ROOT / "agent.py"), "review", "--week"]
     log = ROOT / cfg["agent"]["runs_dir"] / "review.log"
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -495,7 +504,7 @@ def main(argv=None):
     h.add_argument("--dry-run", action="store_true")
     h.set_defaults(fn=cmd_hub)
     rv = sub.add_parser("review", help="write the weekly CEO review (and optionally post to HQ)")
-    rv.add_argument("--week", action="store_true", default=True,
+    rv.add_argument("--week", action="store_true", default=False,
                     help="gather the past 7 days of runs (default)")
     rv.add_argument("--days", type=int, default=7, help="override the look-back window in days")
     rv.add_argument("--no-post", action="store_true", help="skip posting the review to HQ")

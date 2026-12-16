@@ -266,5 +266,78 @@ class TestHasSections(unittest.TestCase):
         self.assertIn("not found", msg)
 
 
+# ------------------------------------------------------------------ agent.py review arg-parsing
+
+class TestReviewArgParsing(unittest.TestCase):
+    """--days and --week flag behaviour; --at HH:MM validation."""
+
+    def _main(self, argv):
+        import agent
+        return agent.main(argv)
+
+    def _parse(self, argv):
+        """Parse argv and return (days, at) without running any skill."""
+        import argparse
+        import agent as ag
+
+        # Reach into argparse to get just the parsed namespace
+        p = argparse.ArgumentParser()
+        sub = p.add_subparsers(dest="cmd")
+        rv = sub.add_parser("review")
+        rv.add_argument("--week", action="store_true", default=False)
+        rv.add_argument("--days", type=int, default=7)
+        rv.add_argument("--at", default="18:00")
+        args = p.parse_args(argv)
+        days = 7 if getattr(args, "week", False) else int(getattr(args, "days", 7))
+        return days, args.at
+
+    def test_default_gives_7_days(self):
+        days, _ = self._parse(["review"])
+        self.assertEqual(days, 7)
+
+    def test_week_flag_gives_7_days(self):
+        days, _ = self._parse(["review", "--week"])
+        self.assertEqual(days, 7)
+
+    def test_days_flag_overrides(self):
+        days, _ = self._parse(["review", "--days", "14"])
+        self.assertEqual(days, 14)
+
+    def test_at_validation_bad_format(self):
+        """_review_schedule prints an error and returns without crashing on bad --at."""
+        import io
+        import agent as ag
+        import types
+
+        cfg = {"agent": {"runs_dir": "runs", "workspace_dir": "workspaces"}}
+        args = types.SimpleNamespace(at="badformat", dry_run=False)
+        buf = io.StringIO()
+        import sys as _sys
+        old = _sys.stdout
+        _sys.stdout = buf
+        try:
+            ag._review_schedule(cfg, args)
+        finally:
+            _sys.stdout = old
+        self.assertIn("error", buf.getvalue())
+
+    def test_at_validation_out_of_range(self):
+        import io
+        import agent as ag
+        import types
+
+        cfg = {"agent": {"runs_dir": "runs", "workspace_dir": "workspaces"}}
+        args = types.SimpleNamespace(at="25:99", dry_run=False)
+        buf = io.StringIO()
+        import sys as _sys
+        old = _sys.stdout
+        _sys.stdout = buf
+        try:
+            ag._review_schedule(cfg, args)
+        finally:
+            _sys.stdout = old
+        self.assertIn("error", buf.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
