@@ -156,7 +156,7 @@ class TestNotionClient(unittest.TestCase):
         self.assertEqual(pages, [])
 
     def test_query_database_with_filter(self):
-        self.client.query_database("db-alpha", filter={"property": "Status", "select": {"equals": "Done"}})
+        self.client.query_database("db-alpha", db_filter={"property": "Status", "select": {"equals": "Done"}})
         last_body = self.fake.requests[-1]["body"]
         self.assertIn("filter", last_body)
 
@@ -169,7 +169,7 @@ class TestNotionClient(unittest.TestCase):
         self.assertEqual(props["title"]["title"][0]["text"]["content"], "My Report")
 
     def test_create_page_with_children(self):
-        blocks = notion._text_blocks("Hello world")
+        blocks = notion.text_blocks("Hello world")
         page = self.client.create_page("parent-id", "Title", children=blocks)
         self.assertIn("children", self.fake.created_pages[0])
 
@@ -199,20 +199,20 @@ class TestNotionClient(unittest.TestCase):
             bad_client.query_database("db-alpha")
 
     def test_text_blocks_empty(self):
-        blocks = notion._text_blocks("")
+        blocks = notion.text_blocks("")
         self.assertEqual(len(blocks), 1)
         self.assertEqual(blocks[0]["type"], "paragraph")
 
     def test_text_blocks_splits_paragraphs(self):
         text = "First paragraph\n\nSecond paragraph\n\nThird"
-        blocks = notion._text_blocks(text)
+        blocks = notion.text_blocks(text)
         self.assertEqual(len(blocks), 3)
         self.assertEqual(blocks[0]["paragraph"]["rich_text"][0]["text"]["content"], "First paragraph")
 
     def test_text_blocks_long_paragraph(self):
         """Paragraphs over 2000 chars must be split into multiple rich_text entries."""
         text = "x" * 5000
-        blocks = notion._text_blocks(text)
+        blocks = notion.text_blocks(text)
         self.assertEqual(len(blocks), 1)
         self.assertEqual(len(blocks[0]["paragraph"]["rich_text"]), 3)  # 2000+2000+1000
 

@@ -9,7 +9,7 @@ Compare: https://github.com/JeffWR/overnight-agent/compare/claude/project-thread
   - `NotionClient.query_database(db_id)` — queries a Notion database and auto-paginates using `start_cursor` until `has_more` is false
   - `NotionClient.create_page(parent_id, title, children)` — creates a child page under a parent
   - `NotionClient.append_block_children(block_id, children)` — appends blocks 100 at a time (Notion's per-request limit)
-  - `_text_blocks(text)` — splits markdown text into Notion paragraph blocks, respecting the 2000-char per rich_text entry limit
+  - `text_blocks(text)` — splits markdown text into Notion paragraph blocks, respecting the 2000-char per rich_text entry limit
   - Rate-limit aware: `_MIN_INTERVAL = 0.4s` between requests (2.5 req/s, well under Notion's 3/s average); 429 responses are retried up to 3 times using the `Retry-After` header
 
 - **`agent.py notion pull`** — reads all configured databases and writes `data/notion/<name>.jsonl` (one JSON page object per line). Skips entries whose ID is still the placeholder string.

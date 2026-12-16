@@ -41,7 +41,7 @@ def save_conf(token: str, path: Path | None = None):
     p.chmod(0o600)
 
 
-def _text_blocks(text: str) -> list[dict]:
+def text_blocks(text: str) -> list[dict]:
     """Split text into Notion paragraph blocks (2000-char limit per rich_text entry)."""
     blocks = []
     for para in text.split("\n\n"):
@@ -106,12 +106,12 @@ class NotionClient:
                 raise NotionError(f"{method} {path}: {e}") from e
         raise NotionError(f"{method} {path}: still rate-limited after 3 retries")
 
-    def query_database(self, database_id: str, filter: dict | None = None) -> list[dict]:
+    def query_database(self, database_id: str, db_filter: dict | None = None) -> list[dict]:
         """Return all pages from a database (auto-paginates via start_cursor)."""
         pages: list[dict] = []
         body: dict = {"page_size": 100}
-        if filter:
-            body["filter"] = filter
+        if db_filter:
+            body["filter"] = db_filter
         while True:
             resp = self._request("POST", f"/databases/{database_id}/query", body)
             pages.extend(resp.get("results", []))
@@ -132,7 +132,9 @@ class NotionClient:
             },
         }
         if children:
-            body["children"] = children[:100]   # Notion allows at most 100 children per request
+            # Notion accepts at most 100 children on creation; caller must send the rest via
+            # append_block_children after receiving the new page id.
+            body["children"] = children[:100]
         return self._request("POST", "/pages", body)
 
     def append_block_children(self, block_id: str, children: list[dict]) -> dict:

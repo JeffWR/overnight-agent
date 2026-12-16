@@ -325,7 +325,7 @@ def cmd_notion(args, cfg):
             raise SystemExit(f"File not found: {args.file}")
         text = path.read_text(errors="ignore")
         title = path.stem
-        blocks = notion._text_blocks(text)
+        blocks = notion.text_blocks(text)
         try:
             page = client.create_page(parent_id, title, children=blocks[:100])
             page_id = page.get("id", "?")
