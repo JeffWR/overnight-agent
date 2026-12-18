@@ -1,0 +1,53 @@
+name = "content"
+description = "Given a channel + idea (and optionally a linked training session or project), write script.md (hook, beats, caption, hashtags) and shotlist.md (shots, angles, b-roll). Sized per channel: TikTok/Reels 20-45 s, YouTube 6-10 min outline."
+deliverable = "script.md"
+done_score = 8
+
+[roles.build]
+prompt = "build.md"
+models = ["sonnet", "haiku"]
+max_turns = 20
+disallowed_tools = ["Bash(rm -rf:*)", "Bash(git push:*)", "Bash(sudo:*)"]
+
+[roles.check]
+prompt = "check.md"
+models = ["sonnet"]
+max_turns = 4
+allowed_tools = ["Read", "Glob", "Grep"]
+
+[roles.compress]
+prompt = "compress.md"
+models = ["haiku"]
+max_turns = 4
+every = 4
+notes_max_chars = 4000
+
+[roles.final]
+prompt = "final.md"
+models = ["haiku"]
+max_turns = 4
+
+[[checks]]
+type = "file_exists"
+path = "script.md"
+label = "script.md exists"
+
+[[checks]]
+type = "file_exists"
+path = "shotlist.md"
+label = "shotlist.md exists"
+
+[[checks]]
+type = "min_words"
+path = "script.md"
+value = 150
+
+[[checks]]
+type = "python"
+func = "hook_present"
+label = "hook section in script.md"
+
+[[checks]]
+type = "python"
+func = "duration_fits_channel"
+label = "duration estimate fits channel"
