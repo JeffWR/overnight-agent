@@ -39,7 +39,9 @@ and look at what those commits changed (`git show --stat <sha>`). Then decide an
 2. Implement the most valuable next slice of the feature. Prefer a smaller feature that
    works over a big one that doesn't. No new dependencies unless the task allows them.
 3. Run the repo's own checks (e.g. `npm ci && npm run build`, `npx svelte-check`,
-   `python3 -m unittest discover -s tests`). Fix what you broke.
+   `python3 -m unittest discover -s tests`). Fix what you broke. If package.json has an
+   `e2e` script, run `npm run e2e` (fake database, no account needed); add a check to
+   tests/e2e/checks.mjs for any page you add, and put its PASS/FAIL lines in BRANCH.md.
 4. Commit with a clear message and push the branch. Push after every pass.
 5. Keep BRANCH.md (in this folder, not in the repo) current:
    `# <feature>`, branch + compare link `https://github.com/<REPO>/compare/<BASE>...<BRANCH>`,
