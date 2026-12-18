@@ -185,5 +185,26 @@ class QueueHubTests(unittest.TestCase):
         self.assertEqual(len(seen_rules), 1)                  # the cancelled order never ran
 
 
+    def test_tick_dry_run_claims_and_starts_nothing(self):
+        import agent
+        from test_agent import make_env
+        cfg = make_env(self.tmp, FAKE_STEP=4, FAKE_WORDS=400)
+        self.hq.orders.append({"id": "o1", "title": "Plan week 3", "instructions": "", "skill": "research",
+                               "status": "queued", "agent_id": None, "share": None})
+        orig = (agent.QUEUE, agent.HUB_CACHE, agent.detach.start)
+        agent.QUEUE, agent.HUB_CACHE = self.tmp / "queue.json", self.tmp / "hub_cache.json"
+        started = []
+        agent.detach.start = lambda *a, **kw: started.append(a)
+        try:
+            args = type("A", (), {"dry_run": True, "nohup": False, "config": str(self.tmp / "config.toml")})()
+            agent._hub_tick(hub.Hub({"url": self.hq.url, "key": "anon", "token": "tok"}), cfg, args)
+        finally:
+            agent.QUEUE, agent.HUB_CACHE, agent.detach.start = orig
+        self.assertEqual(self.hq.orders[0]["status"], "queued")
+        self.assertFalse((self.tmp / "queue.json").exists())
+        self.assertEqual(started, [])
+        self.assertEqual(len(self.hq.heartbeats), 1)          # it did check in
+
+
 if __name__ == "__main__":
     unittest.main()

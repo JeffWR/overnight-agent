@@ -230,6 +230,13 @@ def _hub_tick(link, cfg, args):
         _hub_cache(link.pull({"running": running["what"]}, claim=False))
         print(f"busy ({running['what']}); checked in")
         return
+    if args.dry_run:                                # check in only: claim nothing, start nothing
+        r = link.pull({"running": None}, claim=False)
+        share = r.get("share") or cfg["budget"]["share"]
+        print("dry run: paused on the HQ, would claim nothing" if r.get("paused") else
+              f"dry run: would claim any due orders and start `queue run --share {share}`; "
+              "nothing was claimed or started")
+        return
     r = link.pull({"running": None}, claim=True)
     _hub_cache(r)
     orders = r.get("orders", [])
@@ -412,7 +419,7 @@ def main(argv=None):
     h.add_argument("--url"); h.add_argument("--key"); h.add_argument("--token")
     h.add_argument("--every", type=int, default=10, help="install: minutes between check-ins")
     h.add_argument("--nohup", action="store_true", help="tick: start runs with setsid, not launchd")
-    h.add_argument("--dry-run", action="store_true")
+    h.add_argument("--dry-run", action="store_true", help="install: print the job; tick: check in only")
     h.set_defaults(fn=cmd_hub)
 
     args = p.parse_args(argv)
