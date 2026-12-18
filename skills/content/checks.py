@@ -35,8 +35,18 @@ def duration_fits_channel(ws: Path):
     ch = ch_m.group(1).strip().lower()
     dur = dur_m.group(1).strip().lower()
 
-    is_short = any(x in ch for x in ("tiktok", "reels", "instagram", "short"))
-    is_youtube = "youtube" in ch
+    # YouTube Shorts must be detected before the generic "short" / "youtube" checks
+    is_youtube_shorts = "youtube" in ch and "short" in ch
+    is_short = not is_youtube_shorts and any(x in ch for x in ("tiktok", "reels", "instagram", "short"))
+    is_youtube = "youtube" in ch and not is_youtube_shorts
+
+    if is_youtube_shorts:
+        sec_m = re.search(r'(\d+)\s*s', dur)
+        if not sec_m:
+            return False, f"duration '{dur}' has no seconds value for YouTube Shorts"
+        secs = int(sec_m.group(1))
+        ok = 15 <= secs <= 60
+        return ok, f"{secs}s {'fits' if ok else 'outside'} YouTube Shorts range (15-60s)"
 
     if is_short:
         sec_m = re.search(r'(\d+)\s*s', dur)
@@ -55,4 +65,4 @@ def duration_fits_channel(ws: Path):
         ok = lo <= 10 and hi >= 6
         return ok, f"{lo}-{hi} min {'fits' if ok else 'outside'} YouTube range (6-10 min)"
 
-    return True, f"channel '{ch}' is not TikTok/Reels/YouTube; duration check skipped"
+    return True, f"channel '{ch}' is not TikTok/Reels/Instagram/YouTube; duration check skipped"

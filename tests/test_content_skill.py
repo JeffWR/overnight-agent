@@ -127,6 +127,41 @@ class DurationFitsChannelCheck(unittest.TestCase):
         self.assertTrue(c["duration estimate fits channel"]["ok"])
         self.assertIn("skipped", c["duration estimate fits channel"]["msg"])
 
+    # YouTube Shorts: 15-60 s range, must not fall into TikTok (20-45s) or YouTube (6-10 min)
+    def test_youtube_shorts_valid(self):
+        ws = _ws(self._script("YouTube Shorts", "~45s"))
+        c = self._run(ws)
+        self.assertTrue(c["duration estimate fits channel"]["ok"])
+        self.assertIn("Shorts", c["duration estimate fits channel"]["msg"])
+
+    def test_youtube_shorts_boundary_low(self):
+        ws = _ws(self._script("YouTube Shorts", "~15s"))
+        c = self._run(ws)
+        self.assertTrue(c["duration estimate fits channel"]["ok"])
+
+    def test_youtube_shorts_boundary_high(self):
+        ws = _ws(self._script("YouTube Shorts", "~60s"))
+        c = self._run(ws)
+        self.assertTrue(c["duration estimate fits channel"]["ok"])
+
+    def test_youtube_shorts_too_short(self):
+        ws = _ws(self._script("YouTube Shorts", "~10s"))
+        c = self._run(ws)
+        self.assertFalse(c["duration estimate fits channel"]["ok"])
+
+    def test_youtube_shorts_too_long(self):
+        ws = _ws(self._script("YouTube Shorts", "~90s"))
+        c = self._run(ws)
+        self.assertFalse(c["duration estimate fits channel"]["ok"])
+
+    def test_youtube_shorts_not_treated_as_long_youtube(self):
+        # "YouTube Shorts" must NOT be routed into the 6-10 min YouTube check
+        ws = _ws(self._script("YouTube Shorts", "~45s"))
+        c = self._run(ws)
+        # Should pass and report Shorts range, not minutes
+        self.assertTrue(c["duration estimate fits channel"]["ok"])
+        self.assertNotIn("min", c["duration estimate fits channel"]["msg"])
+
 
 class SkillLoadable(unittest.TestCase):
     def test_content_skill_loads(self):

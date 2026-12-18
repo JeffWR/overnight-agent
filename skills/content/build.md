@@ -18,7 +18,7 @@ Lessons from earlier runs: {{lessons}}
 
 Write two files, **script.md** and **shotlist.md**, based on the content item in the task.
 The task will specify (look for these fields, case-insensitive):
-- **CHANNEL** – TikTok, Reels, Instagram, YouTube, or similar
+- **CHANNEL** – TikTok, Reels, Instagram, YouTube Shorts, YouTube, or similar
 - **IDEA** – the topic or concept for the video
 - **TRAINING_SESSION** – optional: a linked workout (date, type, distance, notes)
 - **PROJECT** – optional: a broader project context (e.g. marathon block, race prep)
@@ -56,6 +56,7 @@ If a field is missing, infer sensibly from context.
 
 **Channel sizing rules:**
 - TikTok / Reels / Instagram Short: total 20–45 s, 3–5 beats
+- YouTube Shorts: total 15–60 s, 3–6 beats (more flexible than TikTok)
 - YouTube: 6–10 min outline, 6–10 beats with sub-headings
 
 The **Duration:** line must include the unit (s or min). Example: `**Duration:** ~30s` or `**Duration:** 7-8 min`.

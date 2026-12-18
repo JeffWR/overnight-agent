@@ -20,6 +20,7 @@ Evaluate script.md and shotlist.md against the task:
 
 **Channel sizing:**
 - TikTok / Reels / Instagram: 20-45 s total
+- YouTube Shorts: 15-60 s total
 - YouTube: 6-10 min outline
 
 Score 0-10, where 8 means the files could be used for filming tomorrow.
