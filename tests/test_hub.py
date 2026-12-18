@@ -206,5 +206,24 @@ class QueueHubTests(unittest.TestCase):
         self.assertEqual(len(self.hq.heartbeats), 1)          # it did check in
 
 
+    def test_tick_puts_hq_orders_ahead_of_local_tasks(self):
+        import agent
+        from test_agent import make_env
+        cfg = make_env(self.tmp, FAKE_STEP=4, FAKE_WORDS=400)
+        self.hq.orders.append({"id": "o1", "title": "Test order", "instructions": "", "skill": "research",
+                               "status": "queued", "agent_id": None, "share": None})
+        orig = (agent.QUEUE, agent.HUB_CACHE, agent.detach.start)
+        agent.QUEUE, agent.HUB_CACHE = self.tmp / "queue.json", self.tmp / "hub_cache.json"
+        agent.QUEUE.write_text(json.dumps([{"task": "old plan task", "skill": "research", "status": "pending"}]))
+        agent.detach.start = lambda *a, **kw: {"how": "test", "log": "-"}
+        try:
+            args = type("A", (), {"dry_run": False, "nohup": False, "config": str(self.tmp / "config.toml")})()
+            agent._hub_tick(hub.Hub({"url": self.hq.url, "key": "anon", "token": "tok"}), cfg, args)
+            q = json.loads(agent.QUEUE.read_text())
+        finally:
+            agent.QUEUE, agent.HUB_CACHE, agent.detach.start = orig
+        self.assertEqual([t.get("hub_id") for t in q], ["o1", None])
+
+
 if __name__ == "__main__":
     unittest.main()

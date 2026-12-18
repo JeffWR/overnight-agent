@@ -243,7 +243,9 @@ def _hub_tick(link, cfg, args):
     if r.get("paused") or not orders:
         print("paused on the HQ" if r.get("paused") else "no orders due")
         return
-    q = _queue() + hub.to_queue(orders)
+    # Orders from the CEO go ahead of leftover local tasks (learned 2026-12-18: the first HQ
+    # test order sat behind old plan tasks waiting for a window reset).
+    q = hub.to_queue(orders) + _queue()
     QUEUE.write_text(json.dumps(q, indent=2))
     print(f"claimed {len(orders)} order(s): " + "; ".join(o["title"] for o in orders))
     agent_args = ["--config", str(Path(args.config).resolve()), "queue", "run",
