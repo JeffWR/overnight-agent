@@ -1,0 +1,47 @@
+name = "manager"
+description = "A department manager's night shift: plan the work, hire workers (PLAN.json), send memos to other branches."
+deliverable = "PLAN.json"
+done_score = 7
+
+# The task text is the manager's brief (core/company.py manager_brief): persona, Jeff's
+# votes and notes on its pitches, memos, connected branches, how many workers it may hire.
+# The manager plans; it does not do the work. After it finishes, core/company.py hires
+# the workers in PLAN.json (each an HQ order under this manager) and posts MEMOS.json.
+
+[roles.build]
+prompt = "build.md"
+models = ["sonnet", "haiku"]
+max_turns = 20
+disallowed_tools = ["Bash(rm -rf:*)", "Bash(git push:*)", "Bash(sudo:*)"]
+
+[roles.check]
+prompt = "check.md"
+models = ["haiku"]
+max_turns = 4
+allowed_tools = ["Read", "Glob", "Grep"]
+
+[roles.compress]
+prompt = "compress.md"
+models = ["haiku"]
+max_turns = 4
+every = 3
+notes_max_chars = 4000
+
+[roles.final]
+prompt = "final.md"
+models = ["haiku"]
+max_turns = 4
+
+[[checks]]
+type = "file_exists"
+path = "PLAN.json"
+
+[[checks]]
+type = "python"
+func = "plan_valid"
+label = "PLAN.json lists workers with title, skill, instructions, share_pct"
+
+[[checks]]
+type = "python"
+func = "memos_valid"
+label = "MEMOS.json (if any) is a list of {to, body}"

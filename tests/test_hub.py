@@ -43,7 +43,9 @@ class FakeHQ:
                     return
                 fn = self.path.rsplit("/", 1)[-1]
                 out = {"hq_agent_pull": fake.pull, "hq_agent_report": fake.report,
-                       "hq_agent_pitch": fake.pitch, "hq_agent_decisions": fake.decisions}[fn](body)
+                       "hq_agent_pitch": fake.pitch, "hq_agent_decisions": fake.decisions,
+                       "hq_agent_company": fake.company, "hq_agent_memo": fake.memo,
+                       "hq_agent_delegate": fake.delegate}[fn](body)
                 data = json.dumps(out).encode() if out is not None else b""
                 self.send_response(200); self.end_headers(); self.wfile.write(data)
 
@@ -80,6 +82,18 @@ class FakeHQ:
         p.update(repo=b["p_repo"], branch=b["p_branch"], title=b["p_title"],
                  pr_number=b["p_pr_number"])
         return p["id"]
+
+    def company(self, b):
+        self.calls_company = getattr(self, "calls_company", 0) + 1
+        return {"shift_auto": False, "branches": []}
+
+    def memo(self, b):
+        self.memos = getattr(self, "memos", []) + [b]
+        return "memo1"
+
+    def delegate(self, b):
+        self.delegated = getattr(self, "delegated", []) + [b]
+        return "w1"
 
     def decisions(self, b):
         out = [dict(p) for p in self.pitches.values()
@@ -126,6 +140,15 @@ class HubTests(unittest.TestCase):
         self.assertIn("KEEP: JeffWR/ProjectHub claude/x PR #7: Feature X (note: ship it)",
                       hub.decisions_text(ds))
         self.assertEqual(self.link.decisions(), [])                  # marked: not returned again
+
+    def test_company_rpcs(self):
+        self.assertEqual(self.link.company(), {"shift_auto": False, "branches": []})
+        self.assertEqual(self.link.memo("ironman-coach", "content", "hi"), "memo1")
+        self.assertEqual(self.hq.memos[0]["p_to"], "content")
+        self.assertEqual(self.link.delegate("ironman-coach", "Job", "do it", "produce", 5.0, "o1"), "w1")
+        self.assertEqual((self.hq.delegated[0]["p_manager"], self.hq.delegated[0]["p_parent"]), ("ironman-coach", "o1"))
+        self.link.pitch("", "k", "T", "say", manager="ironman-coach", beats=[{"say": "x"}], spent=2)
+        self.assertIn(("", "k"), self.hq.pitches)
 
     def test_pitch_from_run(self):
         import tempfile
