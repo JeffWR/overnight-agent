@@ -15,6 +15,8 @@
   python3 agent.py hq tick | status              # one check-in now / what the link sees
   python3 agent.py hq pitch --repo R --branch B --title T [--pitch ..] [--pr N] [--evidence URL]
   python3 agent.py hq decisions [--mark]         # Keep/Drop verdicts from the HQ pitch desk
+  python3 agent.py hq company                    # the branch/manager tree and tonight's pay
+  python3 agent.py hq shift [--dry-run]          # queue a night shift for every paid manager now
 """
 from __future__ import annotations
 
@@ -31,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from core import detach, hub, loop, skills  # noqa: E402
+from core import company, detach, hub, loop, skills  # noqa: E402
 from core.budget import Meter  # noqa: E402
 from core.tuner import Tuner  # noqa: E402
 
@@ -106,7 +108,8 @@ def _queue_run(args, cfg, q):
     left = share
     link = _hub_link()
     cache = _hub_cache()
-    for t in q:
+    org = _company(link) if any(t.get("manager") for t in q) else None
+    for i, t in enumerate(q):          # enumerate keeps up as managers insert their workers
         if t["status"] != "pending":
             continue
         per_window = cfg["budget"].get("per_window") and (args.unit or cfg["budget"]["unit"]) == "window_pct"
@@ -166,11 +169,43 @@ def _queue_run(args, cfg, q):
         if link and t["skill"] == "code":     # put the branch on the HQ pitch desk
             p = hub.pitch_from_run(t["task"], Path(s["workspace"]))
             if p:
-                _hub_try(link.pitch, p["repo"], p["branch"], p["title"], p["pitch"])
+                _hub_try(link.pitch, p["repo"], p["branch"], p["title"], p["pitch"],
+                         manager=t.get("manager"), spent=round(float(s["spent"]), 2) if t.get("manager") else None)
+        if t.get("manager"):                  # company: hire workers, send memos, pitch in beats
+            added = company.after_run(t, Path(s["workspace"]), link, org, q, i, s["spent"])
+            if added:
+                print(f"{t['manager']} hired {len(added)} worker(s): " + "; ".join(w["title"] for w in added))
+            QUEUE.write_text(json.dumps(q, indent=2))
 
 
 # ---------------------------------------------------------------- hub (project-hubs.com/hq)
 HUB_CACHE = ROOT / "state" / "hub.json"
+COMPANY_STATE = ROOT / "state" / "company.json"
+
+
+def _company(link) -> dict | None:
+    """The branch/manager tree from the HQ, or None (not connected, or the company SQL
+    isn't applied yet: then everything works as before)."""
+    if not link:
+        return None
+    try:
+        return link.company()
+    except hub.HubError as e:
+        if "hq_agent_company" not in str(e):
+            print(f"hub: {e}")
+        return None
+
+
+def _company_state(update: dict | None = None) -> dict:
+    try:
+        st = json.loads(COMPANY_STATE.read_text())
+    except (OSError, ValueError):
+        st = {}
+    if update:
+        st.update(update)
+        COMPANY_STATE.parent.mkdir(parents=True, exist_ok=True)
+        COMPANY_STATE.write_text(json.dumps(st, indent=2))
+    return st
 LABEL_HUB = "com.overnight-agent.hq"
 
 
@@ -238,6 +273,23 @@ def cmd_hub(args, cfg):
     elif args.action == "decisions":
         ds = link.decisions(mark=args.mark)
         print(hub.decisions_text(ds) or "no new verdicts")
+    elif args.action == "company":
+        org = _company(link)
+        print(company.tree_text(org) if org else "No company yet: run supabase-hq-company.sql and open /hq/company.")
+    elif args.action == "shift":
+        org = _company(link)
+        if not org:
+            raise SystemExit("No company yet: run supabase-hq-company.sql and open /hq/company.")
+        share = args.share if args.share is not None else (org.get("share") or cfg["budget"]["share"])
+        shift = company.plan_shift(org, share)
+        for t in shift:
+            print(f"- {t['title']}: {t['share']} pts")
+        if args.dry_run:
+            print("dry run: nothing queued")
+            return
+        QUEUE.write_text(json.dumps(shift + _queue(), indent=2))
+        _company_state({"last_shift": company.shift_night()})
+        print(f"queued {len(shift)} shift(s). Start them detached: python3 agent.py start --share {share}")
 
 
 def _hub_tick(link, cfg, args):
@@ -256,19 +308,30 @@ def _hub_tick(link, cfg, args):
     r = link.pull({"running": None}, claim=True)
     _hub_cache(r)
     orders = r.get("orders", [])
-    if r.get("paused") or not orders:
-        print("paused on the HQ" if r.get("paused") else "no orders due")
+    if r.get("paused"):
+        print("paused on the HQ")
+        return
+    org = _company(link)
+    shift = []
+    if org and company.shift_due(org, _company_state().get("last_shift")):
+        shift = company.plan_shift(org, r.get("share") or cfg["budget"]["share"])
+        print(f"night shift: {len(shift)} manager(s): " + "; ".join(t["title"] for t in shift))
+    if not orders and not shift:
+        print("no orders due")
         return
     # Orders from the CEO go ahead of leftover local tasks (learned 2026-12-18: the first HQ
-    # test order sat behind old plan tasks waiting for a window reset).
-    q = hub.to_queue(orders) + _queue()
+    # test order sat behind old plan tasks waiting for a window reset). Shifts come next.
+    q = hub.to_queue(orders, hub.manager_ids(org)) + shift + _queue()
     QUEUE.write_text(json.dumps(q, indent=2))
-    print(f"claimed {len(orders)} order(s): " + "; ".join(o["title"] for o in orders))
+    if orders:
+        print(f"claimed {len(orders)} order(s): " + "; ".join(o["title"] for o in orders))
     agent_args = ["--config", str(Path(args.config).resolve()), "queue", "run",
                   "--share", str(r.get("share") or cfg["budget"]["share"])]
     try:
         out = detach.start(ROOT, cfg, agent_args, use_nohup=args.nohup)
         print(f"started via {out['how']}; log {out['log']}")
+        if shift:                                   # tonight's shift is handed out; once a night
+            _company_state({"last_shift": company.shift_night()})
     except SystemExit as e:                         # could not start: hand the orders back
         for o in orders:
             _hub_try(link.report, o["id"], "queued", summary=f"Computer could not start: {e}")
@@ -433,7 +496,9 @@ def main(argv=None):
     s.add_argument("--share", type=float, default=50); s.add_argument("--dry-run", action="store_true")
     s.set_defaults(fn=cmd_schedule)
     h = sub.add_parser("hq", help="link to the ProjectHub HQ website (project-hubs.com/hq)")
-    h.add_argument("action", choices=["connect", "tick", "status", "install", "pitch", "decisions"])
+    h.add_argument("action", choices=["connect", "tick", "status", "install", "pitch", "decisions",
+                                      "company", "shift"])
+    h.add_argument("--share", type=float, help="shift: nightly budget to split by pay (default: HQ share)")
     h.add_argument("--repo"); h.add_argument("--branch"); h.add_argument("--title")
     h.add_argument("--pitch", help="pitch: the 30-second case"); h.add_argument("--pr", type=int)
     h.add_argument("--evidence", help="pitch: link to screenshots / demo")

@@ -83,6 +83,32 @@ What flows where:
   (`hq_agent_pull`, `hq_agent_report`) and nothing else; disconnect it on the HQ page to
   revoke it.
 
+## The company: branches, managers, workers
+
+With ProjectHub's `supabase-hq-company.sql` applied, HQ runs as a tree: **you (CEO) >
+branches** (Ironman, Academics, Career, Content, Finances, Workshop) **> managers** you talk
+to (Kona the coach, Vector the data analyst, Echo for ideas...) **> workers** they hire.
+
+```bash
+python3 agent.py hq company            # the tree and what each manager is paid tonight
+python3 agent.py hq shift --dry-run    # what a night shift would queue
+```
+
+- **Nightly shift.** With "Nightly shifts" on (project-hubs.com/hq/company), the first
+  `hq tick` after `night_at` queues one `manager` task per paid manager. Its budget is the HQ
+  share x the manager's pay. Once a night.
+- **Managers plan, workers do.** `skills/manager` reads the manager's brief (persona, your
+  votes and notes on its pitches, memos, connected branches) and writes `PLAN.json` (workers
+  to hire) and `MEMOS.json`. `core/company.py` hires each worker as an HQ order under the
+  manager, so you see it on the board, and runs it right after the manager on the rest of its
+  budget. A worker may be a sub-manager, two levels deep at most.
+- **Pitches.** Every finished task under a manager posts `PITCH.json` (2-5 spoken beats, one
+  picture each) to the HQ, presented in that manager's voice at the morning meeting.
+- **Pay** is set on the site from your votes (keep, standout, plateau); the computer just
+  reads it. Orders you give a manager on HQ are tagged with it and pitched back by it.
+- **Lift-out.** Branches only touch each other through connections and memos, so a branch
+  (its managers + the skills they use) can be packaged and run alone.
+
 ## How it works (one paragraph each)
 
 **Loop** (`core/loop.py`). Each pass: free code checks → **build** call (does the next step,

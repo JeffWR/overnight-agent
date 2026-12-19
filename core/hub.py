@@ -79,13 +79,32 @@ class Hub:
     # answers Keep / Park / Drop on the HQ page and agents read the verdicts back.
     def pitch(self, repo: str, branch: str, title: str, pitch: str = "",
               pr_number: int | None = None, pr_url: str | None = None,
-              evidence_url: str | None = None, agent: str = "overnight-agent") -> str:
+              evidence_url: str | None = None, agent: str = "overnight-agent",
+              manager: str | None = None, beats: list | None = None,
+              spent: float | None = None) -> str:
         if len(pitch) > BODY_MAX:
             pitch = pitch[:BODY_MAX]
-        return self._rpc("hq_agent_pitch", {
-            "p_token": self.token, "p_repo": repo, "p_branch": branch, "p_title": title,
-            "p_pitch": pitch, "p_pr_number": pr_number, "p_pr_url": pr_url,
-            "p_evidence_url": evidence_url, "p_agent": agent})
+        args = {"p_token": self.token, "p_repo": repo, "p_branch": branch, "p_title": title,
+                "p_pitch": pitch, "p_pr_number": pr_number, "p_pr_url": pr_url,
+                "p_evidence_url": evidence_url, "p_agent": agent}
+        if manager or beats is not None or spent is not None:   # company model (supabase-hq-company.sql)
+            args.update(p_manager=manager, p_beats=beats, p_spent=spent)
+        return self._rpc("hq_agent_pitch", args)
+
+    # Company model (ProjectHub supabase-hq-company.sql): the branch/manager tree, memos
+    # between managers, and workers a manager hires (child orders shown on the board).
+    def company(self, mark: bool = False) -> dict:
+        return self._rpc("hq_agent_company", {"p_token": self.token, "p_mark": mark}) or {}
+
+    def memo(self, from_slug: str, to_slug: str, body: str) -> str:
+        return self._rpc("hq_agent_memo", {"p_token": self.token, "p_from": from_slug,
+                                           "p_to": to_slug, "p_body": body})
+
+    def delegate(self, manager: str, title: str, instructions: str = "", skill: str = "research",
+                 share: float | None = None, parent: str | None = None) -> str:
+        return self._rpc("hq_agent_delegate", {"p_token": self.token, "p_manager": manager,
+                                               "p_title": title, "p_instructions": instructions,
+                                               "p_skill": skill, "p_share": share, "p_parent": parent})
 
     def decisions(self, mark: bool = False) -> list[dict]:
         """Keep/drop verdicts not acted on yet (park stays with the CEO). mark=True marks them acted."""
@@ -114,10 +133,24 @@ def order_task(o: dict) -> str:
     return text
 
 
-def to_queue(orders: list[dict]) -> list[dict]:
-    return [{"task": order_task(o), "skill": o.get("skill") or "research", "status": "pending",
+def to_queue(orders: list[dict], managers: dict | None = None) -> list[dict]:
+    """managers: {agent_id: (branch_slug, manager_slug)} from the company tree, so an order
+    given to a manager is pitched back in that manager's voice."""
+    out = []
+    for o in orders:
+        t = {"task": order_task(o), "skill": o.get("skill") or "research", "status": "pending",
              "hub_id": o["id"], "agent_id": o.get("agent_id"), "share": o.get("share"),
-             "title": o["title"]} for o in orders]
+             "title": o["title"]}
+        if managers and o.get("agent_id") in managers:
+            t["branch"], t["manager"] = managers[o["agent_id"]]
+            t["depth"] = 0
+        out.append(t)
+    return out
+
+
+def manager_ids(company: dict | None) -> dict:
+    return {m["id"]: (b["slug"], m["slug"]) for b in (company or {}).get("branches", [])
+            for m in b.get("managers", []) if m.get("id")}
 
 
 def report_body(ws: Path, deliverable: str) -> tuple[str, str]:
