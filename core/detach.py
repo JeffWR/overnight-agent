@@ -110,6 +110,28 @@ def keep_awake(cmd: list[str]) -> list[str]:
     return cmd
 
 
+def hold_awake_from_now():
+    """macOS: keep the Mac from idle-sleeping for as long as this process lives."""
+    if platform.system() == "Darwin" and Path("/usr/bin/caffeinate").exists():
+        subprocess.Popen(["/usr/bin/caffeinate", "-i", "-w", str(os.getpid())],
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def wait_until(hhmm: str, now=None, sleep=time.sleep) -> float:
+    """Sleep until the next HH:MM (local time). Checks the wall clock every minute, so a
+    Mac that slept through part of the wait still starts on time. Returns seconds waited."""
+    import datetime as dt
+    now = now or dt.datetime.now
+    h, m = (int(x) for x in hhmm.split(":"))
+    start = now()
+    target = start.replace(hour=h, minute=m, second=0, microsecond=0)
+    if target <= start:
+        target += dt.timedelta(days=1)
+    while now() < target:
+        sleep(min(60.0, max(1.0, (target - now()).total_seconds())))
+    return (now() - start).total_seconds()
+
+
 def launchd_plist(root: Path, label: str, cmd: list[str], log: Path, env: dict,
                   when: str) -> str:
     tpl = (root / "schedule" / "launchd.plist").read_text()
@@ -136,7 +158,8 @@ def _tcc_protected(root: Path) -> bool:
     return any(str(root.resolve()).startswith(str(home / d)) for d in ("Desktop", "Documents", "Downloads"))
 
 
-def start(root: Path, cfg: dict, agent_args: list[str], use_nohup: bool = False) -> dict:
+def start(root: Path, cfg: dict, agent_args: list[str], use_nohup: bool = False,
+          awake: bool = True) -> dict:
     """Start `agent.py <agent_args>` owned by the OS, not by this shell."""
     other = current(root, cfg)
     if other:
@@ -145,7 +168,8 @@ def start(root: Path, cfg: dict, agent_args: list[str], use_nohup: bool = False)
     logs = root / cfg["agent"]["runs_dir"]
     logs.mkdir(parents=True, exist_ok=True)
     log = logs / f"detached-{time.strftime('%Y%m%d-%H%M%S')}.log"
-    cmd = keep_awake([sys.executable, str(root / "agent.py"), *agent_args])
+    cmd = [sys.executable, str(root / "agent.py"), *agent_args]
+    cmd = keep_awake(cmd) if awake else cmd   # a delayed run holds caffeinate only once it starts
     env = detached_env(cfg)
 
     if platform.system() == "Darwin" and not use_nohup and _tcc_protected(root):

@@ -33,6 +33,9 @@ class Skill:
 
     def prompt(self, role: str, **ctx) -> str:
         text = (self.dir / self.role(role)["prompt"]).read_text()
+        if ctx.get("rules") and "{{rules}}" not in text:
+            # Standing orders from the CEO (ProjectHub HQ) apply to every role of every skill.
+            text += "\n\n## Standing orders from Jeff (follow these)\n{{rules}}\n"
         return re.sub(r"\{\{(\w+)\}\}", lambda m: str(ctx.get(m.group(1), "")), text)
 
     def run_checks(self, ws: Path) -> list[dict]:

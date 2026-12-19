@@ -12,7 +12,11 @@ session ended around 1 AM the agent died with it, even though `caffeinate` kept 
   hang on an invisible permission prompt. While the repo lives on the Desktop, `start` uses a
   setsid process instead (automatic), and `schedule` (launchd) will not work until the repo
   moves (e.g. to ~/overnight-agent) or python3 gets Full Disk Access.
-- For a nightly run: `python3 agent.py schedule --at HH:MM --share <N>`.
+- For a nightly run: `python3 agent.py schedule --at HH:MM --share <N>` (launchd; repo must be off
+  the Desktop). For tonight only, from anywhere: `python3 agent.py start --at 23:30 --share <N>`
+  (detached now, waits, then runs; holds caffeinate only once it starts).
+- Don't pass a short `--hours` to dodge a busy window: waits for a reset no longer count against it,
+  and the queue keeps going after the reset (learned 2026-12-14, 7 of 8 tasks never ran).
 - Check and end runs with `python3 agent.py status` and `python3 agent.py stop`.
   Never `kill` by hand without checking `status` first.
 - `agent.py run` / `queue run` from a chat are for short supervised tests only, with
@@ -26,3 +30,11 @@ session ended around 1 AM the agent died with it, even though `caffeinate` kept 
 - Behaviour lives in config.toml and skills/<name>/, not hard-coded in core/.
 - Run `python3 -m unittest discover -s tests` before pushing; tests use tests/fake_claude.py,
   never real Claude calls.
+
+## ProjectHub HQ link
+
+- The website project-hubs.com/hq (repo JeffWR/ProjectHub, schema in supabase-hq.sql) is
+  where Jeff gives orders, rules and budget. `core/hub.py` + `agent.py hub ...` is this side.
+- `hq tick` must stay short and exit; it starts real work only through `detach.start`.
+- Never put a Supabase service key on the computer; the device token + the two hq_agent_*
+  functions are the whole interface. Tests use the fake server in tests/test_hub.py.

@@ -76,10 +76,13 @@ class Tuner:
             for line in log.read_text().splitlines():
                 rec = json.loads(line)
                 if rec["kind"] == "pass":
+                    rec = _sane(rec, self.window_tokens())
                     passes.setdefault(rec["skill"], []).append(rec)
                     if rec.get("real_delta") and rec.get("tokens"):
                         calib.append((rec["tokens"], rec["real_delta"]))
-                elif rec["kind"] == "final":
+                elif rec["kind"] == "final" and rec["cost"] <= 25:
+                    # Learned 2026-12-14: a final logged at 97 points was the whole window
+                    # (first reading of a run), not its cost. A summary call never costs 25.
                     finals.setdefault(rec["skill"], []).append(rec["cost"])
 
         changes = []
@@ -129,6 +132,18 @@ class Tuner:
     def save(self):
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.state, indent=2))
+
+
+def _sane(rec: dict, window_tokens: float) -> dict:
+    """Replace a pass cost that can't be true (way above its own token count) with the token
+    estimate. Learned 2026-12-14: a first reading of an already-busy window logged 94 points
+    for a pass that used 367k tokens (~18 points)."""
+    if not (rec.get("tokens") and window_tokens):
+        return rec
+    est = rec["tokens"] / window_tokens * 100
+    if rec.get("cost", 0) > 2 * est + 5:
+        rec = dict(rec, cost=round(est, 3), work_cost=round(est, 3))
+    return rec
 
 
 def _norm(s: str) -> str:

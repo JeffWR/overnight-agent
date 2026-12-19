@@ -59,6 +59,27 @@ class LoopTests(unittest.TestCase):
         self.assertGreaterEqual(len(waits), 1)          # it waited instead of stopping
         self.assertGreaterEqual(s["windows_seen"], 2)   # and kept working in the next window
 
+    def test_first_reading_of_busy_window_is_not_the_pass_cost(self):
+        # 2026-12-14: the window was already ~58% used; the first pass was logged at 94 points,
+        # so every later task thought one pass cost more than its whole share.
+        cfg = make_env(self.tmp, FAKE_STEP=2, FAKE_WORDS=400)
+        cfg["budget"]["per_window"] = True
+        cfg["budget"]["probes"] = ["stream"]
+        (self.tmp / "window.json").write_text(json.dumps({"pct": 58.0, "resets_at": __import__("time").time() + 3600}))
+        loop.run("T", "research", cfg, share=90, max_hours=1, root=self.tmp)
+        logs = list((self.tmp / "runs").glob("*/log.jsonl"))
+        passes = [json.loads(l) for l in logs[0].read_text().splitlines() if '"pass"' in l]
+        self.assertLess(passes[0]["cost"], 20)
+
+    def test_no_final_call_when_no_pass_ran(self):
+        cfg = make_env(self.tmp, FAKE_STEP=2, FAKE_WORDS=400)
+        cfg["budget"]["per_window"] = True
+        cfg["budget"]["wait_for_reset"] = False
+        (self.tmp / "window.json").write_text(json.dumps({"pct": 99.0, "resets_at": __import__("time").time() + 3600}))
+        s = loop.run("T", "research", cfg, share=1, max_hours=1, root=self.tmp)   # below the reserve
+        self.assertEqual(s["passes"], 0)
+        self.assertFalse((Path(s["workspace"]) / "MORNING.md").exists())
+
     def test_finishes_when_reviewer_says_done(self):
         cfg = make_env(self.tmp, FAKE_STEP=1, FAKE_WORDS=400)
         s = loop.run("Research tapering for an Ironman", "research", cfg, share=50, root=self.tmp)
