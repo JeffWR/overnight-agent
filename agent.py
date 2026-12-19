@@ -13,6 +13,8 @@
   python3 agent.py hq connect --url .. --key .. --token ..   # link to project-hubs.com/hq
   python3 agent.py hq install                    # check the HQ for orders every 10 min
   python3 agent.py hq tick | status              # one check-in now / what the link sees
+  python3 agent.py hq pitch --repo R --branch B --title T [--pitch ..] [--pr N] [--evidence URL]
+  python3 agent.py hq decisions [--mark]         # Keep/Drop verdicts from the HQ pitch desk
 """
 from __future__ import annotations
 
@@ -161,6 +163,10 @@ def _queue_run(args, cfg, q):
             summary, body = hub.report_body(Path(s["workspace"]), deliverable)
             _hub_try(link.report, hid, t["status"], summary=summary, body=body,
                      spent=round(float(s["spent"]), 2), stop=s["stop"])
+        if link and t["skill"] == "code":     # put the branch on the HQ pitch desk
+            p = hub.pitch_from_run(t["task"], Path(s["workspace"]))
+            if p:
+                _hub_try(link.pitch, p["repo"], p["branch"], p["title"], p["pitch"])
 
 
 # ---------------------------------------------------------------- hub (project-hubs.com/hq)
@@ -222,6 +228,16 @@ def cmd_hub(args, cfg):
         _hub_tick(link, cfg, args)
     elif args.action == "install":
         _hub_install(cfg, args)
+    elif args.action == "pitch":
+        if not (args.repo and args.branch and args.title):
+            raise SystemExit("hq pitch needs --repo, --branch and --title")
+        pr_url = f"https://github.com/{args.repo}/pull/{args.pr}" if args.pr else None
+        pid = link.pitch(args.repo, args.branch, args.title, args.pitch or "", args.pr, pr_url,
+                         args.evidence)
+        print(f"pitched {args.repo} {args.branch} ({pid}); answer it on project-hubs.com/hq")
+    elif args.action == "decisions":
+        ds = link.decisions(mark=args.mark)
+        print(hub.decisions_text(ds) or "no new verdicts")
 
 
 def _hub_tick(link, cfg, args):
@@ -417,7 +433,11 @@ def main(argv=None):
     s.add_argument("--share", type=float, default=50); s.add_argument("--dry-run", action="store_true")
     s.set_defaults(fn=cmd_schedule)
     h = sub.add_parser("hq", help="link to the ProjectHub HQ website (project-hubs.com/hq)")
-    h.add_argument("action", choices=["connect", "tick", "status", "install"])
+    h.add_argument("action", choices=["connect", "tick", "status", "install", "pitch", "decisions"])
+    h.add_argument("--repo"); h.add_argument("--branch"); h.add_argument("--title")
+    h.add_argument("--pitch", help="pitch: the 30-second case"); h.add_argument("--pr", type=int)
+    h.add_argument("--evidence", help="pitch: link to screenshots / demo")
+    h.add_argument("--mark", action="store_true", help="decisions: mark them as acted on")
     h.add_argument("--url"); h.add_argument("--key"); h.add_argument("--token")
     h.add_argument("--every", type=int, default=10, help="install: minutes between check-ins")
     h.add_argument("--nohup", action="store_true", help="tick: start runs with setsid, not launchd")

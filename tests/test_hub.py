@@ -29,6 +29,7 @@ class FakeHQ:
         self.paused = False
         self.reports = []
         self.heartbeats = []
+        self.pitches = {}
         fake = self
 
         class H(BaseHTTPRequestHandler):
@@ -41,7 +42,8 @@ class FakeHQ:
                     self.send_response(401); self.end_headers(); self.wfile.write(b'{"message":"bad token"}')
                     return
                 fn = self.path.rsplit("/", 1)[-1]
-                out = fake.pull(body) if fn == "hq_agent_pull" else fake.report(body)
+                out = {"hq_agent_pull": fake.pull, "hq_agent_report": fake.report,
+                       "hq_agent_pitch": fake.pitch, "hq_agent_decisions": fake.decisions}[fn](body)
                 data = json.dumps(out).encode() if out is not None else b""
                 self.send_response(200); self.end_headers(); self.wfile.write(data)
 
@@ -71,6 +73,24 @@ class FakeHQ:
         return None
 
 
+    def pitch(self, b):
+        key = (b["p_repo"], b["p_branch"])
+        p = self.pitches.setdefault(key, {"id": f"p{len(self.pitches) + 1}", "decision": "pending",
+                                          "note": "", "acted": False})
+        p.update(repo=b["p_repo"], branch=b["p_branch"], title=b["p_title"],
+                 pr_number=b["p_pr_number"])
+        return p["id"]
+
+    def decisions(self, b):
+        out = [dict(p) for p in self.pitches.values()
+               if p["decision"] in ("keep", "drop") and not p["acted"]]
+        if b["p_mark"]:
+            for p in self.pitches.values():
+                if p["decision"] in ("keep", "drop"):
+                    p["acted"] = True
+        return out
+
+
 class HubTests(unittest.TestCase):
     def setUp(self):
         self.hq = FakeHQ()
@@ -95,6 +115,33 @@ class HubTests(unittest.TestCase):
         self.link.report("o1", "done", summary="ok", body="# Report", spent=4.2, stop="done")
         self.assertEqual(self.hq.orders[0]["status"], "done")
         self.assertEqual(self.hq.reports[0]["p_body"], "# Report")
+
+    def test_pitch_then_read_verdicts_once(self):
+        pid = self.link.pitch("JeffWR/ProjectHub", "claude/x", "Feature X", "Why it helps", pr_number=7)
+        self.assertEqual(pid, "p1")
+        self.assertEqual(self.link.decisions(), [])                  # nothing decided yet
+        self.hq.pitches[("JeffWR/ProjectHub", "claude/x")].update(decision="keep", note="ship it")
+        ds = self.link.decisions(mark=True)
+        self.assertEqual([d["decision"] for d in ds], ["keep"])
+        self.assertIn("KEEP: JeffWR/ProjectHub claude/x PR #7: Feature X (note: ship it)",
+                      hub.decisions_text(ds))
+        self.assertEqual(self.link.decisions(), [])                  # marked: not returned again
+
+    def test_pitch_from_run(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d)
+            task = "Add /study\nREPO: JeffWR/ProjectHub  BASE: main  BRANCH: overnight/study-page"
+            self.assertIsNone(hub.pitch_from_run(task, ws))            # no BRANCH.md yet
+            (ws / "BRANCH.md").write_text("# Study page\nbranch overnight/study-page")
+            (ws / "MORNING.md").write_text("KEEP overnight/study-page\nAdds /study.\n")
+            p = hub.pitch_from_run(task, ws)
+            self.assertEqual((p["repo"], p["branch"], p["title"]),
+                             ("JeffWR/ProjectHub", "overnight/study-page", "Study page"))
+            self.assertIn("Adds /study.", p["pitch"])
+            (ws / "BRANCH.md").write_text("SKIP: covered by main")
+            self.assertIsNone(hub.pitch_from_run(task, ws))
+            self.assertIsNone(hub.pitch_from_run("no repo here", ws))
 
     def test_paused_claims_nothing(self):
         self.hq.paused = True

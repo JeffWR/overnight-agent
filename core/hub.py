@@ -75,6 +75,22 @@ class Hub:
                                       "p_status": status, "p_summary": summary, "p_body": body,
                                       "p_spent": spent, "p_stop": stop})
 
+    # Pitch desk (ProjectHub supabase-hq-pitches.sql): one pitch per branch; the CEO
+    # answers Keep / Park / Drop on the HQ page and agents read the verdicts back.
+    def pitch(self, repo: str, branch: str, title: str, pitch: str = "",
+              pr_number: int | None = None, pr_url: str | None = None,
+              evidence_url: str | None = None, agent: str = "overnight-agent") -> str:
+        if len(pitch) > BODY_MAX:
+            pitch = pitch[:BODY_MAX]
+        return self._rpc("hq_agent_pitch", {
+            "p_token": self.token, "p_repo": repo, "p_branch": branch, "p_title": title,
+            "p_pitch": pitch, "p_pr_number": pr_number, "p_pr_url": pr_url,
+            "p_evidence_url": evidence_url, "p_agent": agent})
+
+    def decisions(self, mark: bool = False) -> list[dict]:
+        """Keep/drop verdicts not acted on yet (park stays with the CEO). mark=True marks them acted."""
+        return self._rpc("hq_agent_decisions", {"p_token": self.token, "p_mark": mark}) or []
+
 
 # ------------------------------------------------------------------ pure helpers
 def rules_text(rules: list[dict], agent_id: str | None = None) -> str:
@@ -114,3 +130,32 @@ def report_body(ws: Path, deliverable: str) -> tuple[str, str]:
     if main:
         body = (body + "\n\n---\n\n" if body else "") + main
     return summary, body or "(the run left no report files)"
+
+
+def decisions_text(ds: list[dict]) -> str:
+    """One line per verdict, for the morning log or an agent prompt."""
+    lines = []
+    for d in ds:
+        pr = f" PR #{d['pr_number']}" if d.get("pr_number") else ""
+        note = f" (note: {d['note']})" if d.get("note") else ""
+        lines.append(f"- {d['decision'].upper()}: {d['repo']} {d['branch']}{pr}: {d['title']}{note}")
+    return "\n".join(lines)
+
+
+def pitch_from_run(task: str, ws: Path) -> dict | None:
+    """A code run's pitch for the HQ pitch desk, or None (no branch, or the run SKIPped).
+    REPO/BRANCH come from the task text; the title from BRANCH.md's heading; the pitch
+    from MORNING.md (the agent's own keep-or-delete note)."""
+    import re
+    repo = re.search(r"^\s*REPO:\s*(\S+)", task, re.M | re.I)
+    branch = re.search(r"BRANCH:\s*(\S+)", task, re.I)
+    if not (repo and branch):
+        return None
+    read = lambda n: (ws / n).read_text(errors="ignore") if (ws / n).exists() else ""
+    brief, morning = read("BRANCH.md"), read("MORNING.md")
+    if not brief or brief.lstrip().upper().startswith("SKIP") or morning.lstrip().upper().startswith("SKIP"):
+        return None
+    head = next((ln[2:].strip() for ln in brief.splitlines() if ln.startswith("# ")), branch.group(1))
+    lines = [ln.strip() for ln in morning.splitlines() if ln.strip() and not ln.startswith("#")]
+    return {"repo": repo.group(1), "branch": branch.group(1), "title": head[:200],
+            "pitch": "\n".join(lines[:8])}
